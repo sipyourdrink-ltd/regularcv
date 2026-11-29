@@ -8,28 +8,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test-and-build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+  node:
+    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@1944a14aab458637d9051f90d68667cd95fed818 # v1
+    with:
+      scripts: "typecheck test build"
 
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests
-        run: npm test
-
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build SPA
-        run: npm run build
+  links:
+    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@1944a14aab458637d9051f90d68667cd95fed818 # v1
+    with:
+      paths: "README.md"
