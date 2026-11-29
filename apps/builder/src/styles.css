@@ -2,6 +2,7 @@
   --bg: #f6f4ef;
   --surface: #fdfcf9;
   --surface-2: #efede8;
+  --input-bg: #ffffff;
   --ink: #1c1a17;
   --ink-muted: #544e46;
   --border: #d8d3c9;
@@ -15,6 +16,25 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --font-mono: var(--font-sans);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151311;
+    --surface: #1f1c19;
+    --surface-2: #292521;
+    --input-bg: #12100e;
+    --ink: #f2ede4;
+    --ink-muted: #b8b0a4;
+    --border: #3a342e;
+    --border-strong: #5c544a;
+    --accent: #e07b39;
+    --accent-hover: #f08e4d;
+    --ok: #5ec284;
+    --warn: #ebb052;
+    --err: #f0746c;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -140,28 +160,41 @@ a:hover { color: var(--accent-hover); }
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 14px 16px 36px;
 }
 
 /* Hero */
 .hero {
-  padding: 12px 0 20px;
-  max-width: 68ch;
+  padding: 6px 0 14px;
+  max-width: 74ch;
 }
 .hero h1 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: 30px;
-  line-height: 1.18;
+  font-size: 28px;
+  line-height: 1.16;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .hero-sub {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.hero-facts {
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero-facts li::marker {
+  color: var(--border-strong);
 }
 
 .banner {
@@ -274,7 +307,7 @@ select {
   font-family: var(--font-sans);
   font-size: 14px;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--input-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 9px 11px;
@@ -286,6 +319,11 @@ textarea[aria-invalid="true"] {
 textarea {
   line-height: 1.45;
   resize: vertical;
+}
+
+/* Space under Cloudflare's checkbox, only while it is shown. */
+#aj-turnstile-host:not([aria-hidden="true"]) {
+  margin-bottom: 12px;
 }
 
 .row-actions {
@@ -626,6 +664,161 @@ textarea {
   textarea,
   select {
     font-size: 16px;
+  }
+}
+
+/* Home-page sample layouts carousel */
+.samples-section {
+  margin-top: 6px;
+}
+.samples-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.samples-head h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.samples-nav {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.samples-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  /* 4px = focus outline (2px) + outline-offset (2px), so a focused tile's ring is never clipped */
+  padding: 4px 4px 10px;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+}
+.sample-tile {
+  appearance: none;
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.sample-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.sample-tile-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 420 / 594;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.sample-tile-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sample-tile-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sample-tile-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sample-tile-group {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Sample lightbox dialog */
+.sample-dialog {
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  max-width: min(520px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.sample-dialog::backdrop {
+  background: rgba(15, 13, 11, 0.72);
+}
+.sample-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.sample-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sample-dialog-head h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.sample-dialog-body {
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+}
+.sample-dialog-body img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  border-radius: 2px;
+}
+.sample-dialog-foot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .sample-tile {
+    flex: 0 0 138px;
   }
 }
 

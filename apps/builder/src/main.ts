@@ -137,6 +137,7 @@ async function render(): Promise<void> {
             <a href="/privacy" data-route="/privacy">Privacy</a>
             <a href="/terms" data-route="/terms">Terms</a>
             <a href="/download" data-route="/download">Downloads</a>
+            <a href="https://github.com/sipyourdrink-ltd/regularcv" target="_blank" rel="noopener">Source</a>
           </div>
           <div>
             Made by <a href="https://alexchernysh.com/cv" target="_blank" rel="noopener">Alex Chernysh</a>
@@ -220,7 +221,7 @@ async function render(): Promise<void> {
 
   // Main builder steps
   if (state.step === "import") {
-    renderImportStep(bodyHost, {
+    cleanupView = renderImportStep(bodyHost, {
       onImported(view, label) {
         state.view = view;
         state.hasImported = true;
@@ -310,7 +311,7 @@ async function render(): Promise<void> {
     }
   } else if (state.step === "export") {
     await ensureTemplatesLoaded();
-    renderRequestLinkStep(bodyHost, {
+    cleanupView = renderRequestLinkStep(bodyHost, {
       view: state.view,
       templates: state.templates,
       selectedId: state.selectedId,

@@ -1,8 +1,15 @@
+import { getTurnstileSiteKey } from "../turnstile.js";
+
+/** Shown only in builds with VITE_TURNSTILE_SITE_KEY set; without it the page never loads Turnstile. */
+const TURNSTILE_PRIVACY_HTML =
+  '<p>On the download-link step, the page loads Cloudflare Turnstile from <code>challenges.cloudflare.com</code>. It runs a check to tell people from bots. Usually you see nothing; if Cloudflare is unsure, it may ask you to tick a box. There is no puzzle. Cloudflare processes your IP address and browser signals for it under its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile Privacy Addendum</a>. The Worker sends the one-time token and your IP address to Cloudflare to verify it and stores neither. Turnstile is not loaded on any other step.</p>';
+
 export function renderPrivacyPage(container: HTMLElement): void {
+  const turnstileOn = Boolean(getTurnstileSiteKey());
   container.innerHTML = `
     <div class="card legal-card">
       <h1>Privacy — in plain words</h1>
-      <p>This instance is operated by <strong>OPERATOR_NAME</strong> (replace this placeholder with your own operator details before deploying). No accounts, no advertising, no tracking cookies, and no usage analytics. Two outside services see some data: <strong>Cloudflare</strong> (hosting) and <strong>Resend</strong> (sending the download-link email). Details below.</p>
+      <p>This instance is operated by <strong>OPERATOR_NAME</strong> (replace this placeholder with your own operator details before deploying). No accounts, no advertising, no tracking cookies, and no usage analytics. Two outside services see some data: <strong>Cloudflare</strong> (${turnstileOn ? "hosting and the bot check" : "hosting"}) and <strong>Resend</strong> (sending the download-link email). Details below.</p>
       <h2>1. Importing &amp; editing</h2>
       <p>Plain text, JSON Resume, PDF, and LinkedIn ZIP parsing happen locally inside your browser. Your CV stays in browser memory unless you click <em>Save draft in browser</em> (that uses your browser's localStorage on this device; <em>Forget everything</em> wipes it).</p>
       <h2>2. Live previews</h2>
@@ -18,6 +25,7 @@ export function renderPrivacyPage(container: HTMLElement): void {
       <p>Your email address is used <strong>only</strong> to send your single-use download link via Resend from <code>noreply@OPERATOR_DOMAIN</code> (no-reply). Resend keeps a record of the sent message (recipient, subject, delivery status) under its own retention policy. Your data is never sold, shared, or used for marketing email.</p>
       <h2>4. Cloudflare</h2>
       <p>Like any web host, Cloudflare processes your IP address and request headers to deliver the site and block attacks, and keeps aggregate traffic statistics. Cloudflare may also insert its own analytics script into pages; the Content-Security-Policy blocks it, so it does not load or run.</p>
+      ${turnstileOn ? TURNSTILE_PRIVACY_HTML : ""}
       <h2>5. Deleting your data immediately</h2>
       <p>Click <strong>Forget me</strong> on the Download page (or <strong>Forget everything</strong> in the editor) to delete your draft and session right away and clear your cookie and localStorage. Abuse counters cannot be deleted by hand; they expire within an hour.</p>
       <p style="margin-top:16px"><a class="btn" href="/" data-route="/">&larr; Back to builder</a></p>

@@ -41,6 +41,7 @@ All 69 templates render from the same typed `CVView` payload (shown below with t
 - **During editing:** your CV stays in browser memory and is written to `localStorage` (`regularcv_cv_draft_v1`) only if you click *Save draft in browser*. The server receives nothing until you request a preview or a download link.
 - **On preview:** the Cloudflare Worker renders the watermarked preview in memory and does not persist your draft.
 - **On download link:** your CV draft is stored as JSON in Cloudflare KV for up to 24 hours; the single-use email link token is stored only as a `SHA-256` hash for up to 15 minutes and deleted on use. Your email address is used only to send that link via [Resend](https://resend.com). Clicking *Forget me* / *Forget everything* deletes the draft and session immediately.
+- **Bot check (only if the operator turns it on):** the download-link step loads Cloudflare Turnstile from `challenges.cloudflare.com`; the Worker sends the one-time token and your IP address to Cloudflare to verify it and stores neither. See [Bot check (Cloudflare Turnstile)](#bot-check-cloudflare-turnstile).
 
 ## Architecture
 
@@ -88,6 +89,18 @@ To regenerate the brand headers, `1280×640` social preview (`assets/brand/banne
 npm run generate:media
 ```
 
+To regenerate the 12 home-page carousel thumbnails (`apps/builder/public/samples/<id>.webp`, layouts listed in `apps/builder/src/sample-carousel-data.ts`) from the same fixture (same requirements):
+
+```bash
+npm run generate:thumbs
+```
+
+To regenerate the favicon and app-icon set and `site.webmanifest` in `apps/builder/public/` from the SVG source in `apps/builder/scripts/generate-icons.mjs` (requires `rsvg-convert` and ImageMagick `magick`; re-runs are byte-identical):
+
+```bash
+npm run generate:icons
+```
+
 ## Deploy your own instance
 
 1. **Create a Cloudflare KV namespace:**
@@ -101,12 +114,46 @@ npm run generate:media
    npx wrangler secret put JWT_SHARED_SECRET
    npx wrangler secret put RESEND_API_KEY
    ```
-4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark, and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts`, and `apps/builder/src/components/gallery-step.ts`; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `document-renderer.ts`, and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts`, and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
-5. **Build and deploy:**
+4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark, and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts`, and `apps/builder/src/components/gallery-step.ts`; the app name in `apps/builder/public/site.webmanifest` and the icon glyph, both written by `apps/builder/scripts/generate-icons.mjs` (`npm run generate:icons`); the source-code links (the footer `Source` link in `apps/builder/src/main.ts` and `GITHUB_REPO_URL` in `apps/builder/src/components/import-step.ts`) if you publish your own fork; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `document-renderer.ts`, and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts`, and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
+5. **Optional bot check:** to require a Cloudflare Turnstile token on `POST /api/link`, follow [Bot check (Cloudflare Turnstile)](#bot-check-cloudflare-turnstile) before you build.
+6. **Build and deploy:**
    ```bash
    npm run build
    npx wrangler deploy
    ```
+
+## Bot check (Cloudflare Turnstile)
+
+The "send download link" step (`POST /api/link`) can require a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token. It is off by default: `apps/builder/.env.production` ships an empty `VITE_TURNSTILE_SITE_KEY`, so the page never loads `challenges.cloudflare.com` and sends no token, and the Worker skips verification while `TURNSTILE_SECRET_KEY` is unset.
+
+To turn it on:
+
+1. **Create the widget:** in the Cloudflare dashboard, add a Turnstile widget for your hostname and set its mode to **Managed**. The client renders it with `appearance: "interaction-only"`, so most visitors see nothing; when Cloudflare is unsure about a visitor it shows a checkbox, and the step gives the visitor up to 5 minutes to tick it (15 seconds otherwise). The client turns off Turnstile's automatic retry and token refresh, so every check is one the visitor started by sending the form. Invisible mode also works with this client, but Cloudflare then never shows a checkbox, even for a visitor it is unsure about.
+2. **Build with the site key.** Vite inlines it at build time. Set it in the build environment or in a gitignored `apps/builder/.env.production.local`, and keep the committed `.env.production` empty (a test checks that):
+   ```bash
+   VITE_TURNSTILE_SITE_KEY=<your-site-key> npm run build
+   ```
+3. **Give the Worker the secret key:**
+   ```bash
+   npx wrangler secret put TURNSTILE_SECRET_KEY
+   ```
+4. **Set the expected hostname:** set `TURNSTILE_EXPECTED_HOSTNAME` in `wrangler.toml` `[vars]` to the hostname the widget runs on, without scheme (replace the `your-domain.example` placeholder). The Worker rejects tokens that siteverify reports for any other hostname; an empty value skips this check. It takes one hostname: the sample `routes` also bind `www.your-domain.example`, so redirect `www.` to the apex or drop that route, or link requests sent from `www.` get `403`.
+5. **Deploy:** `npx wrangler deploy`.
+
+Set both halves together: with the secret but a build without a site key, every link request gets `403`; with a site key but no secret, the Worker ignores the token.
+
+With the secret set, the Worker checks the token before any rate-limit, KV or email work. A missing, oversized or rejected token gets `403`: rejected means siteverify says `success: false`, names a different hostname, or reports an action other than `link`. If siteverify is unreachable, answers with a non-200 status, or takes longer than 8 seconds, the request fails closed with `503`. The Worker sends the token and the client IP address to siteverify and stores neither. The Turnstile paragraph on `/privacy` and the bot-check sentence on the link step appear only in builds with a site key.
+
+The SPA Content-Security-Policy (`apps/builder/public/_headers` and `CSP_SPA` in `worker/src/security.ts`) allows `https://challenges.cloudflare.com` in `script-src` and `frame-src`, so turning the check on needs no CSP change. A build without a site key never requests that origin. If you will never use Turnstile, you can remove it from both files and from the CSP assertions in `worker/src/__tests__/worker.test.ts`.
+
+To try it locally, use Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/): build with `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (always passes; `3x00000000000000000000FF` forces the checkbox), then add to `.dev.vars`:
+
+```dotenv
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+TURNSTILE_EXPECTED_HOSTNAME=example.com
+```
+
+Test secret keys report `example.com` as the hostname and no action. The Worker accepts a missing action only from these test secrets; with a real secret, siteverify must echo action `link`.
 
 ## License
 

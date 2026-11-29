@@ -346,9 +346,14 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
   test("SEC-3: CSP and security headers are set on SPA, API, preview, and export responses", async () => {
     const spa = await handleRequest(new Request("https://regularcv.com/"), env);
     expect(spa.headers.get("content-security-policy")).toBe(CSP_SPA);
-    expect(CSP_SPA).toContain("script-src 'self';");
+    expect(CSP_SPA).toContain("script-src 'self' https://challenges.cloudflare.com;");
+    expect(CSP_SPA).toContain("frame-src 'self' blob: https://challenges.cloudflare.com;");
     expect(CSP_SPA).toContain("connect-src 'self';");
-    expect(CSP_SPA).not.toMatch(/https?:\/\//);
+    // The only outside origin is Turnstile's, for script and frame: nothing else, and no connect-src.
+    expect(CSP_SPA.match(/https?:\/\/[^\s;]+/g)).toEqual([
+      "https://challenges.cloudflare.com",
+      "https://challenges.cloudflare.com",
+    ]);
     expect(CSP_API).not.toMatch(/https?:\/\//);
     expect(CSP_PREVIEW).not.toMatch(/https?:\/\//);
     expect(CSP_EXPORT).not.toMatch(/https?:\/\//);
@@ -586,5 +591,256 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
     expect(draftKey).toBeDefined();
     const savedDraft = JSON.parse(kv._store.get(draftKey!)!.value) as { templates: string[] };
     expect(savedDraft.templates.length).toBe(69);
+  });
+});
+
+describe("Turnstile verification on POST /api/link", () => {
+  const linkBody = (turnstileToken?: unknown) =>
+    JSON.stringify({
+      email: "priya@nair-systems.example",
+      draft: { view: SAMPLE_SYNTHETIC_CV, templates: ["plain"], seed: 42 },
+      ...(turnstileToken !== undefined ? { turnstileToken } : {}),
+    });
+
+  const makeLinkReq = (turnstileToken?: unknown) =>
+    new Request("https://cv.example/api/link", {
+      method: "POST",
+      headers: {
+        origin: "https://cv.example",
+        "content-type": "application/json",
+        "cf-connecting-ip": "203.0.113.42",
+      },
+      body: linkBody(turnstileToken),
+    });
+
+  const turnstileEnv = (kv: KVNamespace, secret: string, hostname = "cv.example"): Env => ({
+    CV_KV: kv,
+    RATE_LIMITER: makeMockRateLimiterDO(),
+    JWT_SHARED_SECRET: TEST_SECRET,
+    DEV_MODE: "1",
+    TURNSTILE_SECRET_KEY: secret,
+    TURNSTILE_EXPECTED_HOSTNAME: hostname,
+  });
+
+  test("an unset or empty TURNSTILE_SECRET_KEY keeps the 202 flow and never calls siteverify", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      for (const secret of [undefined, "", "   "]) {
+        const kv = makeMockKV();
+        const env: Env = {
+          CV_KV: kv,
+          RATE_LIMITER: makeMockRateLimiterDO(),
+          JWT_SHARED_SECRET: TEST_SECRET,
+          DEV_MODE: "1",
+          TURNSTILE_EXPECTED_HOSTNAME: "cv.example",
+          ...(secret !== undefined ? { TURNSTILE_SECRET_KEY: secret } : {}),
+        };
+        const res = await handleRequest(makeLinkReq(), env);
+        expect(res.status, `secret ${JSON.stringify(secret)}`).toBe(202);
+        expect([...kv._store.keys()].some((k) => k.startsWith("draft:"))).toBe(true);
+      }
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("secret set + missing or oversized token returns 403 with zero rate-limit, KV, or email side effects", async () => {
+    const kv = makeMockKV();
+    let doCalls = 0;
+    const countingDO = {
+      idFromName: (name: string) => ({ toString: () => name }) as unknown as DurableObjectId,
+      get: () =>
+        ({
+          fetch: async () => {
+            doCalls++;
+            return new Response(JSON.stringify({ ok: true, count: 1 }));
+          },
+        }) as unknown as DurableObjectStub,
+    } as unknown as DurableObjectNamespace;
+
+    const env: Env = {
+      ...turnstileEnv(kv, "1x0000000000000000000000000000000AA"),
+      RATE_LIMITER: countingDO,
+    };
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      for (const badTok of [undefined, "", "   ", 42, "x".repeat(2049)]) {
+        const res = await handleRequest(makeLinkReq(badTok), env);
+        expect(res.status).toBe(403);
+        const body = (await res.json()) as { error: string };
+        expect(body.error).toBe("Bot check failed. Reload the page and try again.");
+      }
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(doCalls).toBe(0);
+      expect(kv._store.size).toBe(0);
+      expect(logSpy).not.toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("siteverify success:false returns 403 with zero KV or email side effects", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "2x0000000000000000000000000000000AA");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ success: false }), { status: 200 }));
+    try {
+      const res = await handleRequest(makeLinkReq("tok-bad"), env);
+      expect(res.status).toBe(403);
+      const body = (await res.json()) as { error: string };
+      expect(body.error).toBe("Bot check failed. Reload the page and try again.");
+      expect(kv._store.size).toBe(0);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  test("siteverify hostname mismatch or wrong action returns 403", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "1x0000000000000000000000000000000AA");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true, hostname: "evil.example", action: "link" }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true, hostname: "cv.example", action: "other" }), { status: 200 }),
+      );
+    try {
+      const r1 = await handleRequest(makeLinkReq("tok-wrong-host"), env);
+      expect(r1.status).toBe(403);
+      const r2 = await handleRequest(makeLinkReq("tok-wrong-action"), env);
+      expect(r2.status).toBe(403);
+      expect(kv._store.size).toBe(0);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  test("siteverify network throw or 5xx response fails closed with 503", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "1x0000000000000000000000000000000AA");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("network down"))
+      .mockResolvedValueOnce(new Response("upstream error", { status: 502 }));
+    try {
+      const r1 = await handleRequest(makeLinkReq("tok-throw"), env);
+      expect(r1.status).toBe(503);
+      expect(((await r1.json()) as { error: string }).error).toBe(
+        "Bot check is unavailable right now. Try again in a minute.",
+      );
+      const r2 = await handleRequest(makeLinkReq("tok-502"), env);
+      expect(r2.status).toBe(503);
+      expect(((await r2.json()) as { error: string }).error).toBe(
+        "Bot check is unavailable right now. Try again in a minute.",
+      );
+      expect(kv._store.size).toBe(0);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  test("valid siteverify response proceeds to 202 and saves draft + magic link", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "1x0000000000000000000000000000000AA");
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ success: true, hostname: "cv.example", action: "link" }), { status: 200 }),
+    );
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const res = await handleRequest(makeLinkReq("tok-valid"), env);
+      expect(res.status).toBe(202);
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      const [url, init] = fetchSpy.mock.calls[0]!;
+      expect(url).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+      const sentBody = new URLSearchParams(String(init?.body ?? ""));
+      expect(sentBody.get("secret")).toBe("1x0000000000000000000000000000000AA");
+      expect(sentBody.get("response")).toBe("tok-valid");
+      expect(sentBody.get("remoteip")).toBe("203.0.113.42");
+      expect([...kv._store.keys()].some((k) => k.startsWith("draft:"))).toBe(true);
+      expect([...kv._store.keys()].some((k) => k.startsWith("ml:"))).toBe(true);
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("an empty TURNSTILE_EXPECTED_HOSTNAME skips only the hostname check", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "1x0000000000000000000000000000000AA", "");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true, hostname: "any.example", action: "link" }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ success: false }), { status: 200 }));
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      expect((await handleRequest(makeLinkReq("tok-any-host"), env)).status).toBe(202);
+      expect((await handleRequest(makeLinkReq("tok-rejected"), env)).status).toBe(403);
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("a real secret requires action 'link': empty or missing action returns 403", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "live-secret-that-is-not-a-cloudflare-dummy");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true, hostname: "cv.example", action: "" }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, hostname: "cv.example" }), { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true, hostname: "cv.example", action: "link" }), { status: 200 }),
+      );
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      expect((await handleRequest(makeLinkReq("tok-empty-action"), env)).status).toBe(403);
+      expect((await handleRequest(makeLinkReq("tok-no-action"), env)).status).toBe(403);
+      expect(kv._store.size).toBe(0);
+      expect((await handleRequest(makeLinkReq("tok-link-action"), env)).status).toBe(202);
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("Cloudflare's dummy pass secret may omit the action (siteverify reports example.com)", async () => {
+    const kv = makeMockKV();
+    const env = turnstileEnv(kv, "1x0000000000000000000000000000000AA", "example.com");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ success: true, hostname: "example.com" }), { status: 200 }));
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      expect((await handleRequest(makeLinkReq("tok-dummy"), env)).status).toBe(202);
+    } finally {
+      fetchSpy.mockRestore();
+      logSpy.mockRestore();
+    }
+  });
+
+  test("siteverify request carries a timeout signal", async () => {
+    const env = turnstileEnv(makeMockKV(), "1x0000000000000000000000000000000AA");
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ success: false }), { status: 200 }));
+    try {
+      await handleRequest(makeLinkReq("tok-signal"), env);
+      const init = fetchSpy.mock.calls[0]![1];
+      expect(init?.signal).toBeInstanceOf(AbortSignal);
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

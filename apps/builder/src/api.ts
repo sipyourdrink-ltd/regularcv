@@ -42,12 +42,21 @@ export async function fetchWatermarkedPreview(
 export async function requestMagicLink(
   email: string,
   draft: { view: CVView; templates: string[]; seed: number },
+  turnstileToken?: string,
 ): Promise<{ ok: boolean; message: string; status: number }> {
+  const payload: {
+    email: string;
+    draft: { view: CVView; templates: string[]; seed: number };
+    turnstileToken?: string;
+  } = { email, draft };
+  if (turnstileToken !== undefined) {
+    payload.turnstileToken = turnstileToken;
+  }
   const res = await fetch("/api/link", {
     method: "POST",
     credentials: "same-origin",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email, draft }),
+    body: JSON.stringify(payload),
   });
   const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
   if (res.status === 202 || res.ok) {

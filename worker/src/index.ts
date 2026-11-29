@@ -5,7 +5,8 @@
  *  - GET  /api/health
  *  - GET  /api/templates               -> public catalog metadata ONLY (no renderers)
  *  - POST /api/preview                 -> watermarked, noindex, print-blocked preview HTML (rate-limited 120/min/IP)
- *  - POST /api/link                    -> save draft (24h), store SHA-256 of 32-byte token (15m), send/log link; always 202
+ *  - POST /api/link                    -> Turnstile check when TURNSTILE_SECRET_KEY is set (403/503 if it fails), then save draft (24h),
+ *                                         store SHA-256 of 32-byte token (15m), send/log link; otherwise always 202
  *  - GET  /dl/<token>                  -> atomically consume single-use token, set 30m HttpOnly Secure SameSite=Lax cookie, 303 -> /download
  *  - GET  /api/session                 -> check active download session & stored draft summary
  *  - DELETE /api/session               -> Forget me: delete draft + session in KV/DO and clear cookie
@@ -49,6 +50,7 @@ import {
   getSessionRecord,
   saveDraft,
 } from "./tokens.js";
+import { verifyTurnstile } from "./turnstile.js";
 
 export { RateLimiterDO };
 
@@ -213,10 +215,26 @@ export async function handleRequest(
     const parsed = await readJsonBody<{
       email?: string;
       draft?: { view?: Partial<CVView>; templates?: string[]; seed?: number };
+      turnstileToken?: unknown;
     }>(request);
     if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
 
     const ip = resolveClientIp(request, env);
+    // Optional bot check: runs only when the operator set the TURNSTILE_SECRET_KEY secret, and before
+    // any rate-limit, KV or email side effect.
+    const turnstileSecret = (env.TURNSTILE_SECRET_KEY ?? "").trim();
+    if (turnstileSecret) {
+      const check = await verifyTurnstile({
+        secret: turnstileSecret,
+        token: parsed.data.turnstileToken,
+        remoteip: ip,
+        expectedHostname: (env.TURNSTILE_EXPECTED_HOSTNAME ?? "").trim() || undefined,
+      });
+      if (!check.ok) {
+        return json({ error: check.error }, check.status);
+      }
+    }
+
     const ipLimit = await checkIpLinkLimit(env, ip);
     if (!ipLimit.ok) {
       return json(GENERIC_LINK_ACK, 202);

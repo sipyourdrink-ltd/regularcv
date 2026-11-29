@@ -176,8 +176,13 @@ export const CSP_PREVIEW =
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'self'";
 export const CSP_EXPORT =
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'";
+/**
+ * SPA pages. https://challenges.cloudflare.com (script + frame) is allowed for the optional Turnstile check
+ * on the download-link step; a build with an empty VITE_TURNSTILE_SITE_KEY never requests it.
+ * Keep in sync with apps/builder/public/_headers.
+ */
 export const CSP_SPA =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob: https://challenges.cloudflare.com; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 
 /**
  * Attach strict Content-Security-Policy and baseline security headers to EVERY Worker & SPA response.
