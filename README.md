@@ -137,7 +137,7 @@ To turn it on:
    ```bash
    npx wrangler secret put TURNSTILE_SECRET_KEY
    ```
-4. **Set the expected hostname:** set `TURNSTILE_EXPECTED_HOSTNAME` in `wrangler.toml` `[vars]` to the hostname the widget runs on, without scheme (replace the `your-domain.example` placeholder). The Worker rejects tokens that siteverify reports for any other hostname; an empty value skips this check.
+4. **Set the expected hostname:** set `TURNSTILE_EXPECTED_HOSTNAME` in `wrangler.toml` `[vars]` to the hostname the widget runs on, without scheme (replace the `your-domain.example` placeholder). The Worker rejects tokens that siteverify reports for any other hostname; an empty value skips this check. It takes one hostname: the sample `routes` also bind `www.your-domain.example`, so redirect `www.` to the apex or drop that route, or link requests sent from `www.` get `403`.
 5. **Deploy:** `npx wrangler deploy`.
 
 Set both halves together: with the secret but a build without a site key, every link request gets `403`; with a site key but no secret, the Worker ignores the token.
