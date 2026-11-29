@@ -1,0 +1,232 @@
+import type { CVView, TemplateMeta } from "@regularcv/schema";
+import { fetchSession, forgetSession, requestMagicLink } from "../api.js";
+
+export interface ExportStepProps {
+  view: CVView;
+  templates: TemplateMeta[];
+  selectedId: string;
+  seed: number;
+  onBackToGallery(): void;
+  onForgotten(): void;
+}
+
+/** Step 4 (in-builder): Request a single-use download link to unlock clean downloads. */
+export function renderRequestLinkStep(container: HTMLElement, props: ExportStepProps): void {
+  container.innerHTML = "";
+  const selected = props.templates.find((t) => t.id === props.selectedId) ?? props.templates[0];
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h1>Send your download link</h1>
+    <p class="muted">
+      Previewing is free without an account. To download clean, unwatermarked files
+      (self-contained HTML, JSON Resume, and a reproducible export file), enter your email and we will send a single-use download link valid for 15 minutes.
+    </p>
+    <div class="banner" style="margin-bottom:14px">
+      <strong>Selected layout:</strong> <span id="aj-sel-name"></span> &middot;
+      <strong>Stored for:</strong> 24 hours (or deleted immediately via <em>Forget me</em>).
+    </div>
+    <form id="aj-link-form" novalidate style="max-width:460px">
+      <div class="field">
+        <label class="field-label" for="aj-email">Email address for your download link</label>
+        <input
+          type="email"
+          id="aj-email"
+          required
+          placeholder="you@example.com"
+          autocomplete="email"
+          aria-describedby="aj-email-hint aj-email-err"
+        />
+        <div id="aj-email-err" class="field-err" role="alert" hidden></div>
+        <p id="aj-email-hint" class="field-hint">
+          Email is used only to send your download link. Deleted after 24 hours.
+        </p>
+      </div>
+      <div class="row-actions">
+        <button type="submit" class="btn primary" id="aj-send-link">Email my download link</button>
+        <button type="button" class="btn" id="aj-back-gal">&larr; Back to previews</button>
+      </div>
+    </form>
+    <div id="aj-link-ack" style="margin-top:14px"></div>
+    <p class="muted" style="margin-top:14px">
+      Already clicked your link? <a href="/download" data-route="/download">Open the Download page</a> &middot;
+      <a href="/privacy" data-route="/privacy">Privacy</a>.
+    </p>
+  `;
+  card.querySelector("#aj-sel-name")!.textContent = selected ? selected.name : props.selectedId;
+  container.appendChild(card);
+
+  card.querySelector("#aj-back-gal")!.addEventListener("click", () => props.onBackToGallery());
+
+  const form = card.querySelector("#aj-link-form") as HTMLFormElement;
+  const emailInput = card.querySelector("#aj-email") as HTMLInputElement;
+  const emailErr = card.querySelector("#aj-email-err") as HTMLElement;
+  const ack = card.querySelector("#aj-link-ack")!;
+  const btn = card.querySelector("#aj-send-link") as HTMLButtonElement;
+
+  const setEmailError = (msg: string | null) => {
+    if (msg) {
+      emailErr.textContent = msg;
+      emailErr.hidden = false;
+      emailInput.setAttribute("aria-invalid", "true");
+    } else {
+      emailErr.textContent = "";
+      emailErr.hidden = true;
+      emailInput.removeAttribute("aria-invalid");
+    }
+  };
+
+  emailInput.addEventListener("input", () => {
+    if (emailInput.getAttribute("aria-invalid") === "true") {
+      setEmailError(null);
+    }
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const chosenIds = selected ? [selected.id] : [];
+    if (!email) {
+      setEmailError("Enter your email address to receive your download link.");
+      emailInput.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setEmailError("Enter a valid email address (for example, name@example.com).");
+      emailInput.focus();
+      return;
+    }
+    setEmailError(null);
+    btn.disabled = true;
+    ack.innerHTML = `<div class="banner">Sending single-use link…</div>`;
+    try {
+      const res = await requestMagicLink(email, {
+        view: props.view,
+        templates: chosenIds,
+        seed: props.seed,
+      });
+      ack.innerHTML = `<div class="banner ${res.ok ? "ok" : "err"}" role="status"></div>`;
+      ack.firstElementChild!.textContent = res.message;
+    } catch {
+      ack.innerHTML = `<div class="banner err" role="alert">Network error while requesting link. Please try again.</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+/** `/download` route: requires active sign-in link session cookie; serves clean attachments via Worker. */
+export async function renderDownloadPage(
+  container: HTMLElement,
+  templates: TemplateMeta[],
+  onForgotten: () => void,
+): Promise<void> {
+  container.innerHTML = `<div class="card"><p class="muted" style="margin:0">Checking download session…</p></div>`;
+  const sess = await fetchSession();
+
+  if (!sess.authenticated || !sess.draft) {
+    container.innerHTML = `
+      <div class="card">
+        <h1>Download session required</h1>
+        <p class="muted">
+          Clean exports are unlocked via a single-use sign-in link (valid for 15 minutes; starts a 30-minute download session).
+          Your session is missing, expired, or has been forgotten.
+        </p>
+        <div class="row-actions">
+          <a class="btn primary" href="/" data-route="/">Return to builder</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const draft = sess.draft;
+  let activeTpl = draft.templates[0] || templates[0]?.id || "";
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <h1>Clean exports unlocked</h1>
+        <p class="muted" style="margin-bottom:8px">
+          Draft for <strong id="aj-dl-name"></strong> &middot;
+          Seed <code class="mono">${draft.seed}</code> &middot;
+          Session expires in ~${draft.expiresInMinutes} min &middot;
+          ${sess.exportsRemaining ?? 60} exports remaining.
+        </p>
+      </div>
+      <button type="button" class="btn danger" id="aj-forget-btn">Forget me (delete draft &amp; session)</button>
+    </div>
+
+    <label class="field" style="max-width:440px;margin-top:8px">
+      <span>Choose any public layout for your clean export</span>
+      <select id="aj-dl-tpl"></select>
+    </label>
+
+    <div class="dl-row">
+      <div>
+        <strong>Self-contained HTML (clean, no watermark)</strong>
+        <div class="muted" style="margin:2px 0 0">Single standalone .html file. Works offline via file://, includes recipe SHA-256 meta tag and A4 print CSS.</div>
+      </div>
+      <a class="btn primary" id="aj-dl-html" href="#">Download HTML</a>
+    </div>
+
+    <div class="dl-row">
+      <div>
+        <strong>JSON Resume v1 (+ x-cv)</strong>
+        <div class="muted" style="margin:2px 0 0">Portable structured resume file for re-importing later or sharing with tools.</div>
+      </div>
+      <a class="btn" id="aj-dl-json" href="#">Download JSON Resume</a>
+    </div>
+
+    <div class="dl-row">
+      <div>
+        <strong>Deterministic Recipe (.json)</strong>
+        <div class="muted" style="margin:2px 0 0">Stores resume + template@version + seed + SHA-256 hash to reproduce the exact same file.</div>
+      </div>
+      <a class="btn" id="aj-dl-recipe" href="#">Download Recipe</a>
+    </div>
+
+    <div class="banner" style="margin-top:12px;margin-bottom:0">
+      <strong>Need a PDF?</strong> Download the clean HTML file above, open it locally in Chrome / Safari / Firefox, and press <strong>Cmd+P / Ctrl+P &rarr; Save as PDF</strong> (A4, margins: None, background graphics: On).
+    </div>
+  `;
+
+  card.querySelector("#aj-dl-name")!.textContent = draft.name || "Your CV";
+  const sel = card.querySelector("#aj-dl-tpl") as HTMLSelectElement;
+  for (const t of templates) {
+    const opt = document.createElement("option");
+    opt.value = t.id;
+    opt.textContent = `${t.name} (${t.kind}${t.area ? ` · ${t.area}` : ""})`;
+    if (t.id === activeTpl) opt.selected = true;
+    sel.appendChild(opt);
+  }
+
+  const dlHtml = card.querySelector("#aj-dl-html") as HTMLAnchorElement;
+  const dlJson = card.querySelector("#aj-dl-json") as HTMLAnchorElement;
+  const dlRecipe = card.querySelector("#aj-dl-recipe") as HTMLAnchorElement;
+
+  const updateLinks = () => {
+    const q = encodeURIComponent(activeTpl);
+    const d = encodeURIComponent(draft.draftId);
+    dlHtml.href = `/api/export?template=${q}&format=html&draftId=${d}`;
+    dlJson.href = `/api/export?template=${q}&format=json&draftId=${d}`;
+    dlRecipe.href = `/api/export?template=${q}&format=recipe&draftId=${d}`;
+  };
+  updateLinks();
+
+  sel.addEventListener("change", () => {
+    activeTpl = sel.value;
+    updateLinks();
+  });
+
+  card.querySelector("#aj-forget-btn")!.addEventListener("click", async () => {
+    await forgetSession();
+    onForgotten();
+  });
+
+  container.innerHTML = "";
+  container.append(card);
+}

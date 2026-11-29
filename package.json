@@ -1,0 +1,26 @@
+{
+  "name": "regularcv",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "worker"
+  ],
+  "scripts": {
+    "extract:vol3": "node packages/templates/scripts/extract-vol3.mjs",
+    "extract:vol4": "node packages/templates/scripts/extract-vol4.mjs",
+    "build:ui": "npm --workspace=@regularcv/builder run build",
+    "build": "npm run build:ui",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/schema/tsconfig.json && tsc -p packages/importers/tsconfig.json && tsc -p packages/templates/tsconfig.json && tsc -p worker/tsconfig.json && tsc -p apps/builder/tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wrangler": "^4.169.0"
+  }
+}

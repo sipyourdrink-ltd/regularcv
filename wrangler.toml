@@ -1,0 +1,42 @@
+name = "regularcv-builder"
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+main = "worker/src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Custom domain routes — replace with your own domain before deploying
+routes = [
+  { pattern = "your-domain.example", custom_domain = true },
+  { pattern = "www.your-domain.example", custom_domain = true }
+]
+
+# Serve Vite-built SPA from apps/builder/dist on Cloudflare Workers Static Assets
+[assets]
+directory = "apps/builder/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/dl/*"]
+
+# KV namespace for CV drafts (plain JSON, TTL 24h), download-link records keyed by a SHA-256
+# token hash (TTL 15m), sessions (TTL 30m), single-use markers (TTL 1h) and rate-limit counters.
+# Create with: npx wrangler kv namespace create CV_KV
+[[kv_namespaces]]
+binding = "CV_KV"
+id = "YOUR_KV_NAMESPACE_ID"
+preview_id = "YOUR_KV_PREVIEW_ID"
+
+# Durable Object for per-IP + per-email rate limiting
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterDO"]
+
+[vars]
+APP_ORIGIN = "https://your-domain.example"
+MAIL_FROM = "regularcv <noreply@your-domain.example>"
+# Secrets (set via `npx wrangler secret put ...` — never commit values):
+# - JWT_SHARED_SECRET
+# - RESEND_API_KEY

@@ -1,0 +1,337 @@
+import "./styles.css";
+import { normalizeCVView, SAMPLE_SYNTHETIC_CV, type CVView, type TemplateMeta } from "@regularcv/schema";
+import { fetchTemplates, forgetSession } from "./api.js";
+import { renderImportStep } from "./components/importStep.js";
+import { renderEditStep } from "./components/editStep.js";
+import { renderGalleryStep, type GalleryFilter } from "./components/galleryStep.js";
+import { renderDownloadPage, renderRequestLinkStep } from "./components/exportStep.js";
+import { renderPrivacyPage, renderTermsPage } from "./components/legalPages.js";
+
+const LOCAL_DRAFT_KEY = "regularcv_cv_draft_v1";
+
+type Step = "import" | "edit" | "gallery" | "export";
+
+interface AppState {
+  route: "/" | "/download" | "/privacy" | "/terms" | "/404";
+  step: Step;
+  view: CVView;
+  hasImported: boolean;
+  templates: TemplateMeta[];
+  templatesLoaded: boolean;
+  selectedId: string;
+  filter: GalleryFilter;
+  areaFilter: string;
+  seed: number;
+  flash: { kind: "ok" | "warn" | "err"; text: string } | null;
+}
+
+function loadSavedDraft(): CVView | null {
+  try {
+    const raw = localStorage.getItem(LOCAL_DRAFT_KEY);
+    if (!raw) return null;
+    return normalizeCVView(JSON.parse(raw) as Partial<CVView>);
+  } catch {
+    return null;
+  }
+}
+
+function detectRoute(): AppState["route"] {
+  const p = location.pathname.replace(/\/+$/, "") || "/";
+  if (p === "/" || p === "/index.html") return "/";
+  if (p === "/download") return "/download";
+  if (p === "/privacy") return "/privacy";
+  if (p === "/terms") return "/terms";
+  return "/404";
+}
+
+const saved = loadSavedDraft();
+
+const state: AppState = {
+  route: detectRoute(),
+  step: saved ? "edit" : "import",
+  view: saved ?? JSON.parse(JSON.stringify(SAMPLE_SYNTHETIC_CV)),
+  hasImported: Boolean(saved),
+  templates: [],
+  templatesLoaded: false,
+  selectedId: "vol3-d02-acid-line",
+  filter: "all",
+  areaFilter: "all",
+  seed: saved?.meta?.seed ?? 20261128,
+  flash: null,
+};
+
+// Surface URL error banners (e.g., from expired or already-used download link redirect)
+const urlErr = new URLSearchParams(location.search).get("error");
+if (urlErr) {
+  const msgs: Record<string, string> = {
+    not_found: "That download link is invalid or was already used (links are single-use).",
+    expired: "That download link expired (links are valid for 15 minutes). Request a fresh one below.",
+    replayed: "That download link was already used.",
+    draft_expired: "Your draft expired (24-hour TTL). Re-import and request a new link.",
+  };
+  state.flash = { kind: "err", text: msgs[urlErr] ?? `Download link error: ${urlErr}` };
+}
+
+let cleanupView: (() => void) | null = null;
+
+async function ensureTemplatesLoaded(): Promise<void> {
+  if (state.templatesLoaded) return;
+  try {
+    state.templates = await fetchTemplates();
+    state.templatesLoaded = true;
+    if (state.templates.length > 0 && !state.templates.some((t) => t.id === state.selectedId)) {
+      state.selectedId = state.templates[0]!.id;
+    }
+  } catch {
+    state.flash = { kind: "err", text: "Could not load template catalog from server." };
+  }
+}
+
+function navigate(route: AppState["route"], step?: Step): void {
+  if (location.pathname !== route) {
+    history.pushState(null, "", route);
+  }
+  state.route = route;
+  if (step) state.step = step;
+  void render();
+}
+
+async function render(): Promise<void> {
+  if (cleanupView) {
+    cleanupView();
+    cleanupView = null;
+  }
+
+  const root = document.getElementById("app")!;
+  root.innerHTML = `
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-in">
+          <a class="brand" href="/" data-route="/">
+            <span class="brand-mark">regularcv<span>.com</span></span>
+          </a>
+          <nav class="top-nav" aria-label="Main navigation">
+            <a class="nav-link ${state.route === "/" ? "on" : ""}" href="/" data-route="/">Builder</a>
+            <a class="nav-link ${state.route === "/download" ? "on" : ""}" href="/download" data-route="/download">Downloads</a>
+            <a class="nav-link ${state.route === "/privacy" ? "on" : ""}" href="/privacy" data-route="/privacy">Privacy</a>
+            <a class="nav-link ${state.route === "/terms" ? "on" : ""}" href="/terms" data-route="/terms">Terms</a>
+          </nav>
+        </div>
+      </header>
+      ${
+        state.route === "/"
+          ? `<div class="stepper-wrap">
+              <div class="stepper" role="navigation" aria-label="Builder steps">
+                <button type="button" class="step-btn ${state.step === "import" ? "on" : ""}" data-step="import"><span class="step-num">01</span> Import</button>
+                <button type="button" class="step-btn ${state.step === "edit" ? "on" : ""}" data-step="edit"><span class="step-num">02</span> Review &amp; edit</button>
+                <button type="button" class="step-btn ${state.step === "gallery" ? "on" : ""}" data-step="gallery"><span class="step-num">03</span> Choose layout</button>
+                <button type="button" class="step-btn ${state.step === "export" ? "on" : ""}" data-step="export"><span class="step-num">04</span> Download link</button>
+              </div>
+            </div>`
+          : ""
+      }
+      <main class="main" id="aj-main"></main>
+      <footer class="footer">
+        <div class="footer-in">
+          <div class="footer-links">
+            <a href="/privacy" data-route="/privacy">Privacy</a>
+            <a href="/terms" data-route="/terms">Terms</a>
+            <a href="/download" data-route="/download">Downloads</a>
+          </div>
+          <div>
+            Made by <a href="https://alexchernysh.com/cv" target="_blank" rel="noopener">Alex Chernysh</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  `;
+
+  // Client-side route links
+  root.querySelectorAll<HTMLAnchorElement>("a[data-route]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.flash = null;
+      navigate(a.dataset.route as AppState["route"]);
+    });
+  });
+
+  // Step switcher
+  root.querySelectorAll<HTMLButtonElement>("button[data-step]").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.flash = null;
+      state.step = b.dataset.step as Step;
+      void render();
+    });
+  });
+
+  const main = root.querySelector("#aj-main") as HTMLElement;
+
+  // Delegated navigation for internal route links rendered inside main content
+  main.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-route]");
+    if (!link) return;
+    e.preventDefault();
+    state.flash = null;
+    const target = link.dataset.route as AppState["route"];
+    navigate(target, target === "/" && state.route === "/404" ? "import" : undefined);
+  });
+
+  if (state.flash) {
+    const b = document.createElement("div");
+    b.className = `banner ${state.flash.kind}`;
+    b.setAttribute("role", "status");
+    b.textContent = state.flash.text;
+    main.appendChild(b);
+  }
+
+  const bodyHost = document.createElement("div");
+  main.appendChild(bodyHost);
+
+  if (state.route === "/404") {
+    bodyHost.innerHTML = `
+      <div class="card not-found">
+        <h1>Page not found</h1>
+        <p class="muted">There is nothing at <code class="mono" id="aj-404-path"></code>.</p>
+        <div class="row-actions">
+          <a class="btn primary" href="/" data-route="/">Back to the builder</a>
+        </div>
+      </div>
+    `;
+    bodyHost.querySelector("#aj-404-path")!.textContent = location.pathname;
+    return;
+  }
+  if (state.route === "/privacy") {
+    renderPrivacyPage(bodyHost);
+    return;
+  }
+  if (state.route === "/terms") {
+    renderTermsPage(bodyHost);
+    return;
+  }
+  if (state.route === "/download") {
+    await ensureTemplatesLoaded();
+    await renderDownloadPage(bodyHost, state.templates, () => {
+      try { localStorage.removeItem(LOCAL_DRAFT_KEY); } catch {}
+      state.flash = { kind: "ok", text: "Your draft and download session have been permanently deleted." };
+      navigate("/", "import");
+    });
+    return;
+  }
+
+  // Main builder steps
+  if (state.step === "import") {
+    renderImportStep(bodyHost, {
+      onImported(view, label) {
+        state.view = view;
+        state.hasImported = true;
+        state.flash = { kind: "ok", text: `Imported from ${label}. Review facts below or jump straight to layouts.` };
+        state.step = "edit";
+        void render();
+      },
+    });
+  } else if (state.step === "edit") {
+    renderEditStep(bodyHost, state.view, {
+      onChange(v) {
+        state.view = v;
+      },
+      onSaveLocal() {
+        try {
+          localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.view));
+          state.flash = { kind: "ok", text: "Draft saved in your browser's localStorage (stays on this device)." };
+          void render();
+        } catch {
+          state.flash = { kind: "err", text: "Could not write to localStorage." };
+          void render();
+        }
+      },
+      async onForgetAll() {
+        try { localStorage.removeItem(LOCAL_DRAFT_KEY); } catch {}
+        await forgetSession();
+        state.view = JSON.parse(JSON.stringify(SAMPLE_SYNTHETIC_CV));
+        state.hasImported = false;
+        state.flash = { kind: "ok", text: "Cleared local draft, browser memory, and any active server session." };
+        state.step = "import";
+        void render();
+      },
+      onNext() {
+        state.flash = null;
+        state.step = "gallery";
+        void render();
+      },
+    });
+  } else if (state.step === "gallery") {
+    await ensureTemplatesLoaded();
+    cleanupView = renderGalleryStep(
+      bodyHost,
+      state.view,
+      {
+        templates: state.templates,
+        selectedId: state.selectedId,
+        filter: state.filter,
+        areaFilter: state.areaFilter,
+        seed: state.seed,
+      },
+      {
+        onSelect(id) {
+          state.selectedId = id;
+          state.flash = null;
+          void render();
+        },
+        onFilter(filter) {
+          state.filter = filter;
+          void render();
+        },
+        onAreaFilter(area) {
+          state.areaFilter = area;
+          void render();
+        },
+        onSeed(seed) {
+          state.seed = seed;
+          void render();
+        },
+        onRequestDownload() {
+          state.flash = null;
+          state.step = "export";
+          void render();
+        },
+      },
+    );
+    // Normalize gallery heading & strip dev/legacy copy without modifying galleryStep.ts
+    const galleryH2 = bodyHost.querySelector("h2");
+    if (galleryH2) {
+      const h1 = document.createElement("h1");
+      h1.textContent = galleryH2.textContent;
+      galleryH2.replaceWith(h1);
+    }
+    bodyHost.querySelectorAll(".preview-bar code").forEach((el) => el.remove());
+    const dlBtn2 = bodyHost.querySelector("#aj-go-download-2");
+    if (dlBtn2) {
+      dlBtn2.textContent = "Get clean download link →";
+    }
+  } else if (state.step === "export") {
+    await ensureTemplatesLoaded();
+    renderRequestLinkStep(bodyHost, {
+      view: state.view,
+      templates: state.templates,
+      selectedId: state.selectedId,
+      seed: state.seed,
+      onBackToGallery() {
+        state.flash = null;
+        state.step = "gallery";
+        void render();
+      },
+      onForgotten() {
+        state.flash = { kind: "ok", text: "Draft and session forgotten." };
+        state.step = "import";
+        void render();
+      },
+    });
+  }
+}
+
+window.addEventListener("popstate", () => {
+  state.route = detectRoute();
+  void render();
+});
+
+void render();
