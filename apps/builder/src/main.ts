@@ -1,11 +1,11 @@
 import "./styles.css";
 import { normalizeCVView, SAMPLE_SYNTHETIC_CV, type CVView, type TemplateMeta } from "@regularcv/schema";
 import { fetchTemplates, forgetSession } from "./api.js";
-import { renderImportStep } from "./components/importStep.js";
-import { renderEditStep } from "./components/editStep.js";
-import { renderGalleryStep, type GalleryFilter } from "./components/galleryStep.js";
-import { renderDownloadPage, renderRequestLinkStep } from "./components/exportStep.js";
-import { renderPrivacyPage, renderTermsPage } from "./components/legalPages.js";
+import { renderImportStep } from "./components/import-step.js";
+import { renderEditStep } from "./components/edit-step.js";
+import { renderGalleryStep, type GalleryFilter } from "./components/gallery-step.js";
+import { renderDownloadPage, renderRequestLinkStep } from "./components/export-step.js";
+import { renderPrivacyPage, renderTermsPage } from "./components/legal-pages.js";
 
 const LOCAL_DRAFT_KEY = "regularcv_cv_draft_v1";
 
