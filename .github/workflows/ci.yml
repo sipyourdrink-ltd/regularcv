@@ -14,11 +14,11 @@ concurrency:
 
 jobs:
   node:
-    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@1944a14aab458637d9051f90d68667cd95fed818 # v1
+    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@e172e71dee69d55e12a50c9dbb26dd3dd102cf0c # v1.2
     with:
       scripts: "typecheck test build"
 
   links:
-    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@1944a14aab458637d9051f90d68667cd95fed818 # v1
+    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@e172e71dee69d55e12a50c9dbb26dd3dd102cf0c # v1.2
     with:
       paths: "README.md"

@@ -425,28 +425,32 @@ async function main() {
       "utf8",
     );
 
-    execFileSync(
-      chromeBin,
-      [
-        "--headless=new",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--force-device-scale-factor=2",
-        "--window-size=1280,640",
-        `--screenshot=${banner2xPath}`,
-        `file://${bannerHtmlPath}`,
-      ],
-      { stdio: "ignore" },
-    );
+    const bannerShot = (scale, out) =>
+      execFileSync(
+        chromeBin,
+        [
+          "--headless=new",
+          "--disable-gpu",
+          "--hide-scrollbars",
+          "--no-first-run",
+          "--no-default-browser-check",
+          `--force-device-scale-factor=${scale}`,
+          "--window-size=1280,640",
+          `--screenshot=${out}`,
+          `file://${bannerHtmlPath}`,
+        ],
+        { stdio: "ignore" },
+      );
 
     if (process.platform === "darwin") {
+      // Supersample at 2x and downscale with sips for smoother type.
+      bannerShot(2, banner2xPath);
       execFileSync("sips", ["-z", "640", "1280", banner2xPath, "--out", bannerOutPath], {
         stdio: "ignore",
       });
     } else {
-      writeFileSync(bannerOutPath, readFileSync(banner2xPath));
+      // No sips off macOS: render at 1x so the file is exactly 1280x640.
+      bannerShot(1, bannerOutPath);
     }
     console.log("Rendered assets/brand/banner.png (1280x640)");
   } finally {

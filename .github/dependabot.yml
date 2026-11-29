@@ -16,6 +16,9 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+      # Our own shared workflows: take new tags without waiting.
+      exclude:
+        - "sipyourdrink-ltd/*"
     groups:
       actions:
         patterns: ["*"]
