@@ -35,35 +35,36 @@ function capUpper(s: string | null | undefined, max: number): string {
 }
 
 function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string {
-  const C: Record<string, string> = {
+  const C = {
     ter: '#a94b2c', och: '#c99632', sag: '#7f9467', tea: '#4d7b74',
     ind: '#34416b', brn: '#3e2d22', buf: '#e2c68f', fle: '#ecd6af',
-  };
-  const dark: Record<string, string> = {
+  } as const;
+  type WoolKey = keyof typeof C;
+  const dark: Record<WoolKey, string> = {
     ter: '#7d3218', och: '#9a6f1e', sag: '#5b6e47', tea: '#355b55',
     ind: '#222c4d', brn: '#2a1d15', buf: '#b99c62', fle: '#c9ad80',
   };
   let defs = '';
-  for (const k of Object.keys(C)) {
+  for (const k of Object.keys(C) as WoolKey[]) {
     for (const rot of [0, 90]) {
       defs += `<pattern id="${ID}-w${k}${rot}" width="12" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})"><rect width="12" height="3" fill="${C[k]}"/><line x1="0" y1="2.6" x2="12" y2="2.6" stroke="${dark[k]}" stroke-width=".7" opacity=".75"/><line x1="6" y1="0" x2="6" y2="3" stroke="${dark[k]}" stroke-width=".5" opacity=".4"/></pattern>`;
     }
   }
   defs += `<pattern id="${ID}-sail" width="16" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="${C.och}"/><rect x="8" width="8" height="4" fill="${C.ter}"/></pattern>`;
 
-  const W = (k: string, r = 0) => `url(#${ID}-w${k}${r})`;
+  const W = (k: WoolKey, r = 0) => `url(#${ID}-w${k}${r})`;
   const ST = `stroke="${C.brn}" stroke-width="2" stroke-dasharray="3.2 1.4" stroke-linecap="round" stroke-linejoin="round"`;
   let g = '';
   const P = (d: string, fill = 'none', extra = '') => {
     g += `<path d="${d}" fill="${fill}" ${ST} ${extra}/>`;
   };
-  const L = (x1: number, y1: number, x2: number, y2: number, col = C.brn, w = 2.2) => {
+  const L = (x1: number, y1: number, x2: number, y2: number, col: string = C.brn, w = 2.2) => {
     g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="3.2 1.4" stroke-linecap="round"/>`;
   };
   const circ = (cx: number, cy: number, r: number, fill: string) => {
     g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" ${ST}/>`;
   };
-  const txt = (x: number, y: number, t: string, s = 11.5, col = C.ind) => {
+  const txt = (x: number, y: number, t: string, s = 11.5, col: string = C.ind) => {
     if (!t) return;
     g += `<text x="${x}" y="${y}" text-anchor="middle" font-family="Uncial Antiqua" font-size="${s}" fill="${col}" letter-spacing=".5">${esc(t)}</text>`;
   };
@@ -73,7 +74,7 @@ function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string
     if (c.l2) txt(x, y + 15, capUpper(c.l2, max2), size);
   };
 
-  function person(x: number, y: number, col = 'ter', pose = 'down', dir = 1, s = 1) {
+  function person(x: number, y: number, col: WoolKey = 'ter', pose = 'down', dir = 1, s = 1) {
     const X = (v: number) => x + v * s * dir;
     const Y = (v: number) => y - v * s;
     L(X(-5), y, X(-3), Y(35), C.brn, 2.4); L(X(5), y, X(3), Y(35), C.brn, 2.4);
@@ -115,8 +116,9 @@ function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string
   }
   function ship(x0: number, x1: number, y: number) {
     const m = (x0 + x1) / 2;
+    const shieldCols: readonly WoolKey[] = ['och', 'ind', 'sag'];
     P(`M ${x0} ${y - 20} Q ${x0 + 14} ${y + 8} ${x0 + 50} ${y + 10} L ${x1 - 50} ${y + 10} Q ${x1 - 14} ${y + 8} ${x1} ${y - 20} L ${x1 - 20} ${y} L ${x0 + 20} ${y} Z`, W('ter'));
-    for (let k = 0; k < 7; k++) circ(x0 + 34 + k * ((x1 - x0 - 68) / 6), y - 2, 5.5, W(['och', 'ind', 'sag'][k % 3]));
+    for (let k = 0; k < 7; k++) circ(x0 + 34 + k * ((x1 - x0 - 68) / 6), y - 2, 5.5, W(shieldCols[k % 3] ?? 'och'));
     L(m, y - 2, m, y - 108, C.brn, 2.8);
     P(`M ${m - 42} ${y - 98} L ${m + 42} ${y - 98} L ${m + 50} ${y - 34} L ${m - 50} ${y - 34} Z`, `url(#${ID}-sail)`);
     L(m - 44, y - 98, m + 44, y - 98, C.brn, 3);
@@ -128,7 +130,7 @@ function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string
       P(d, 'none', `stroke="${r % 2 ? C.ind : C.tea}" stroke-width="2.2"`);
     }
   }
-  function gear(cx: number, cy: number, r: number, col = 'och') {
+  function gear(cx: number, cy: number, r: number, col: WoolKey = 'och') {
     let d = '';
     for (let i = 0; i < 20; i++) {
       const a = (i / 20) * Math.PI * 2;
@@ -153,13 +155,14 @@ function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string
     L(x - s, y, x + s, y, C.och, 2); L(x, y - s, x, y + s, C.och, 2);
   }
   function band(T: number) {
+    const borderCols: readonly WoolKey[] = ['ind', 'ter', 'och'];
     g += `<rect x="24" y="${T}" width="746" height="248" fill="#efe4c9" opacity=".55"/>`;
-    for (const [a, b] of [[T, T + 26], [T + 222, T + 248]]) {
+    for (const [a, b] of [[T, T + 26], [T + 222, T + 248]] as const) {
       L(24, a, 770, a, C.ter, 2.4); L(24, b, 770, b, C.ter, 2.4);
       let i = 0;
       for (let x = 24; x < 770; x += 46) {
         L(x, a, x + (i % 2 ? 28 : 0), b, C.sag, 2);
-        g += `<circle cx="${x + 23}" cy="${(a + b) / 2}" r="4" fill="${W(['ind', 'ter', 'och'][i % 3])}"/>`;
+        g += `<circle cx="${x + 23}" cy="${(a + b) / 2}" r="4" fill="${W(borderCols[i % 3] ?? 'ind')}"/>`;
         i++;
       }
     }
@@ -198,10 +201,12 @@ function buildTapestrySvg(captions: SceneCaption[], scrollLabel: string): string
   tree(260, 772, 934);
   captionAt(440, 772, 6, 24, 24, 11.2);
   person(288, 934, 'ind', 'up');
+  const archCols: readonly WoolKey[] = ['sag', 'tea', 'och', 'sag', 'tea'];
+  const archPeopleCols: readonly WoolKey[] = ['ter', 'ind', 'ter', 'ind', 'ter'];
   for (let k = 0; k < 5; k++) {
     const x = 314 + k * 32;
-    P(`M ${x} 934 V 878 A 14 14 0 0 1 ${x + 28} 878 V 934`, W(['sag', 'tea', 'och', 'sag', 'tea'][k], 90));
-    person(x + 14, 930, ['ter', 'ind', 'ter', 'ind', 'ter'][k], 'down', 1, 0.42);
+    P(`M ${x} 934 V 878 A 14 14 0 0 1 ${x + 28} 878 V 934`, W(archCols[k] ?? 'sag', 90));
+    person(x + 14, 930, archPeopleCols[k] ?? 'ter', 'down', 1, 0.42);
   }
   P('M 524 854 L 560 860 L 596 854 L 596 890 L 560 896 L 524 890 Z', W('buf'));
   tree(620, 772, 934);

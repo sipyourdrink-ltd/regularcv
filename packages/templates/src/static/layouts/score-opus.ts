@@ -53,7 +53,7 @@ function renderStaff(notes: string[], mi: number, dyn: string): string {
   const step = (W - 84) / Math.max(1, notes.length);
   notes.forEach((n, i) => {
     const x = 70 + i * step + step / 2;
-    const pos = [3, 1, 4, 2, 0, 3, 1, 5][(i + mi * 2) % 8];
+    const pos = [3, 1, 4, 2, 0, 3, 1, 5][(i + mi * 2) % 8] ?? 3;
     const y = 13 + pos * 3.2 + 6;
     s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.8" ry="3.4" transform="rotate(-20 ${x.toFixed(1)} ${y.toFixed(1)})" fill="#141414"/><line x1="${(x + 4.4).toFixed(1)}" x2="${(x + 4.4).toFixed(1)}" y1="${y.toFixed(1)}" y2="${(y - 20).toFixed(1)}" stroke="#141414" stroke-width="1.1"/>`;
     s += `<text x="${x.toFixed(1)}" y="${H - 3}" font-size="8.6" font-style="italic" text-anchor="middle">${esc(n)}</text>`;
@@ -96,7 +96,7 @@ export const scoreOpusTemplate: Template = {
           title: `${roman(i + 1)}. ${TEMPI[i % TEMPI.length]}`,
           when: j.when,
           cap,
-          dyn: DYNAMICS[i % DYNAMICS.length],
+          dyn: DYNAMICS[i % DYNAMICS.length] ?? 'mf',
           notes: pickNotes(cap, [jobHeader(j).slice(0, 10), j.when]),
         });
       });
@@ -106,7 +106,7 @@ export const scoreOpusTemplate: Template = {
       const earlyCap = early.map((j) => `${j.when}, ${jobHeader(j)}: ${jobFullText(j)}`).join('; ') + '.';
       mvts.push({
         title: `I. ${TEMPI[0]}`,
-        when: `${early[0].when} / ${early[1].when}`,
+        when: `${early[0]?.when ?? ''} / ${early[1]?.when ?? ''}`,
         cap: earlyCap,
         dyn: 'p',
         notes: pickNotes(earlyCap, ['opening', 'prelude']),
@@ -117,7 +117,7 @@ export const scoreOpusTemplate: Template = {
           title: `${roman(idx + 2)}. ${TEMPI[(idx + 1) % TEMPI.length]}`,
           when: j.when,
           cap,
-          dyn: DYNAMICS[(idx + 1) % DYNAMICS.length],
+          dyn: DYNAMICS[(idx + 1) % DYNAMICS.length] ?? 'mf',
           notes: pickNotes(cap, [jobHeader(j).slice(0, 10), j.when]),
         });
       });
@@ -135,7 +135,10 @@ export const scoreOpusTemplate: Template = {
         parts.push(`Cadenza: ${proofs.map(proofSummary).join('; ')}.`);
       }
       const finNotes = h
-        ? [...h.features.slice(0, 6).map((f) => f.split(/\s+/)[0]), ...(proofs[0] ? [proofs[0].doc.split(/\s+/)[0]] : [])]
+        ? [
+            ...h.features.slice(0, 6).map((f) => f.split(/\s+/)[0] ?? ''),
+            ...(proofs[0] ? [proofs[0].doc.split(/\s+/)[0] ?? ''] : []),
+          ].filter(Boolean)
         : ['cadenza', 'finale'];
       mvts.push({
         title: `${finNum}. Finale${h ? `: ${h.name}` : ''}`,

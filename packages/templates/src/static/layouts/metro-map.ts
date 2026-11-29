@@ -47,7 +47,9 @@ export const metroMapTemplate: Template = {
     const maxJobs = Math.min(chrono.length, 6);
     for (let i = 0; i < maxJobs; i++) {
       const j = chrono[i];
-      const [cx, cy, pos] = stationCoords[i];
+      const coord = stationCoords[i];
+      if (!j || !coord) continue;
+      const [cx, cy, pos] = coord;
       const r = i === 0 || i === maxJobs - 1 ? 10 : 9;
       stationsSvg.push(`<circle cx="${cx}" cy="${cy}" r="${r}"/>`);
       const main = jobHeader(j);

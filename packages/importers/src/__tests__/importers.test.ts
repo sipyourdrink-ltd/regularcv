@@ -1,13 +1,12 @@
 import { describe, expect, test } from "vitest";
 import { SAMPLE_SYNTHETIC_CV, fromView } from "@regularcv/schema";
 import {
-  buildSamplePdf,
-  buildTestZip,
   parseJsonResume,
   parseLinkedInZip,
   parsePdfCV,
   parsePlainTextCV,
 } from "../index.js";
+import { buildSamplePdf, buildTestZip } from "./test-builders.js";
 
 describe("Importers", () => {
   test("parsePlainTextCV extracts name, role, contact, jobs (including org: null), stack, languages", () => {

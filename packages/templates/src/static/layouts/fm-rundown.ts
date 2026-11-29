@@ -53,7 +53,7 @@ export const fmRundownTemplate: Template = {
     const vuLevels = [0.3, 0.5, 0.7, 0.9, 0.6, 0.8, 1, 0.7, 0.5, 0.9, 0.8, 0.6];
     let vuBars = '';
     for (let i = 0; i < 24; i++) {
-      const v = vuLevels[i % 12];
+      const v = vuLevels[i % 12] ?? 0.5;
       const fill = i > 18 ? '#ff3b30' : i > 14 ? '#e9c46a' : '#3ccf6e';
       vuBars += `<rect x="${(12 + i * 7.4).toFixed(1)}" y="${(68 - v * 54).toFixed(1)}" width="5" height="${(v * 54).toFixed(1)}" fill="${fill}"/>`;
     }

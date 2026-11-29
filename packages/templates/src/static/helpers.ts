@@ -1,12 +1,8 @@
+import { escapeHtml } from '@regularcv/schema';
 import type { CVView, SlotSpec } from './types.js';
 
 export function esc(s: unknown): string {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return escapeHtml(String(s ?? ''));
 }
 
 export function mulberry32(seed: number): () => number {
@@ -44,7 +40,7 @@ export function firstName(name: string): string {
 
 export function lastName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  return parts.length > 1 ? parts[parts.length - 1] : parts[0] || name;
+  return (parts.length > 1 ? parts[parts.length - 1] : parts[0]) || name;
 }
 
 export function initials(name: string): string {
@@ -57,7 +53,7 @@ export function initials(name: string): string {
 
 export function shortBase(base?: string): string {
   if (!base) return '';
-  return base.split(',')[0].trim();
+  return (base.split(',')[0] ?? '').trim();
 }
 
 export function extractYears(text: string): number[] {

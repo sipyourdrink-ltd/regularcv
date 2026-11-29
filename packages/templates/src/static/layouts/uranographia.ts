@@ -68,15 +68,18 @@ export const uranographiaTemplate: Template = {
     let labelsSvg = '';
 
     chrono.forEach((j, idx) => {
-      const [ax, ay] = anchors[idx];
+      const anchor = anchors[idx];
+      if (!anchor) return;
+      const [ax, ay] = anchor;
       // Small deterministic 4-star polygon around anchor
+      const firstPt: [number, number] = [ax - 24, ay - 16];
       const pts: [number, number][] = [
-        [ax - 24, ay - 16],
+        firstPt,
         [ax + 20, ay - 22],
         [ax + 26, ay + 18],
         [ax - 18, ay + 20],
       ];
-      linesSvg += `<polyline points="${[...pts, pts[0]].map((p) => p.join(',')).join(' ')}"/>`;
+      linesSvg += `<polyline points="${[...pts, firstPt].map((p) => p.join(',')).join(' ')}"/>`;
       pts.forEach(([sx, sy], si) => {
         starsSvg += `<circle cx="${sx}" cy="${sy}" r="${si === 0 ? 3.1 : 2.3}" fill="#fffaf0"/>`;
       });
@@ -134,13 +137,14 @@ export const uranographiaTemplate: Template = {
     }
 
     // Ecliptic path through active anchors
-    const eclPts: [number, number][] = [[30, 760], ...anchors.slice(0, chrono.length)];
-    let eclD = `M ${eclPts[0][0]} ${eclPts[0][1]}`;
+    const startPt: [number, number] = [30, 760];
+    const eclPts: [number, number][] = [startPt, ...anchors.slice(0, chrono.length)];
+    let eclD = `M ${startPt[0]} ${startPt[1]}`;
     for (let i = 0; i < eclPts.length - 1; i++) {
-      const pA = eclPts[Math.max(0, i - 1)];
-      const pB = eclPts[i];
-      const pC = eclPts[i + 1];
-      const pD = eclPts[Math.min(eclPts.length - 1, i + 2)];
+      const pA = eclPts[Math.max(0, i - 1)] ?? startPt;
+      const pB = eclPts[i] ?? startPt;
+      const pC = eclPts[i + 1] ?? startPt;
+      const pD = eclPts[Math.min(eclPts.length - 1, i + 2)] ?? startPt;
       const c1x = pB[0] + (pC[0] - pA[0]) / 6;
       const c1y = pB[1] + (pC[1] - pA[1]) / 6;
       const c2x = pC[0] - (pD[0] - pB[0]) / 6;

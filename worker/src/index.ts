@@ -16,7 +16,7 @@
 import { normalizeCVView, type CVView } from "@regularcv/schema";
 import { getPublicCatalog, getPublicTemplate } from "@regularcv/templates";
 import type { Env } from "./env.js";
-import { sendMagicLinkEmail } from "./email.js";
+import { sendMagicLinkEmail, type EmailSenderDeps } from "./email.js";
 import { renderCleanExport, renderWatermarkedPreview } from "./export.js";
 import { signSession, verifyJwt } from "./jwt.js";
 import {
@@ -139,7 +139,16 @@ async function authenticateSession(
   };
 }
 
-export async function handleRequest(request: Request, env: Env): Promise<Response> {
+export interface WorkerDeps extends EmailSenderDeps {
+  logError?: (...args: unknown[]) => void;
+}
+
+export async function handleRequest(
+  request: Request,
+  env: Env,
+  deps: WorkerDeps = {},
+): Promise<Response> {
+  const { logError = console.error } = deps;
   const url = new URL(request.url);
   const { pathname } = url;
   const method = request.method.toUpperCase();
@@ -247,9 +256,9 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     const origin = resolveOrigin(request, env);
     const link = `${origin}/dl/${encodeURIComponent(rawToken)}`;
 
-    const sent = await sendMagicLinkEmail(env, { to: email, link });
+    const sent = await sendMagicLinkEmail(env, { to: email, link }, deps);
     if (!sent.ok) {
-      console.error("[regularcv/mail] send failed:", sent.reason, sent.detail ?? "");
+      logError("[regularcv/mail] send failed:", sent.reason, sent.detail ?? "");
     }
 
     return json(GENERIC_LINK_ACK, 202);
@@ -279,7 +288,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     try {
       sessionJwt = await signSession(record.email, draft.draftId, sess.sid, env.JWT_SHARED_SECRET);
     } catch (err) {
-      console.error("[regularcv/auth] signSession error:", err);
+      logError("[regularcv/auth] signSession error:", err);
       return redirect303("/?error=server_config");
     }
 
@@ -380,5 +389,5 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 }
 
 export default {
-  fetch: handleRequest,
+  fetch: (request, env) => handleRequest(request, env),
 } satisfies ExportedHandler<Env>;

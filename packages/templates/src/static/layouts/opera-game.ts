@@ -109,9 +109,10 @@ export const operaGameTemplate: Template = {
         `<p><b>15.Bxd7+ Nxd7 16.Qb8+<span class="ex">!!</span> Nxb8</b> <span class="y">${esc([h.since, h.name].filter(Boolean).join(' · '))}</span> ${esc(h.role)} — ${esc(h.what)}${h.license ? ` (${esc(h.license)})` : ''}${h.features.length ? `: ${esc(h.features.join(', '))}` : ''}.${h.duties.length ? ' ' + esc(h.duties.join(', ')) + '.' : ''}${h.install ? ` <i>${esc(h.install)}</i>.` : ''}</p>`,
       );
     }
-    if (proofs.length) {
+    const p0 = proofs[0];
+    if (p0) {
       moveParagraphs.push(
-        `<p><b>17.Rd8# 1–0</b> <span class="y">${esc([proofs[0].doc, proofs[0].section].filter(Boolean).join(' · '))}</span> ${proofs.map((p) => esc(proofSummary(p))).join('; ')}. A mate anyone can verify.</p>`,
+        `<p><b>17.Rd8# 1–0</b> <span class="y">${esc([p0.doc, p0.section].filter(Boolean).join(' · '))}</span> ${proofs.map((p) => esc(proofSummary(p))).join('; ')}. A mate anyone can verify.</p>`,
       );
     }
 
