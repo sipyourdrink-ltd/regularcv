@@ -39,7 +39,9 @@ function unescapePdfString(s: string): string {
 /** Extract plain text from a PDF buffer using pdfjs-dist (browser) with pure-JS fallback. */
 export async function extractPdfText(bytes: Uint8Array): Promise<string> {
   try {
-    const pdfjs = await import("pdfjs-dist");
+    // Legacy build: transpiled for older engines (no Promise.try requirement),
+    // so Node 22 and browsers before Chrome 128 / Safari 18.2 still parse here.
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
     const task = pdfjs.getDocument({
       data: bytes.slice(),
       useWorkerFetch: false,
@@ -67,7 +69,7 @@ export async function extractPdfText(bytes: Uint8Array): Promise<string> {
       if (line.trim()) lines.push(line.trim());
       pages.push(lines.join("\n"));
     }
-    await doc.destroy();
+    await task.destroy();
     const out = pages.join("\n\n").trim();
     if (out.length > 0) return out;
   } catch {
