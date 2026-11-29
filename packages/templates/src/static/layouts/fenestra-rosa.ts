@@ -61,8 +61,8 @@ export const fenestraRosaTemplate: Template = {
       const a0 = -90 - outerStep / 2 + i * outerStep;
       const a1 = a0 + outerStep;
       const am = a0 + outerStep / 2;
-      glassSvg += `<path d="${sector(250, 322, a0, a1)}" fill="${grad('o' + i, jewel[i % 6])}" stroke="${LEAD}" stroke-width="4"/>`;
-      const lbl = panes[i % panes.length];
+      glassSvg += `<path d="${sector(250, 322, a0, a1)}" fill="${grad('o' + i, jewel[i % 6] ?? '#b3132b')}" stroke="${LEAD}" stroke-width="4"/>`;
+      const lbl = panes[i % panes.length] ?? '';
       const [x, y] = P(286, am);
       let rot = am + 90;
       if (am > 0 && am < 180) rot = am - 90;
@@ -81,7 +81,7 @@ export const fenestraRosaTemplate: Template = {
     medJobs.forEach((j, i) => {
       const a = -90 + i * mStep;
       const [x, y] = P(204, a);
-      glassSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="41" fill="#0f0d10"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="38" fill="${grad('m' + i, mcol[i % 6])}" stroke="${LEAD}" stroke-width="4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30" fill="none" stroke="${LEAD}" stroke-width="1.6" opacity=".7"/>`;
+      glassSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="41" fill="#0f0d10"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="38" fill="${grad('m' + i, mcol[i % 6] ?? '#6b3fa0')}" stroke="${LEAD}" stroke-width="4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30" fill="none" stroke="${LEAD}" stroke-width="1.6" opacity=".7"/>`;
       textSvg += `<text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="15" fill="#fff" font-family="Marcellus SC" style="paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:2.4px">${roman(i + 1)}</text>`;
       textSvg += `<text x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" text-anchor="middle" font-size="7.2" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:2px">${esc(jobHeader(j).toUpperCase().slice(0, 12))}</text>`;
       textSvg += `<text x="${x.toFixed(1)}" y="${(y + 17).toFixed(1)}" text-anchor="middle" font-size="7.2" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:2px">${esc(j.when.slice(0, 11))}</text>`;

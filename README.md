@@ -1,14 +1,40 @@
-# regularcv
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg">
+  <img alt="regularcv — Local-first CV builder with 69 printable, interactive, and generative layouts" src="assets/brand/header-light.svg" width="100%">
+</picture>
+
+<p align="left">
+  <a href="https://regularcv.com"><strong>Live demo: regularcv.com</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/sipyourdrink-ltd/regularcv/actions/workflows/ci.yml"><img src="https://github.com/sipyourdrink-ltd/regularcv/actions/workflows/ci.yml/badge.svg" alt="CI" valign="middle"></a>
+  &nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-873A08" alt="Apache-2.0 License" valign="middle"></a>
+</p>
 
 Interactive CV builder behind [regularcv.com](https://regularcv.com): import your CV locally in the browser, preview 69 layouts with live watermarks, and download a clean self-contained HTML file via a single-use email link.
 
 ## What it does
 
-- **Local import in the browser:** paste plain text, drop a PDF (parsed client-side via `pdfjs-dist`), upload a [JSON Resume v1](https://jsonresume.org/schema/) file, or drop a LinkedIn data-export ZIP (parsed client-side via `fflate`). Nothing is uploaded during editing.
-- **69 layouts:** 25 static A4 layouts (starting with a clean `Plain CV`), 14 interactive/animated layouts (vol. 3), and 30 `CVView`-native animated, still, and game layouts (vol. 4).
+- **Local import in the browser:** paste plain text, drop a PDF (parsed client-side via `pdfjs-dist`), upload a [JSON Resume v1](https://jsonresume.org/schema/) file, or drop a LinkedIn data-export ZIP (parsed client-side via native `DecompressionStream`). Nothing is uploaded during editing.
+- **69 public layouts:** 25 static A4 layouts (starting with a clean `Plain CV`, plus 12 editorial posters and 12 archival plates), 14 interactive/animated layouts (vol. 3), and 30 `CVView`-native animated, still, and game layouts (vol. 4).
+- **Fact-checked `CVView` schema:** flags invented percentages, star ratings, or missing role metadata without silently mutating overlapping career dates or independent (`org: null`) work.
 - **Watermarked live preview:** previews render inside a sandboxed `iframe` with `PREVIEW · regularcv.com` overlays, masked contact details, canvas stamping, and print disabled.
-- **Single-use download link:** requesting a download stores the draft in Cloudflare KV (24-hour TTL), hashes a random link token with `SHA-256` (15-minute TTL, single use), and sends the link by email via Resend. Opening the link burns the token and sets a 30-minute `HS256`-signed session cookie (`HttpOnly; Secure; SameSite=Lax`) to unlock clean exports.
+- **Single-use download link:** requesting a download stores the draft in Cloudflare KV (24-hour TTL), hashes a random 32-byte link token with `SHA-256` (15-minute TTL, single use), and sends the link by email via Resend. Opening the link burns the token and sets a 30-minute `HS256`-signed session cookie (`HttpOnly; Secure; SameSite=Lax`) to unlock clean exports.
 - **Offline-ready exports:** download a single self-contained `.html` file (zero external font or network requests, opens directly from `file://`), a JSON Resume v1 `.json` file, or a deterministic `.recipe.json` with SHA-256 verification.
+
+## Layout gallery sample
+
+All 69 templates render from the same typed `CVView` payload (shown below with the built-in synthetic fixture `SAMPLE_SYNTHETIC_CV`):
+
+| Plain CV (`plain`) | Suprematism (`suprematism`) | Uranographia (`uranographia`) |
+| :---: | :---: | :---: |
+| <img src="assets/previews/plain.webp" alt="Plain CV layout preview" width="260"> | <img src="assets/previews/suprematism.webp" alt="Suprematist Composition layout preview" width="260"> | <img src="assets/previews/uranographia.webp" alt="Uranographia layout preview" width="260"> |
+| Classic serif baseline · zero ornament | Editorial poster · geometric A4 | Archival celestial star-chart plate |
+
+| Bayeux Tapestry (`bayeux-embroidery`) | 303 Acid Line (`vol3-d02-acid-line`) | Numbers Station (`vol4-d15-numbers-station`) |
+| :---: | :---: | :---: |
+| <img src="assets/previews/bayeux-embroidery.webp" alt="Bayeux Tapestry layout preview" width="260"> | <img src="assets/previews/vol3-d02-acid-line.webp" alt="303 Acid Line layout preview" width="260"> | <img src="assets/previews/vol4-d15-numbers-station.webp" alt="Numbers Station layout preview" width="260"> |
+| Three-band linen chronicle · static A4 | Interactive TB-303 step sequencer · vol. 3 | Shortwave cipher receiver · vol. 4 |
 
 ## Privacy
 
@@ -20,10 +46,10 @@ Interactive CV builder behind [regularcv.com](https://regularcv.com): import you
 
 | Component | Path | Responsibility |
 | --- | --- | --- |
-| Schema & fact rules | `packages/schema` | `CVView` types, JSON Resume v1 `toView`/`fromView`, slot `fit()`, fact checks |
-| Client importers | `packages/importers` | Plain text, PDF, JSON Resume, and LinkedIn ZIP parsers (browser-side) |
-| Template engine | `packages/templates` | 69 layout renderers (static + vol. 3 + vol. 4), preview watermarker, HTML document builder |
-| Builder SPA | `apps/builder` | Vite + TypeScript UI (Import → Edit → Gallery → Download) |
+| Schema & fact rules | `packages/schema` | `CVView` types, JSON Resume v1 `toView`/`fromView`, slot `fit()`, fact checks, HTML escaping |
+| Client importers | `packages/importers` | Browser-pure plain text, PDF, JSON Resume, and LinkedIn ZIP parsers |
+| Template engine | `packages/templates` | 69 layout renderers (`src/static/layouts/*`, `vol3-renderer.ts`, `vol4-renderer.ts`), catalog metadata (`catalog.ts`), preview watermarker (`watermark.ts`), standalone HTML wrapper (`document-renderer.ts`) |
+| Builder SPA | `apps/builder` | Vite + TypeScript UI (`import-step`, `edit-step`, `gallery-step`, `export-step`, `legal-pages`) |
 | Edge Worker | `worker` | Cloudflare Worker serving static assets, `POST /api/preview`, `POST /api/link`, `GET /dl/:token`, `GET /api/export`, `DELETE /api/session`, KV draft/token/session store, Durable Object rate limiter (`RateLimiterDO`), Resend mailer |
 
 ## Local development
@@ -56,6 +82,12 @@ Or pass the variables inline without `.dev.vars`:
 npx wrangler dev --var DEV_MODE:1 --var JWT_SHARED_SECRET:dev-secret-at-least-16-chars
 ```
 
+To regenerate the brand headers, `1280×640` social preview (`assets/brand/banner.png`), and WebP template previews from `SAMPLE_SYNTHETIC_CV` (requires headless Chrome/Chromium and `cwebp`):
+
+```bash
+npm run generate:media
+```
+
 ## Deploy your own instance
 
 1. **Create a Cloudflare KV namespace:**
@@ -69,7 +101,7 @@ npx wrangler dev --var DEV_MODE:1 --var JWT_SHARED_SECRET:dev-secret-at-least-16
    npx wrangler secret put JWT_SHARED_SECRET
    npx wrangler secret put RESEND_API_KEY
    ```
-4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts` and `apps/builder/src/components/gallery-step.ts`; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `vol3-renderer.ts` and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts` and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
+4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark, and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts`, and `apps/builder/src/components/gallery-step.ts`; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `vol3-renderer.ts`, and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts`, and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
 5. **Build and deploy:**
    ```bash
    npm run build
@@ -80,4 +112,4 @@ npx wrangler dev --var DEV_MODE:1 --var JWT_SHARED_SECRET:dev-secret-at-least-16
 
 [Apache-2.0](LICENSE)
 
-Author: Alex Chernysh
+Author: [Alex Chernysh](https://github.com/chernistry)

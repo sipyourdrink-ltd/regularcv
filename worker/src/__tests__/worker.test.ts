@@ -489,7 +489,8 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
 
   test("SEC-6: localhost.attacker.tld does not bypass APP_ORIGIN in prod mode & x-forwarded-for ignored in prod", async () => {
     const prodEnv: Env = { ...env, DEV_MODE: "0", APP_ORIGIN: "https://regularcv.com" };
-    // Missing RESEND_API_KEY in prod logs error rather than sending mail, while still validating origin/cookie
+    const mailErrors: unknown[][] = [];
+    // Missing RESEND_API_KEY in prod reports via injected logError rather than sending mail
     const res = await handleRequest(
       new Request("https://localhost.attacker.tld/api/link", {
         method: "POST",
@@ -504,31 +505,32 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
         }),
       }),
       prodEnv,
+      { logError: (...args) => mailErrors.push(args) },
     );
     expect(res.status).toBe(202);
+    expect(mailErrors).toHaveLength(1);
+    expect(mailErrors[0]?.[1]).toBe("no_api_key");
     // Verify draft & ml record were created under prodEnv and x-forwarded-for wasn't trusted as distinct IP
     const ipKeys = [...kv._store.keys()];
     expect(ipKeys.some((k) => k.startsWith("ml:"))).toBe(true);
   });
 
-  test("MAIL_FROM uses regularcv.com <noreply@regularcv.com> with no Reply-To header", async () => {
+  test("MAIL_FROM uses regularcv.com <noreply@regularcv.com> with no Reply-To header via injected fetchFn", async () => {
     const captured: Record<string, unknown>[] = [];
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
-      captured.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
-      return new Response(JSON.stringify({ id: "msg_mock_1" }), { status: 200 });
-    });
-    try {
-      const res = await sendMagicLinkEmail(
-        { RESEND_API_KEY: "re_test_mock_only", DEV_MODE: "0" },
-        { to: "priya@nair-systems.example", link: "https://regularcv.com/dl/tok" },
-      );
-      expect(res).toEqual({ ok: true, id: "msg_mock_1" });
-      expect(captured[0]?.from).toBe("regularcv.com <noreply@regularcv.com>");
-      expect(captured[0]).not.toHaveProperty("reply_to");
-      expect(captured[0]).not.toHaveProperty("replyTo");
-    } finally {
-      fetchSpy.mockRestore();
-    }
+    const res = await sendMagicLinkEmail(
+      { RESEND_API_KEY: "re_test_mock_only", DEV_MODE: "0" },
+      { to: "priya@nair-systems.example", link: "https://regularcv.com/dl/tok" },
+      {
+        fetchFn: async (_url, init) => {
+          captured.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
+          return new Response(JSON.stringify({ id: "msg_mock_1" }), { status: 200 });
+        },
+      },
+    );
+    expect(res).toEqual({ ok: true, id: "msg_mock_1" });
+    expect(captured[0]?.from).toBe("regularcv.com <noreply@regularcv.com>");
+    expect(captured[0]).not.toHaveProperty("reply_to");
+    expect(captured[0]).not.toHaveProperty("replyTo");
   });
 
   test("GET /api/templates returns 69 public templates (all public: plain first + sanitized opera-game & bayeux-embroidery + 30 vol.4), and POST /api/link allows up to 69 templates", async () => {

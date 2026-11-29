@@ -243,7 +243,7 @@ export const assemblyDrawingTemplate: Template = {
     <line x1="108" y1="578" x2="514" y2="578" marker-start="url(#${ID}-a)" marker-end="url(#${ID}-a)"/>
   </g>
   <g font-size="10" text-anchor="middle">
-    <text x="189" y="544">${esc(dimLabels[0])}</text><text x="351.6" y="544">${esc(dimLabels[1])}</text><text x="453" y="544">${esc(dimLabels[2].slice(0, 9))}</text><text x="494" y="544">${esc(dimLabels[3].slice(0, 8))}</text>
+    <text x="189" y="544">${esc(dimLabels[0])}</text><text x="351.6" y="544">${esc(dimLabels[1])}</text><text x="453" y="544">${esc((dimLabels[2] ?? '').slice(0, 9))}</text><text x="494" y="544">${esc((dimLabels[3] ?? '').slice(0, 8))}</text>
     <text x="311" y="574">${esc(span)}*</text>
   </g>
   <g stroke="#3b3786" fill="none">

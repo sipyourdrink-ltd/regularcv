@@ -4,6 +4,7 @@
  * In dev mode (DEV_MODE === "1" or missing RESEND_API_KEY in local dev), logs the link
  * instead of calling Resend — never sends real email during local tests.
  */
+import { escapeHtml } from "@regularcv/schema";
 import type { Env } from "./env.js";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
@@ -14,18 +15,14 @@ export interface SendMagicLinkInput {
   link: string;
 }
 
+export interface EmailSenderDeps {
+  fetchFn?: typeof fetch;
+  log?: (message: string) => void;
+}
+
 export type SendMagicLinkResult =
   | { ok: true; id: string; devLogged?: boolean }
   | { ok: false; reason: "no_api_key" | "send_failed"; detail?: string };
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function buildHtml(link: string): string {
   return `<!doctype html>
@@ -56,9 +53,12 @@ function buildText(link: string): string {
 export async function sendMagicLinkEmail(
   env: Pick<Env, "RESEND_API_KEY" | "MAIL_FROM" | "DEV_MODE">,
   input: SendMagicLinkInput,
+  deps: EmailSenderDeps = {},
 ): Promise<SendMagicLinkResult> {
+  const { fetchFn = fetch, log = console.log } = deps;
+
   if (env.DEV_MODE === "1") {
-    console.log(`[regularcv/dev-magic-link] to=${input.to} link=${input.link}`);
+    log(`[regularcv/dev-magic-link] to=${input.to} link=${input.link}`);
     return { ok: true, id: "dev-logged", devLogged: true };
   }
 
@@ -77,7 +77,7 @@ export async function sendMagicLinkEmail(
 
   let res: Response;
   try {
-    res = await fetch(RESEND_ENDPOINT, {
+    res = await fetchFn(RESEND_ENDPOINT, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,

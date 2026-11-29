@@ -81,9 +81,10 @@ export const scatteringAmplitudeTemplate: Template = {
       `<path d="M ${x - 7} ${Y - 6} L ${x + 3} ${Y} L ${x - 7} ${Y + 6}"/>`;
     fg += arrow(86);
     for (let i = 0; i < xs.length; i++) {
-      const nextX = i < xs.length - 1 ? xs[i + 1] : 684;
-      fg += arrow(Math.round((xs[i] + nextX) / 2));
-      fg += `<circle cx="${xs[i]}" cy="${Y}" r="3.5" fill="rgba(242,242,234,.95)"/>`;
+      const curX = xs[i] ?? 360;
+      const nextX = (i < xs.length - 1 ? xs[i + 1] : 684) ?? 684;
+      fg += arrow(Math.round((curX + nextX) / 2));
+      fg += `<circle cx="${curX}" cy="${Y}" r="3.5" fill="rgba(242,242,234,.95)"/>`;
     }
     // Replay loop on right
     fg += `<circle cx="712" cy="${Y}" r="28" stroke="#f4a9b8"/><path d="M 712 ${Y - 34} l 8 6 l -8 6" stroke="#f4a9b8"/><path d="M 712 ${Y + 22} l -8 6 l 8 6" stroke="#f4a9b8"/>`;
@@ -100,10 +101,10 @@ export const scatteringAmplitudeTemplate: Template = {
     fg += `<line x1="44" y1="612" x2="740" y2="612" stroke-width="1.6"/><path d="M 730 606 L 742 612 L 730 618" stroke-width="1.6"/>`;
 
     chrono.slice(0, 6).forEach((j, i) => {
-      const vx = xs[i];
+      const vx = xs[i] ?? 360;
       const goUp = i % 2 === 1;
-      const [sym, cls, kind] = bosons[i % bosons.length];
-      const col = colHex[cls];
+      const [sym, cls, kind] = bosons[i % bosons.length] ?? ['γ', 'y', 'wavy'];
+      const col = colHex[cls] ?? '#f3e38a';
       const ty = goUp ? 274 : 514;
       if (kind === 'curly') fg += buildCurly(vx, Y, vx, ty, 6.5, 0.85, col);
       else if (kind === 'dash') fg += `<line x1="${vx}" y1="${Y}" x2="${vx}" y2="${ty}" stroke-dasharray="8 7" stroke="${col}"/>`;

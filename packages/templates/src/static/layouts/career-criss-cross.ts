@@ -60,7 +60,8 @@ function extractCandidates(view: CVView): Candidate[] {
     if (tok) add(tok, `Proof ${[p.doc, p.section].filter(Boolean).join(' ')}: ${p.what}`);
     if (p.extra) {
       const words = p.extra.split(/\s+/).filter((x) => cleanWord(x).length >= 6);
-      if (words[words.length - 1]) add(words[words.length - 1], `${p.doc} proof: ${p.extra}`);
+      const lastWord = words[words.length - 1];
+      if (lastWord) add(lastWord, `${p.doc} proof: ${p.extra}`);
     }
   }
   for (const j of view.jobs) {
@@ -101,6 +102,12 @@ function buildCrossword(candidates: Candidate[]): {
   const placed: PlacedWord[] = [];
   const unplaced: Candidate[] = [];
 
+  const cellAt = (r: number, c: number): string | null => grid[r]?.[c] ?? null;
+  const setCell = (r: number, c: number, val: string): void => {
+    const row = grid[r];
+    if (row) row[c] = val;
+  };
+
   const canPlace = (word: string, r: number, c: number, d: 'A' | 'D', requireCross: boolean): number => {
     const dr = d === 'D' ? 1 : 0;
     const dc = d === 'A' ? 1 : 0;
@@ -108,16 +115,16 @@ function buildCrossword(candidates: Candidate[]): {
     // Cell before start and after end must be empty
     const br = r - dr;
     const bc = c - dc;
-    if (br >= 0 && bc >= 0 && grid[br][bc] !== null) return -1;
+    if (br >= 0 && bc >= 0 && cellAt(br, bc) !== null) return -1;
     const ar = r + dr * word.length;
     const ac = c + dc * word.length;
-    if (ar < SIZE && ac < SIZE && grid[ar][ac] !== null) return -1;
+    if (ar < SIZE && ac < SIZE && cellAt(ar, ac) !== null) return -1;
 
     let crosses = 0;
     for (let i = 0; i < word.length; i++) {
       const rr = r + dr * i;
       const cc = c + dc * i;
-      const cur = grid[rr][cc];
+      const cur = cellAt(rr, cc);
       if (cur !== null) {
         if (cur !== word[i]) return -1;
         crosses++;
@@ -127,8 +134,8 @@ function buildCrossword(candidates: Candidate[]): {
         const s1c = cc - dr;
         const s2r = rr + dc;
         const s2c = cc + dr;
-        if (s1r >= 0 && s1c >= 0 && grid[s1r][s1c] !== null) return -1;
-        if (s2r < SIZE && s2c < SIZE && grid[s2r][s2c] !== null) return -1;
+        if (s1r >= 0 && s1c >= 0 && cellAt(s1r, s1c) !== null) return -1;
+        if (s2r < SIZE && s2c < SIZE && cellAt(s2r, s2c) !== null) return -1;
       }
     }
     if (requireCross && crosses === 0) return -1;
@@ -138,17 +145,18 @@ function buildCrossword(candidates: Candidate[]): {
   const commit = (cand: Candidate, r: number, c: number, d: 'A' | 'D') => {
     const dr = d === 'D' ? 1 : 0;
     const dc = d === 'A' ? 1 : 0;
-    for (let i = 0; i < cand.w.length; i++) grid[r + dr * i][c + dc * i] = cand.w[i];
+    for (let i = 0; i < cand.w.length; i++) setCell(r + dr * i, c + dc * i, cand.w[i] ?? '');
     placed.push({ ...cand, r, c, d, n: 0 });
   };
 
-  if (sorted.length > 0) {
-    const first = sorted[0];
+  const first = sorted[0];
+  if (first) {
     commit(first, 10, Math.max(0, Math.floor((SIZE - first.w.length) / 2)), 'A');
   }
 
   for (let idx = 1; idx < sorted.length && placed.length < 28; idx++) {
     const cand = sorted[idx];
+    if (!cand) continue;
     let best: { r: number; c: number; d: 'A' | 'D'; score: number } | null = null;
     for (const pw of placed) {
       const nd: 'A' | 'D' = pw.d === 'A' ? 'D' : 'A';
@@ -210,7 +218,11 @@ export const careerCrissCrossTemplate: Template = {
         const r = pw.r + (pw.d === 'D' ? i : 0);
         const c = pw.c + (pw.d === 'A' ? i : 0);
         const k = `${r},${c}`;
-        const cur = cellMap.get(k) || { r, c, ch: pw.w[i] };
+        const cur: { r: number; c: number; ch: string; num?: number } = cellMap.get(k) ?? {
+          r,
+          c,
+          ch: pw.w[i] ?? '',
+        };
         if (i === 0) cur.num = pw.n;
         cellMap.set(k, cur);
       }

@@ -48,7 +48,11 @@ function buildAlchemyWheel(
 
   // Squared circle
   const r0 = 70;
-  const tri = [P(r0, -90), P(r0, 30), P(r0, 150)];
+  const tri: [[number, number], [number, number], [number, number]] = [
+    P(r0, -90),
+    P(r0, 30),
+    P(r0, 150),
+  ];
   const sq = (r0 * Math.sqrt(3) * 1.5 * r0) / (r0 * Math.sqrt(3) + 1.5 * r0);
   const by = cy + r0 / 2;
   s += `<circle cx="${cx}" cy="${cy}" r="82" fill="#efe2c1" stroke="#2b1d12" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="#9e1b1b" stroke-width="1.6"/>`;
@@ -105,15 +109,18 @@ export const magnumOpusTemplate: Template = {
     const chrono = [...view.jobs].reverse();
 
     // Partition chronological jobs across the 4 alchemical stages
-    const stages: CVView['jobs'][] = [[], [], [], []];
+    const stages: [CVView['jobs'], CVView['jobs'], CVView['jobs'], CVView['jobs']] = [[], [], [], []];
     chrono.forEach((j, i) => {
-      const idx = Math.min(3, Math.floor((i * 4) / Math.max(1, chrono.length)));
+      const idx = Math.min(3, Math.floor((i * 4) / Math.max(1, chrono.length))) as 0 | 1 | 2 | 3;
       stages[idx].push(j);
     });
     const stageStr = (arr: CVView['jobs']) =>
       arr.map((j) => `${jobHeader(j)} (${j.when}): ${jobFullText(j)}.`).join(' ');
-    const stageYr = (arr: CVView['jobs'], fallback: string) =>
-      arr.length ? (arr.length === 1 ? arr[0].when : `${arr[0].when} … ${arr[arr.length - 1].when}`) : fallback;
+    const stageYr = (arr: CVView['jobs'], fallback: string) => {
+      const first = arr[0];
+      const last = arr[arr.length - 1];
+      return first && last ? (arr.length === 1 ? first.when : `${first.when} … ${last.when}`) : fallback;
+    };
 
     const qYears: [string, string, string, string] = [
       stageYr(stages[0], deriveSpan(view)),

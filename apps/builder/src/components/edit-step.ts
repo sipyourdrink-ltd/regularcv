@@ -11,7 +11,6 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
   container.innerHTML = "";
 
   // Fact rules banner
-  const issues = checkCVViewFacts(view);
   const rulesCard = document.createElement("div");
   rulesCard.className = "card";
   rulesCard.innerHTML = `
@@ -65,7 +64,6 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
       }
     }
   };
-  void issues;
   renderIssues();
 
   const notify = () => {

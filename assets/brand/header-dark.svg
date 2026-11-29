@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t">
+  <title id="t">regularcv: Local-first CV builder with 69 printable, interactive, and generative layouts — exported as zero-network HTML.</title>
+  <!-- Rights holder: Alex Chernysh -->
+  <rect width="1280" height="320" fill="#0D1117"/>
+  <defs>
+    <clipPath id="plate">
+      <rect x="0" y="0" width="320" height="320"/>
+    </clipPath>
+  </defs>
+
+  <!-- Left 320x320 house brand plate -->
+  <rect x="0" y="0" width="320" height="320" fill="#A64A0E"/>
+  <g clip-path="url(#plate)" stroke="#873A08" stroke-width="2" fill="none">
+    <path d="M40 0 V320 M80 0 V320 M120 0 V320 M160 0 V320 M200 0 V320 M240 0 V320 M280 0 V320 M0 56 H320 M0 112 H320 M0 168 H320 M0 224 H320 M0 280 H320"/>
+  </g>
+
+  <!-- Stacked A4 sheets mark (1 schema -> 69 layouts) -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Back sheet -->
+    <path d="M108 72 H204 V86" stroke-width="5" opacity="0.55"/>
+    <path d="M204 86 V196" stroke-width="5" opacity="0.55"/>
+    <!-- Middle sheet -->
+    <path d="M94 88 H196 V214" stroke-width="5" opacity="0.8"/>
+    <!-- Front canonical A4 sheet with folded corner -->
+    <path d="M80 104 H166 L186 124 V246 H80 Z" fill="#A64A0E" stroke-width="6"/>
+    <path d="M166 104 V124 H186" stroke-width="5"/>
+    <!-- Typographic hierarchy bars inside front sheet -->
+    <line x1="100" y1="142" x2="152" y2="142" stroke-width="6"/>
+    <line x1="100" y1="166" x2="166" y2="166" stroke-width="4"/>
+    <line x1="100" y1="186" x2="166" y2="186" stroke-width="4"/>
+    <line x1="100" y1="206" x2="144" y2="206" stroke-width="4"/>
+  </g>
+
+  <!-- Right editorial typography panel -->
+  <text x="376" y="106" fill="#E4E8ED" font-family="Georgia, 'Iowan Old Style', 'Newsreader', 'Times New Roman', serif" font-size="68" font-weight="400" letter-spacing="-1.2">regularcv</text>
+
+  <text x="376" y="154" fill="#A5ABB4" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">Local-first CV builder with 69 printable, interactive,</text>
+  <text x="376" y="188" fill="#A5ABB4" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">and generative layouts — exported as zero-network HTML.</text>
+
+  <!-- Signature accent rule with folio notch -->
+  <path d="M376 232 H792 M820 232 H1236" stroke="#A64A0E" stroke-width="3" fill="none"/>
+  <path d="M798 220 H810 L814 224 V242 H798 Z" stroke="#A64A0E" stroke-width="2.5" fill="none"/>
+
+  <!-- Monospace quickstart bar -->
+  <text x="376" y="276" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19.5">
+    <tspan fill="#A5ABB4">$</tspan>
+    <tspan fill="#E4E8ED"> npm ci &amp;&amp; npm run build &amp;&amp; npx wrangler dev</tspan>
+  </text>
+</svg>
