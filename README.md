@@ -94,6 +94,12 @@ To regenerate the 12 home-page carousel thumbnails (`apps/builder/public/samples
 npm run generate:thumbs
 ```
 
+To regenerate the favicon and app-icon set and `site.webmanifest` in `apps/builder/public/` from the SVG source in `apps/builder/scripts/generate-icons.mjs` (requires `rsvg-convert` and ImageMagick `magick`; re-runs are byte-identical):
+
+```bash
+npm run generate:icons
+```
+
 ## Deploy your own instance
 
 1. **Create a Cloudflare KV namespace:**
@@ -107,7 +113,7 @@ npm run generate:thumbs
    npx wrangler secret put JWT_SHARED_SECRET
    npx wrangler secret put RESEND_API_KEY
    ```
-4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark, and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts`, and `apps/builder/src/components/gallery-step.ts`; the source-code links (the footer `Source` link in `apps/builder/src/main.ts` and `GITHUB_REPO_URL` in `apps/builder/src/components/import-step.ts`) if you publish your own fork; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `document-renderer.ts`, and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts`, and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
+4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark, and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts`, and `apps/builder/src/components/gallery-step.ts`; the app name in `apps/builder/public/site.webmanifest` and the icon glyph, both written by `apps/builder/scripts/generate-icons.mjs` (`npm run generate:icons`); the source-code links (the footer `Source` link in `apps/builder/src/main.ts` and `GITHUB_REPO_URL` in `apps/builder/src/components/import-step.ts`) if you publish your own fork; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `document-renderer.ts`, and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts`, and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
 5. **Build and deploy:**
    ```bash
    npm run build

@@ -11,6 +11,7 @@
     "extract:vol3": "node packages/templates/scripts/extract-vol3.mjs",
     "extract:vol4": "node packages/templates/scripts/extract-vol4.mjs",
     "generate:media": "node scripts/generate-media.mjs",
+    "generate:icons": "node apps/builder/scripts/generate-icons.mjs",
     "generate:thumbs": "node apps/builder/scripts/generate-sample-thumbs.mjs",
     "build:ui": "npm --workspace=@regularcv/builder run build",
     "build": "npm run build:ui",
