@@ -321,6 +321,11 @@ textarea {
   resize: vertical;
 }
 
+/* Space under Cloudflare's checkbox, only while it is shown. */
+#aj-turnstile-host:not([aria-hidden="true"]) {
+  margin-bottom: 12px;
+}
+
 .row-actions {
   display: flex;
   gap: 10px;

@@ -18,7 +18,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
     <p class="hero-sub">Paste your CV, pick a layout, download. Free.</p>
     <ul class="hero-facts" aria-label="How this builder works">
       <li>Free, including the download: no paywall at the last step, no card, no account.</li>
-      <li>We ask for an email only to stop bots: one message with a one-time link, nothing else. No captcha to solve.</li>
+      <li>We ask for an email only to stop bots: one message with a one-time link, nothing else. No puzzle to solve.</li>
       <li><a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener">Source code on GitHub.</a></li>
     </ul>
   `;

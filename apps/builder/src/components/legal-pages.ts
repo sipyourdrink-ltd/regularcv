@@ -2,7 +2,7 @@ import { getTurnstileSiteKey } from "../turnstile.js";
 
 /** Shown only in builds with VITE_TURNSTILE_SITE_KEY set; without it the page never loads Turnstile. */
 const TURNSTILE_PRIVACY_HTML =
-  '<p>On the download-link step, the page loads Cloudflare Turnstile from <code>challenges.cloudflare.com</code>. It runs a check to tell people from bots. Usually you see nothing; if Cloudflare is unsure, it asks you to tick a box. There is no puzzle. Cloudflare processes your IP address and browser signals for it under its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile Privacy Addendum</a>. The Worker sends the one-time token and your IP address to Cloudflare to verify it and stores neither. Turnstile is not loaded on any other step.</p>';
+  '<p>On the download-link step, the page loads Cloudflare Turnstile from <code>challenges.cloudflare.com</code>. It runs a check to tell people from bots. Usually you see nothing; if Cloudflare is unsure, it may ask you to tick a box. There is no puzzle. Cloudflare processes your IP address and browser signals for it under its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile Privacy Addendum</a>. The Worker sends the one-time token and your IP address to Cloudflare to verify it and stores neither. Turnstile is not loaded on any other step.</p>';
 
 export function renderPrivacyPage(container: HTMLElement): void {
   container.innerHTML = `

@@ -12,6 +12,23 @@ export const TURNSTILE_SCRIPT_URL = "https://challenges.cloudflare.com/turnstile
 export const TURNSTILE_ACTION = "link";
 export const TURNSTILE_CLIENT_ERROR =
   "The bot check could not run. Try again or allow challenges.cloudflare.com.";
+export const TURNSTILE_TIMEOUT_ERROR = "The check timed out before the box was ticked. Try again.";
+
+/** How long a visitor may take to tick Cloudflare's checkbox before the attempt ends. */
+export const TURNSTILE_INTERACTIVE_LIMIT_MS = 300_000;
+
+/** Rejection reason when Cloudflare's checkbox was not answered in time. */
+export class TurnstileTimeoutError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "TurnstileTimeoutError";
+  }
+}
+
+/** Text to show a visitor for a failed `execute()`. */
+export function turnstileErrorMessage(err: unknown): string {
+  return err instanceof TurnstileTimeoutError ? TURNSTILE_TIMEOUT_ERROR : TURNSTILE_CLIENT_ERROR;
+}
 
 interface TurnstileApi {
   render(
@@ -21,6 +38,9 @@ interface TurnstileApi {
       action?: string;
       execution?: "render" | "execute";
       appearance?: "always" | "execute" | "interaction-only";
+      retry?: "auto" | "never";
+      "refresh-expired"?: "auto" | "manual" | "never";
+      "refresh-timeout"?: "auto" | "manual" | "never";
       callback?: (token: string) => void;
       "error-callback"?: (code?: string) => void;
       "expired-callback"?: () => void;
@@ -123,7 +143,12 @@ function loadTurnstileScript(timeoutMs = 10_000): Promise<TurnstileApi> {
 }
 
 export interface TurnstileWidgetHandle {
-  execute(timeoutMs?: number): Promise<string>;
+  /**
+   * Run one check and resolve with its token. Gives up after `timeoutMs` while no checkbox is
+   * shown, and after `interactiveTimeoutMs` while Cloudflare shows one.
+   */
+  execute(timeoutMs?: number, interactiveTimeoutMs?: number): Promise<string>;
+  /** Ends a pending attempt, hides the host and clears the widget so it can run again. */
   reset(): void;
   destroy(): void;
 }
@@ -135,12 +160,14 @@ export interface TurnstileWidgetHooks {
 
 /**
  * Mount one Turnstile widget (`execution: "execute"`, `appearance: "interaction-only"`,
- * `action: "link"`) into `container`. Preloads the script when the step mounts so submit is fast,
- * and resets after every attempt.
+ * `action: "link"`) into `container`. Preloads the script when the step mounts so submit is fast.
  *
- * `execute()` gives up after `timeoutMs`, except while Cloudflare asks the visitor to tick a box:
- * a person may need longer than that, so the limit pauses until the checkbox is answered
- * (Turnstile's own `timeout-callback` still ends an abandoned checkbox), then starts again.
+ * Every check is one the visitor started with `execute()`: automatic retry, token refresh and
+ * timeout refresh are off, and a widget that has already run is reset before it runs again.
+ *
+ * `execute()` gives up after `timeoutMs`. While Cloudflare asks the visitor to tick a box, a
+ * person may need longer, so the limit becomes `interactiveTimeoutMs`; once the box is answered
+ * the short limit starts again. Every way an attempt ends settles it exactly once.
  * The host stays `aria-hidden` except while the checkbox is shown.
  */
 export function mountTurnstileWidget(
@@ -151,10 +178,14 @@ export function mountTurnstileWidget(
   let api: TurnstileApi | null = null;
   let widgetId: string | null = null;
   let destroyed = false;
+  // Set once the widget has run or reported anything since the last reset. A token is single-use
+  // and Turnstile ignores execute() on a widget that already ran, so it needs api.reset() first.
+  let dirty = false;
   let pendingResolve: ((token: string) => void) | null = null;
   let pendingReject: ((err: Error) => void) | null = null;
   let pendingTimer: number | null = null;
   let pendingTimeoutMs = 15_000;
+  let pendingInteractiveTimeoutMs = TURNSTILE_INTERACTIVE_LIMIT_MS;
 
   const stopTimer = () => {
     if (pendingTimer !== null) {
@@ -169,28 +200,45 @@ export function mountTurnstileWidget(
     pendingReject = null;
   };
 
-  const failPending = (reason: string) => {
+  const failPending = (reason: string, timedOut = false) => {
     const rej = pendingReject;
     clearPending();
-    if (rej) rej(new Error(reason));
+    if (rej) rej(timedOut ? new TurnstileTimeoutError(reason) : new Error(reason));
   };
 
-  const startTimer = () => {
+  const hide = () => {
+    container.setAttribute("aria-hidden", "true");
+  };
+
+  const reset = () => {
+    failPending("Turnstile widget reset");
+    hide();
+    if (api && widgetId && dirty) {
+      try {
+        api.reset(widgetId);
+      } catch {}
+    }
+    dirty = false;
+  };
+
+  const startTimer = (interactive: boolean) => {
     stopTimer();
-    pendingTimer = window.setTimeout(() => {
-      failPending("Turnstile execute timed out");
-      reset();
-    }, pendingTimeoutMs);
+    pendingTimer = window.setTimeout(
+      () => {
+        failPending(interactive ? "Turnstile checkbox timed out" : "Turnstile execute timed out", interactive);
+        reset();
+      },
+      interactive ? pendingInteractiveTimeoutMs : pendingTimeoutMs,
+    );
   };
 
   const setInteractive = (shown: boolean) => {
     if (shown) {
       container.removeAttribute("aria-hidden");
     } else {
-      container.setAttribute("aria-hidden", "true");
+      hide();
     }
-    // Only an attempt the visitor started gets the hint; a box that appears on its own
-    // (for example after Turnstile's automatic retry) cannot send anything.
+    // Only an attempt the visitor started gets the hint; a box shown for nobody cannot send anything.
     if (pendingReject) hooks.onInteractive?.(shown);
   };
 
@@ -206,28 +254,40 @@ export function mountTurnstileWidget(
         action: TURNSTILE_ACTION,
         execution: "execute",
         appearance: "interaction-only",
+        retry: "never",
+        "refresh-expired": "never",
+        "refresh-timeout": "never",
         callback(token: string) {
+          dirty = true;
           const res = pendingResolve;
           clearPending();
           if (res) res(token);
         },
         "error-callback"(code?: string) {
+          // Returning nothing lets Turnstile log the code to the console, which helps diagnose it.
+          dirty = true;
           failPending(`Turnstile error: ${code ?? "unknown"}`);
+          hide();
         },
         "expired-callback"() {
+          dirty = true;
           failPending("Turnstile token expired");
           reset();
         },
         "timeout-callback"() {
-          failPending("Turnstile challenge timed out");
+          dirty = true;
+          failPending("Turnstile challenge timed out", true);
+          hide();
         },
         "before-interactive-callback"() {
-          stopTimer();
+          dirty = true;
+          if (pendingReject) startTimer(true);
           setInteractive(true);
         },
         "after-interactive-callback"() {
+          dirty = true;
           setInteractive(false);
-          if (pendingReject) startTimer();
+          if (pendingReject) startTimer(false);
         },
       });
     }
@@ -237,23 +297,20 @@ export function mountTurnstileWidget(
   // Preload and render when the step mounts (silent on preload failure; surfaced on submit)
   void ensureRendered().catch(() => {});
 
-  const reset = () => {
-    container.setAttribute("aria-hidden", "true");
-    if (api && widgetId) {
-      try {
-        api.reset(widgetId);
-      } catch {}
-    }
-  };
-
-  const execute = async (timeoutMs = 15_000): Promise<string> => {
+  const execute = async (
+    timeoutMs = 15_000,
+    interactiveTimeoutMs = TURNSTILE_INTERACTIVE_LIMIT_MS,
+  ): Promise<string> => {
     const rendered = await ensureRendered();
     return new Promise<string>((resolve, reject) => {
       failPending("Superseded by a newer attempt");
+      if (dirty) reset();
       pendingResolve = resolve;
       pendingReject = reject;
       pendingTimeoutMs = timeoutMs;
-      startTimer();
+      pendingInteractiveTimeoutMs = interactiveTimeoutMs;
+      startTimer(false);
+      dirty = true;
       try {
         rendered.api.execute(rendered.widgetId);
       } catch (err) {

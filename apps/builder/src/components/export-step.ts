@@ -3,7 +3,7 @@ import { fetchSession, forgetSession, requestMagicLink } from "../api.js";
 import {
   getTurnstileSiteKey,
   mountTurnstileWidget,
-  TURNSTILE_CLIENT_ERROR,
+  turnstileErrorMessage,
   type TurnstileWidgetHandle,
 } from "../turnstile.js";
 
@@ -18,7 +18,7 @@ export interface ExportStepProps {
 
 /** Appended to the email hint only when this build has a Turnstile site key. */
 const TURNSTILE_HINT_HTML =
-  ' When you send it, Cloudflare Turnstile runs a bot check in your browser. It is usually invisible; if Cloudflare is unsure, it asks you to tick a box (see <a href="/privacy" data-route="/privacy">Privacy</a>).';
+  ' When you send it, Cloudflare Turnstile runs a bot check in your browser. It is usually invisible; if Cloudflare is unsure, it may ask you to tick a box (see <a href="/privacy" data-route="/privacy">Privacy</a>).';
 
 /**
  * Step 4 (in-builder): Request a single-use download link to unlock clean downloads.
@@ -54,7 +54,7 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
         />
         <div id="aj-email-err" class="field-err" role="alert" hidden></div>
         <p id="aj-email-hint" class="field-hint">
-          <strong>Why an email?</strong> It lets us limit abuse per address instead of showing a captcha: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.${siteKey ? TURNSTILE_HINT_HTML : ""}
+          <strong>Why an email?</strong> It lets us limit abuse per address without an account: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.${siteKey ? TURNSTILE_HINT_HTML : ""}
         </p>
       </div>
       <div id="aj-turnstile-host" aria-hidden="true"></div>
@@ -132,9 +132,9 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
       if (turnstileWidget) {
         try {
           turnstileToken = await turnstileWidget.execute();
-        } catch {
+        } catch (err) {
           ack.innerHTML = `<div class="banner err" role="alert"></div>`;
-          ack.firstElementChild!.textContent = TURNSTILE_CLIENT_ERROR;
+          ack.firstElementChild!.textContent = turnstileErrorMessage(err);
           return;
         }
       }

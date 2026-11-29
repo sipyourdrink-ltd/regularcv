@@ -128,7 +128,7 @@ The "send download link" step (`POST /api/link`) can require a [Cloudflare Turns
 
 To turn it on:
 
-1. **Create the widget:** in the Cloudflare dashboard, add a Turnstile widget for your hostname and set its mode to **Managed**. The client renders it with `appearance: "interaction-only"`, so most visitors see nothing; when Cloudflare is unsure about a visitor it shows a checkbox, and the step waits for that box instead of timing out. Invisible mode also works with this client, but Cloudflare then never shows a checkbox, even for a visitor it is unsure about.
+1. **Create the widget:** in the Cloudflare dashboard, add a Turnstile widget for your hostname and set its mode to **Managed**. The client renders it with `appearance: "interaction-only"`, so most visitors see nothing; when Cloudflare is unsure about a visitor it shows a checkbox, and the step gives the visitor up to 5 minutes to tick it (15 seconds otherwise). The client turns off Turnstile's automatic retry and token refresh, so every check is one the visitor started by sending the form. Invisible mode also works with this client, but Cloudflare then never shows a checkbox, even for a visitor it is unsure about.
 2. **Build with the site key.** Vite inlines it at build time. Set it in the build environment or in a gitignored `apps/builder/.env.production.local`, and keep the committed `.env.production` empty (a test checks that):
    ```bash
    VITE_TURNSTILE_SITE_KEY=<your-site-key> npm run build
