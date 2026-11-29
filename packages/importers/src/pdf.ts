@@ -67,7 +67,7 @@ export async function extractPdfText(bytes: Uint8Array): Promise<string> {
       if (line.trim()) lines.push(line.trim());
       pages.push(lines.join("\n"));
     }
-    await doc.destroy();
+    await task.destroy();
     const out = pages.join("\n\n").trim();
     if (out.length > 0) return out;
   } catch {

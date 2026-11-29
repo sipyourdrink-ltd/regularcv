@@ -143,8 +143,8 @@ test('career-criss-cross places deterministic intersecting grids for synthetic a
     ['STRANGER_CV', STRANGER_CV, 50, 10],
     ['MINIMAL_CV', MINIMAL_CV, 20, 5],
   ] as const) {
-    const html = cc.render(cv, { seed: 20261128 });
-    const cells = (html.match(/class="cell"/g) || []).length;
+    const html: string = cc.render(cv, { seed: 20261128 });
+    const cells: number = (html.match(/class="cell"/g) || []).length;
     const clues = (html.match(/<p><b>\d+<\/b>/g) || []).length;
     assert.ok(cells >= minCells, `${label}: expected >=${minCells} crossword cells, got ${cells}`);
     assert.ok(clues >= minClues, `${label}: expected >=${minClues} crossword clues, got ${clues}`);
