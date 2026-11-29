@@ -1,5 +1,4 @@
-import { test } from 'vitest';
-import assert from 'node:assert/strict';
+import { assert, test } from 'vitest';
 import { fit } from '@regularcv/schema';
 import { ARCHIVAL_PLATE_TEMPLATES, EDITORIAL_POSTER_TEMPLATES, STATIC_TEMPLATES } from '../static/index.js';
 import { STRANGER_CV, MINIMAL_CV } from './fixtures.js';
@@ -61,10 +60,10 @@ const CROSS_LEAK_TOKENS = [
 ];
 
 test('registry loads all 25 static templates (plain + 12 set1 + 12 set2) with unique kebab-case ids and all public', () => {
-  assert.equal(EDITORIAL_POSTER_TEMPLATES.length, 12, 'set 1 must have 12 templates');
-  assert.equal(ARCHIVAL_PLATE_TEMPLATES.length, 12, 'set 2 must have 12 templates');
-  assert.equal(STATIC_TEMPLATES.length, 25, 'total static templates must be 25 (plain + 24 set1/2)');
-  assert.equal(STATIC_TEMPLATES[0]?.id, 'plain', 'plain must be first in STATIC_TEMPLATES');
+  assert.strictEqual(EDITORIAL_POSTER_TEMPLATES.length, 12, 'set 1 must have 12 templates');
+  assert.strictEqual(ARCHIVAL_PLATE_TEMPLATES.length, 12, 'set 2 must have 12 templates');
+  assert.strictEqual(STATIC_TEMPLATES.length, 25, 'total static templates must be 25 (plain + 24 set1/2)');
+  assert.strictEqual(STATIC_TEMPLATES[0]?.id, 'plain', 'plain must be first in STATIC_TEMPLATES');
   assert.deepEqual(
     STATIC_TEMPLATES.filter((t) => t.personal).map((t) => t.id),
     [],
@@ -73,7 +72,7 @@ test('registry loads all 25 static templates (plain + 12 set1 + 12 set2) with un
   const ids = new Set<string>();
   for (const t of STATIC_TEMPLATES) {
     assert.match(t.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `id must be kebab-case: ${t.id}`);
-    assert.equal(t.kind, 'static', `${t.id} must have kind === "static"`);
+    assert.strictEqual(t.kind, 'static', `${t.id} must have kind === "static"`);
     assert.ok(t.name.length > 0, `${t.id} needs name`);
     assert.ok(t.formula.length > 0, `${t.id} needs formula`);
     assert.ok(t.fonts.length > 0, `${t.id} needs fonts list`);
@@ -88,7 +87,7 @@ for (const t of STATIC_TEMPLATES) {
     // 1. Determinism & self-contained fragment contract
     const html1 = t.render(STRANGER_CV, { seed: 20261128 });
     const html2 = t.render(STRANGER_CV, { seed: 20261128 });
-    assert.equal(html1, html2, `${t.id}: render() must be pure and byte-identical`);
+    assert.strictEqual(html1, html2, `${t.id}: render() must be pure and byte-identical`);
     assert.ok(html1.includes('<style>'), `${t.id}: missing <style>`);
     assert.ok(html1.includes(`#${t.id}`), `${t.id}: CSS must be scoped to #${t.id}`);
     assert.ok(
@@ -138,7 +137,7 @@ for (const t of STATIC_TEMPLATES) {
 
 test('career-criss-cross places deterministic intersecting grids for synthetic and minimal CVs', () => {
   const cc = STATIC_TEMPLATES.find((t) => t.id === 'career-criss-cross');
-  assert.ok(cc);
+  if (!cc) throw new Error('career-criss-cross template is missing');
   for (const [label, cv, minCells, minClues] of [
     ['STRANGER_CV', STRANGER_CV, 50, 10],
     ['MINIMAL_CV', MINIMAL_CV, 20, 5],

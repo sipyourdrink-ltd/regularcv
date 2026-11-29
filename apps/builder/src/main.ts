@@ -296,7 +296,7 @@ async function render(): Promise<void> {
         },
       },
     );
-    // Normalize gallery heading & strip dev/legacy copy without modifying galleryStep.ts
+    // Normalize gallery heading & strip dev/legacy copy without modifying gallery-step.ts
     const galleryH2 = bodyHost.querySelector("h2");
     if (galleryH2) {
       const h1 = document.createElement("h1");
