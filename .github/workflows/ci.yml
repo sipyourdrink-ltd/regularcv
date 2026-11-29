@@ -27,8 +27,6 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Run static golden tests
-        run: node --test packages/templates/static/golden.test.ts
 
       - name: Typecheck
         run: npm run typecheck

@@ -33,7 +33,6 @@ Requires Node.js 22+ and npm.
 ```bash
 npm ci
 npm test
-node --test packages/templates/static/golden.test.ts
 npm run typecheck
 npm run build
 ```
@@ -70,7 +69,7 @@ npx wrangler dev --var DEV_MODE:1 --var JWT_SHARED_SECRET:dev-secret-at-least-16
    npx wrangler secret put JWT_SHARED_SECRET
    npx wrangler secret put RESEND_API_KEY
    ```
-4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legalPages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts` and `apps/builder/src/components/galleryStep.ts`; the preview watermark and masked contact address in `packages/templates/src/harness-shared.ts`, `vol3-renderer.ts` and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts` and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
+4. **Update legal pages & site branding:** fill in your own operator name, domain, and sender address (`OPERATOR_NAME`, `OPERATOR_DOMAIN`) in `apps/builder/src/components/legal-pages.ts`. If you are hosting under your own domain, also update the default `regularcv.com` branding strings: the page title, brand mark and gallery copy in `apps/builder/index.html`, `apps/builder/src/main.ts` and `apps/builder/src/components/gallery-step.ts`; the preview watermark and masked contact address in `packages/templates/src/watermark.ts`, `vol3-renderer.ts` and `vol4-renderer.ts`; the mail sender and subject in `worker/src/email.ts`, the service name in `worker/src/index.ts` and the token issuer in `worker/src/jwt.ts`. `grep -rn 'regularcv' apps packages worker` lists every occurrence, including test fixtures.
 5. **Build and deploy:**
    ```bash
    npm run build

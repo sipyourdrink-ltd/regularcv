@@ -10,7 +10,7 @@ import {
   getPublicTemplate,
   renderDocumentHtml,
 } from "../index.js";
-import { MINIMAL_CV, STRANGER_CV as MAYA_CV } from "../../static/fixtures.ts";
+import { MINIMAL_CV, STRANGER_CV as MAYA_CV } from "./fixtures.js";
 
 /** Vol.4 minimal fixture from vol4/_view.html (empty role/summary/languages/proof/stack.groups, org: null). */
 const VOL4_MINIMAL_CV: CVView = {

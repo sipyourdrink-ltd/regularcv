@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Extract the 30 vol.4 CVView-native pages + manifest metadata from a local vol.4 source directory (set VOL4_DIR env var) into:
- *   - packages/templates/src/vol4-data.generated.ts    (server-only fragment HTML)
- *   - packages/templates/src/vol4-catalog.generated.ts (metadata-only catalog for client & Worker)
+ *   - packages/templates/src/generated/vol4-fragments.generated.ts    (server-only fragment HTML)
+ *   - packages/templates/src/generated/vol4-catalog.generated.ts (metadata-only catalog for client & Worker)
  * Pure, deterministic build script — never modifies the source files.
  */
 import fs from "node:fs";
@@ -127,8 +127,8 @@ for (const entry of manifest) {
   });
 }
 
-const dataOutPath = path.join(REPO_ROOT, "packages/templates/src/vol4-data.generated.ts");
-const catalogOutPath = path.join(REPO_ROOT, "packages/templates/src/vol4-catalog.generated.ts");
+const dataOutPath = path.join(REPO_ROOT, "packages/templates/src/generated/vol4-fragments.generated.ts");
+const catalogOutPath = path.join(REPO_ROOT, "packages/templates/src/generated/vol4-catalog.generated.ts");
 fs.mkdirSync(path.dirname(dataOutPath), { recursive: true });
 
 const dataOut = [

@@ -11,8 +11,8 @@
       "default": "./src/index.ts"
     },
     "./catalog": {
-      "types": "./src/preview-catalog.ts",
-      "default": "./src/preview-catalog.ts"
+      "types": "./src/catalog.ts",
+      "default": "./src/catalog.ts"
     }
   },
   "dependencies": {

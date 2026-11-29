@@ -8,10 +8,10 @@ import {
   safeScriptJson,
   VOL3_PREVIEW_CANVAS_HOOK,
   type DocumentRenderOptions,
-} from "./harness-shared.js";
-import { VOL3_HEAD_AFTER_CV, VOL3_HEAD_BEFORE_CV, VOL3_TAIL } from "./vol3-data.generated.js";
-import { VOL4_TEMPLATE_META } from "./vol4-catalog.generated.js";
-import { VOL4_FRAGMENTS } from "./vol4-data.generated.js";
+} from "./watermark.js";
+import { VOL3_HEAD_AFTER_CV, VOL3_HEAD_BEFORE_CV, VOL3_TAIL } from "./generated/vol3-fragments.generated.js";
+import { VOL4_TEMPLATE_META } from "./generated/vol4-catalog.generated.js";
+import { VOL4_FRAGMENTS } from "./generated/vol4-fragments.generated.js";
 
 const VOL4_ID_SET = new Set(VOL4_TEMPLATE_META.map((m) => m.id));
 
