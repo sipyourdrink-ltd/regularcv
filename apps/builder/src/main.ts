@@ -311,7 +311,7 @@ async function render(): Promise<void> {
     }
   } else if (state.step === "export") {
     await ensureTemplatesLoaded();
-    renderRequestLinkStep(bodyHost, {
+    cleanupView = renderRequestLinkStep(bodyHost, {
       view: state.view,
       templates: state.templates,
       selectedId: state.selectedId,

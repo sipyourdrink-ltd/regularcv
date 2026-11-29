@@ -37,6 +37,10 @@ new_sqlite_classes = ["RateLimiterDO"]
 [vars]
 APP_ORIGIN = "https://your-domain.example"
 MAIL_FROM = "regularcv <noreply@your-domain.example>"
+# Hostname of your Turnstile widget, without scheme. Checked only once TURNSTILE_SECRET_KEY is set;
+# see "Bot check (Cloudflare Turnstile)" in README.md.
+TURNSTILE_EXPECTED_HOSTNAME = "your-domain.example"
 # Secrets (set via `npx wrangler secret put ...` — never commit values):
 # - JWT_SHARED_SECRET
 # - RESEND_API_KEY
+# - TURNSTILE_SECRET_KEY (optional; turns on the Turnstile check on POST /api/link)

@@ -1,5 +1,11 @@
 import type { CVView, TemplateMeta } from "@regularcv/schema";
 import { fetchSession, forgetSession, requestMagicLink } from "../api.js";
+import {
+  getTurnstileSiteKey,
+  mountTurnstileWidget,
+  TURNSTILE_CLIENT_ERROR,
+  type TurnstileWidgetHandle,
+} from "../turnstile.js";
 
 export interface ExportStepProps {
   view: CVView;
@@ -10,10 +16,18 @@ export interface ExportStepProps {
   onForgotten(): void;
 }
 
-/** Step 4 (in-builder): Request a single-use download link to unlock clean downloads. */
-export function renderRequestLinkStep(container: HTMLElement, props: ExportStepProps): void {
+/** Appended to the email hint only when this build has a Turnstile site key. */
+const TURNSTILE_HINT_HTML =
+  ' When you send it, Cloudflare Turnstile runs a bot check in your browser. It is usually invisible; if Cloudflare is unsure, it asks you to tick a box (see <a href="/privacy" data-route="/privacy">Privacy</a>).';
+
+/**
+ * Step 4 (in-builder): Request a single-use download link to unlock clean downloads.
+ * Returns a cleanup that removes the Turnstile widget (a no-op when Turnstile is off).
+ */
+export function renderRequestLinkStep(container: HTMLElement, props: ExportStepProps): () => void {
   container.innerHTML = "";
   const selected = props.templates.find((t) => t.id === props.selectedId) ?? props.templates[0];
+  const siteKey = getTurnstileSiteKey();
 
   const card = document.createElement("div");
   card.className = "card";
@@ -40,9 +54,10 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
         />
         <div id="aj-email-err" class="field-err" role="alert" hidden></div>
         <p id="aj-email-hint" class="field-hint">
-          <strong>Why an email?</strong> It lets us limit abuse per address instead of showing a captcha: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.
+          <strong>Why an email?</strong> It lets us limit abuse per address instead of showing a captcha: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.${siteKey ? TURNSTILE_HINT_HTML : ""}
         </p>
       </div>
+      <div id="aj-turnstile-host" aria-hidden="true"></div>
       <div class="row-actions">
         <button type="submit" class="btn primary" id="aj-send-link">Email my download link</button>
         <button type="button" class="btn" id="aj-back-gal">&larr; Back to previews</button>
@@ -64,6 +79,18 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
   const emailErr = card.querySelector("#aj-email-err") as HTMLElement;
   const ack = card.querySelector("#aj-link-ack")!;
   const btn = card.querySelector("#aj-send-link") as HTMLButtonElement;
+
+  const turnstileHost = card.querySelector("#aj-turnstile-host") as HTMLElement;
+  let turnstileWidget: TurnstileWidgetHandle | null = null;
+  if (siteKey) {
+    turnstileWidget = mountTurnstileWidget(turnstileHost, siteKey, {
+      onInteractive(shown) {
+        ack.innerHTML = shown
+          ? `<div class="banner" role="status">One more check: tick the box above to send your link.</div>`
+          : `<div class="banner">Sending single-use link…</div>`;
+      },
+    });
+  }
 
   const setEmailError = (msg: string | null) => {
     if (msg) {
@@ -101,19 +128,40 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
     btn.disabled = true;
     ack.innerHTML = `<div class="banner">Sending single-use link…</div>`;
     try {
-      const res = await requestMagicLink(email, {
-        view: props.view,
-        templates: chosenIds,
-        seed: props.seed,
-      });
-      ack.innerHTML = `<div class="banner ${res.ok ? "ok" : "err"}" role="status"></div>`;
+      let turnstileToken: string | undefined;
+      if (turnstileWidget) {
+        try {
+          turnstileToken = await turnstileWidget.execute();
+        } catch {
+          ack.innerHTML = `<div class="banner err" role="alert"></div>`;
+          ack.firstElementChild!.textContent = TURNSTILE_CLIENT_ERROR;
+          return;
+        }
+      }
+
+      const res = await requestMagicLink(
+        email,
+        {
+          view: props.view,
+          templates: chosenIds,
+          seed: props.seed,
+        },
+        turnstileToken,
+      );
+      ack.innerHTML = `<div class="banner ${res.ok ? "ok" : "err"}" role="${res.ok ? "status" : "alert"}"></div>`;
       ack.firstElementChild!.textContent = res.message;
     } catch {
       ack.innerHTML = `<div class="banner err" role="alert">Network error while requesting link. Please try again.</div>`;
     } finally {
+      turnstileWidget?.reset();
       btn.disabled = false;
     }
   });
+
+  return () => {
+    turnstileWidget?.destroy();
+    turnstileWidget = null;
+  };
 }
 
 /** `/download` route: requires active sign-in link session cookie; serves clean attachments via Worker. */
