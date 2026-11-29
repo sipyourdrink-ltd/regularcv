@@ -40,7 +40,7 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
         />
         <div id="aj-email-err" class="field-err" role="alert" hidden></div>
         <p id="aj-email-hint" class="field-hint">
-          Email is used only to send your download link. Deleted after 24 hours.
+          <strong>Why an email?</strong> It lets us limit abuse per address instead of showing a captcha: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.
         </p>
       </div>
       <div class="row-actions">
