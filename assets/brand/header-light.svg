@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t">
-  <title id="t">regularcv: Local-first CV builder with 69 printable, interactive, and generative layouts — exported as zero-network HTML.</title>
+  <title id="t">regularcv: Local-first CV builder with 74 printable, interactive, and generative layouts — exported as zero-network HTML.</title>
   <!-- Rights holder: Alex Chernysh -->
   <rect width="1280" height="320" fill="#FFFFFF"/>
   <defs>
@@ -14,7 +14,7 @@
     <path d="M40 0 V320 M80 0 V320 M120 0 V320 M160 0 V320 M200 0 V320 M240 0 V320 M280 0 V320 M0 56 H320 M0 112 H320 M0 168 H320 M0 224 H320 M0 280 H320"/>
   </g>
 
-  <!-- Stacked A4 sheets mark (1 schema -> 69 layouts) -->
+  <!-- Stacked A4 sheets mark (1 schema -> 74 layouts) -->
   <g fill="none" stroke="#FFFFFF" stroke-linecap="square" stroke-linejoin="miter">
     <!-- Back sheet -->
     <path d="M108 72 H204 V86" stroke-width="5" opacity="0.55"/>
@@ -34,7 +34,7 @@
   <!-- Right editorial typography panel -->
   <text x="376" y="106" fill="#1F242B" font-family="Georgia, 'Iowan Old Style', 'Newsreader', 'Times New Roman', serif" font-size="68" font-weight="400" letter-spacing="-1.2">regularcv</text>
 
-  <text x="376" y="154" fill="#5E646B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">Local-first CV builder with 69 printable, interactive,</text>
+  <text x="376" y="154" fill="#5E646B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">Local-first CV builder with 74 printable, interactive,</text>
   <text x="376" y="188" fill="#5E646B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">and generative layouts — exported as zero-network HTML.</text>
 
   <!-- Signature accent rule with folio notch -->
