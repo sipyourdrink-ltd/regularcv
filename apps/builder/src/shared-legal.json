@@ -1,11 +1,11 @@
 {
   "source": "sipyourdrink-ltd/legal",
-  "ref": "4b8a9e80b9bbbd063941e92aa96246f4e4b7e5ae",
+  "ref": "13da0a057f77898eded9b37979405daff68fa3dc",
   "footer": {
     "schemaVersion": 1,
     "updatedAt": "2026-11-30",
     "operatorDisclosure": {
-      "en": "Sip Your Drink is an unincorporated studio name of Alex Chernysh (Haifa, Israel), not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+      "en": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
       "ru": "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub).",
       "he": "Sip Your Drink הוא שם סטודיו לא מאוגד של אלכס צ'רניש (Alex Chernysh), אדם פרטי בחיפה, ישראל, ואינו חברה רשומה או תאגיד בע\"מ (על אף הדומיין sipyourdrink.ltd ושם הארגון sipyourdrink-ltd ב-GitHub)."
     },
@@ -208,6 +208,194 @@
         "cx": 157.5,
         "cy": 157.7,
         "r": 5.5
+      }
+    }
+  },
+  "terms": {
+    "schemaVersion": 1,
+    "site": "regularcv.com",
+    "docType": "terms",
+    "version": "1.0.0",
+    "effectiveDate": "2026-12-02",
+    "updatedAt": "2026-11-30",
+    "operator": {
+      "name": "Alex Chernysh",
+      "studioName": "Sip Your Drink",
+      "legalStatus": "individual",
+      "registeredCompany": false,
+      "city": "Haifa",
+      "country": "Israel",
+      "contactEmail": "hey@sipyourdrink.ltd",
+      "governingLaw": "State of Israel",
+      "venue": "Competent courts of Haifa, Israel (subject to mandatory consumer-law carve-out)"
+    },
+    "defaultLocale": "en",
+    "supportedLocales": [
+      "en"
+    ],
+    "locales": {
+      "en": {
+        "lang": "en",
+        "dir": "ltr",
+        "eyebrow": "Terms · regularcv.com",
+        "title": "Terms of Use",
+        "updatedLabel": "Effective date: 2026-12-02 · Last updated: 2026-11-30",
+        "summary": "Plain-English terms for the regularcv.com CV layout builder: user content ownership, accuracy responsibility, rate limits, and ephemeral storage.",
+        "operatorDisclosure": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+        "sections": [
+          {
+            "id": "scope",
+            "heading": "1. Scope and operator",
+            "paragraphs": [
+              "These Terms of Use govern the hosted regularcv.com web application, its preview and single-use download-link Cloudflare Worker endpoints, and its optional colophon radio strip. regularcv.com is operated by Alex Chernysh, an individual in Haifa, Israel.",
+              "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+              "The regularcv source code published at github.com/sipyourdrink-ltd/regularcv is open-source software licensed under the Apache License, Version 2.0; that licence governs self-hosting and code reuse, while these Terms govern use of the hosted regularcv.com service."
+            ]
+          },
+          {
+            "id": "your-content-and-accuracy",
+            "heading": "2. Your content and accuracy responsibility",
+            "paragraphs": [
+              "Your CV stays yours: you retain 100% ownership of all text, employment history, JSON Resume files, PDFs, or LinkedIn exports you import or type into regularcv.com, as well as every HTML, JSON Resume, or recipe file you export. Alex Chernysh claims no ownership or licence over your CV content beyond the transient technical processing needed to render previews and serve your requested download link.",
+              "Accuracy is yours to verify: regularcv layouts are deterministic templates designed never to fabricate employers or metrics, but parsing PDFs, LinkedIn archives, or plain text can misread formatting or dates. You are solely responsible for proofreading and verifying every exported CV before sending it to any employer, recruiter, or third party."
+            ]
+          },
+          {
+            "id": "service-limits-and-acceptable-use",
+            "heading": "3. Fair use, rate limits, and acceptable use",
+            "paragraphs": [
+              "To keep regularcv.com free, fast, and abuse-resistant without requiring accounts, the hosted Worker enforces strict technical limits:"
+            ],
+            "bullets": [
+              "Draft payloads sent for server preview or download-link generation are capped at 256 KB, and saved server drafts expire automatically after 24 hours.",
+              "Watermarked layout previews are limited to 120 requests per minute per IP address.",
+              "Single-use download-link emails are limited to 3 requests per email address per hour and 10 requests per IP address per hour; each confirmed 30-minute download session permits up to 60 exports.",
+              "You must not enter another person's email address to trigger unwanted download-link messages, bypass Turnstile or rate limits, or send malicious payloads or automated scraping traffic."
+            ]
+          },
+          {
+            "id": "radio-strip",
+            "heading": "4. Optional Patefona colophon radio strip",
+            "paragraphs": [
+              "Where displayed in the colophon, the optional Patefona radio strip (preload=\"none\") connects to patefona.com (operated by Alex Chernysh) only when you press Play, for personal background listening."
+            ]
+          },
+          {
+            "id": "no-warranty",
+            "heading": "5. Provided as-is (no backup guarantee)",
+            "paragraphs": [
+              "regularcv.com is provided free of charge \"as is\" and \"as available\" without warranties of any kind. Server drafts are ephemeral (24-hour TTL) and browser storage can be cleared by your browser at any time — never rely on regularcv.com as your sole backup of a CV. To the maximum extent permitted by law, Alex Chernysh is not liable for hiring outcomes, lost drafts, formatting discrepancies, or indirect damages. Nothing here waives statutory rights that cannot be excluded by law."
+            ]
+          },
+          {
+            "id": "governing-law",
+            "heading": "6. Governing law and jurisdiction",
+            "paragraphs": [
+              "These terms are governed by the laws of the State of Israel, without regard to conflict-of-laws principles. Any dispute arising out of or relating to these terms or the site shall be brought exclusively before the competent courts in Haifa, Israel, except to the extent mandatory consumer-protection or data-protection laws in your country of residence grant you an unwaivable right to bring proceedings in your local courts or rely on mandatory local protections. If any provision of these terms is held unenforceable, the remaining provisions continue in full force."
+            ]
+          },
+          {
+            "id": "changes-and-contact",
+            "heading": "7. Changes and contact",
+            "paragraphs": [
+              "If these terms change, the effective and last-updated dates at the top move. Continued use after an update takes effect means you accept the revised terms.",
+              "Questions, abuse reports, or legal notices: hey@sipyourdrink.ltd."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "privacy": {
+    "schemaVersion": 1,
+    "site": "regularcv.com",
+    "docType": "privacy",
+    "version": "1.0.0",
+    "effectiveDate": "2026-12-02",
+    "updatedAt": "2026-11-30",
+    "operator": {
+      "name": "Alex Chernysh",
+      "studioName": "Sip Your Drink",
+      "legalStatus": "individual",
+      "registeredCompany": false,
+      "city": "Haifa",
+      "country": "Israel",
+      "contactEmail": "hey@sipyourdrink.ltd",
+      "governingLaw": "State of Israel",
+      "venue": "Competent courts of Haifa, Israel (subject to mandatory consumer-law carve-out)"
+    },
+    "defaultLocale": "en",
+    "supportedLocales": [
+      "en"
+    ],
+    "locales": {
+      "en": {
+        "lang": "en",
+        "dir": "ltr",
+        "eyebrow": "Privacy · regularcv.com",
+        "title": "Privacy — in plain words",
+        "updatedLabel": "Effective date: 2026-12-02 · Last updated: 2026-11-30",
+        "summary": "Exact retention windows, local-first parsing, cookie and KV disclosures, and immediate self-service deletion on regularcv.com.",
+        "operatorDisclosure": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+        "sections": [
+          {
+            "id": "controller",
+            "heading": "1. Who operates regularcv.com and voluntary provision",
+            "paragraphs": [
+              "regularcv.com is operated by Alex Chernysh, an individual in Haifa, Israel (data controller). Privacy and data-rights contact: hey@sipyourdrink.ltd.",
+              "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+              "regularcv.com has no user accounts, no advertising, no tracking cookies, and no usage analytics. Only two external infrastructure providers touch operational data: Cloudflare (hosting, ephemeral KV/Durable Object state, and optional Turnstile bot check) and Resend (sending your single-use download link from regularcv.com <noreply@regularcv.com>).",
+              "Notice under Section 11 of the Israeli Privacy Protection Law, 5741-1981 (Amendment 13): you have no statutory obligation to provide any personal data. Importing and editing a CV run locally in your browser without entering an email address; providing an email address on the download step is voluntary (GDPR Art. 6(1)(b) to deliver the requested export), and if you choose not to provide one, we simply cannot email a clean download link."
+            ]
+          },
+          {
+            "id": "local-editing-and-previews",
+            "heading": "2. Local importing, browser storage, and live previews",
+            "paragraphs": [
+              "Plain text, JSON Resume, PDF, and LinkedIn ZIP parsing happen locally inside your browser. Your CV stays in volatile browser memory unless you explicitly click Save draft in browser, which writes your draft to your browser's localStorage under the key regularcv_cv_draft_v1 on your device (clicking Forget everything wipes it immediately). Interactive layout demos may also remember a mute/sound toggle in localStorage under v3sound.",
+              "When you open a watermarked layout preview, your current draft (capped at 256 KB) is sent over HTTPS to our Cloudflare Worker solely to render the HTML preview in memory; preview requests are not saved to storage."
+            ]
+          },
+          {
+            "id": "download-links-and-cookies",
+            "heading": "3. Download links: exact storage keys, cookie, and TTLs",
+            "paragraphs": [
+              "When you request a clean single-use download link (GDPR Art. 6(1)(b) service delivery and Art. 6(1)(f) abuse prevention), the Cloudflare Worker stores only short-lived records with automatic expiry:"
+            ],
+            "bullets": [
+              "Your CV draft (Cloudflare KV draft:{id}, 24-hour TTL): the CV fields you entered (including any contact details inside your CV), chosen layout IDs, and layout seed, stored for up to 24 hours and then deleted automatically.",
+              "Single-use link token (Cloudflare KV ml:{tokenHash}, 15-minute TTL): your email address paired with a SHA-256 hash of the random one-time link token for up to 15 minutes; deleted immediately when you click the link (and replaced for 1 hour by a consumed-token marker used_jti:{jti} holding no email address). The raw link token is never stored.",
+              "Strictly necessary download session cookie (aj_session, 30-minute TTL): clicking your confirmation link sets an HttpOnly; Secure; SameSite=Lax HS256-signed cookie named aj_session in your browser for 30 minutes (carrying your email address and draftId) alongside a 30-minute server session record (sess:{sid}, holding a SHA-256 hash of your email and export count up to 60).",
+              "Abuse rate-limit counters (Cloudflare Durable Object RateLimiterDO, 1-hour TTL): a SHA-256 hash of your email address (3/hour limit) and IP address (10/hour download limit; 120/minute preview limit) with a request count, deleted automatically after 1 hour. Note: an unsalted SHA-256 hash is not encryption — someone who already knows your address could compute the matching hash.",
+              "Transactional email delivery (Resend): your email address is used solely to send your single-use download link via Resend, Inc. from regularcv.com <noreply@regularcv.com>. Resend retains delivery metadata (recipient, subject, delivery status) under its own operational retention schedule. Your data is never sold, shared with data brokers, or used for marketing email."
+            ]
+          },
+          {
+            "id": "cloudflare-turnstile-and-player",
+            "heading": "4. Cloudflare, Turnstile bot defense, and colophon radio",
+            "paragraphs": [
+              "Cloudflare, Inc. processes your IP address and HTTP request headers to deliver the site and mitigate attacks, keeping aggregate traffic metrics. Even if Cloudflare attempts to inject a browser analytics script at the edge, regularcv.com sends a strict Content-Security-Policy that blocks external analytics scripts from loading or running.",
+              "On builds with bot protection enabled, the download-link step loads Cloudflare Turnstile from challenges.cloudflare.com (GDPR Art. 6(1)(f) bot mitigation). Turnstile evaluates browser signals and your IP address under Cloudflare's Turnstile Privacy Addendum without puzzles; our Worker verifies the one-time token with Cloudflare and stores neither the token nor your raw IP. Turnstile is never loaded on editing or preview steps.",
+              "Where the colophon includes the optional Patefona radio strip (<audio preload=\"none\">), zero audio or status requests are sent until you press Play, which streams audio directly from patefona.com (operated by Alex Chernysh on Netcup EU)."
+            ]
+          },
+          {
+            "id": "deleting-data-and-transfers",
+            "heading": "5. Deleting your data immediately and international transfers",
+            "paragraphs": [
+              "Click Forget me on the Download page (or Forget everything in the editor) at any time to immediately delete your saved KV draft and active server session, clear the aj_session cookie, and wipe regularcv_cv_draft_v1 from localStorage. One-hour hashed rate-limit counters cannot be cleared manually so rate limits remain effective, and expire automatically within 60 minutes.",
+              "International transfers to Cloudflare, Inc. (EU/US) and Resend, Inc. (US) are safeguarded under the EU-US Data Privacy Framework and European Commission Standard Contractual Clauses (SCCs)."
+            ]
+          },
+          {
+            "id": "your-rights",
+            "heading": "6. Your privacy rights and policy updates",
+            "paragraphs": [
+              "Under the GDPR (Articles 15–22 and Article 21) and the Israeli Privacy Protection Law, 5741-1981 (Sections 13–14 — זכות עיון, תיקון ומחיקה), you may request access to, correction of, deletion of, restriction of, or a copy of personal data held about you by emailing hey@sipyourdrink.ltd. We respond within 30 days (note that server drafts expire automatically within 24 hours unless already deleted via Forget me).",
+              "You also have the right to lodge a complaint with your local EU/EEA or UK data-protection supervisory authority, or in Israel with the Privacy Protection Authority (הרשות להגנת הפרטיות, gov.il). Changes to this policy update the dates at the top of this page."
+            ]
+          }
+        ]
       }
     }
   }
