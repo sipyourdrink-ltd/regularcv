@@ -348,10 +348,12 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
     expect(spa.headers.get("content-security-policy")).toBe(CSP_SPA);
     expect(CSP_SPA).toContain("script-src 'self' https://challenges.cloudflare.com;");
     expect(CSP_SPA).toContain("frame-src 'self' blob: https://challenges.cloudflare.com;");
+    expect(CSP_SPA).toContain("media-src 'self' https://patefona.com;");
     expect(CSP_SPA).toContain("connect-src 'self';");
-    // The only outside origin is Turnstile's, for script and frame: nothing else, and no connect-src.
+    // Outside origins: Turnstile (script + frame) and user-initiated Patefona audio stream (media-src only; connect-src stays 'self').
     expect(CSP_SPA.match(/https?:\/\/[^\s;]+/g)).toEqual([
       "https://challenges.cloudflare.com",
+      "https://patefona.com",
       "https://challenges.cloudflare.com",
     ]);
     expect(CSP_API).not.toMatch(/https?:\/\//);
