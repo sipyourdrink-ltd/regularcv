@@ -14,8 +14,8 @@ const notFoundCopy = sharedLegal.notFound.locales.en;
 const notFoundArt = sharedLegal.notFound.art;
 
 const PATEFONA_STREAMS = {
-  valve: "https://patefona.com/radio-warm.mp3",
-  clean: "https://patefona.com/radio.mp3",
+  valve: "https://patefona.com/radio-world-warm.mp3",
+  clean: "https://patefona.com/radio-world.mp3",
 } as const;
 let patefonaAudio: HTMLAudioElement | null = null;
 let patefonaPlaying = false;
