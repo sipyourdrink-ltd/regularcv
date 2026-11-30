@@ -194,11 +194,12 @@ async function render(): Promise<void> {
               /
               <button type="button" data-patefona-mount="clean" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:${patefonaMount === "clean" ? "underline" : "none"}">Clean</button>
               · <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com ↗</a>
+              · <a href="https://patefona.com/#credits" target="_blank" rel="noopener">AI IDs · Credits ↗</a>
             </span>
           </div>
         </div>
         <div style="text-align:center;font-size:0.7rem;opacity:0.6;padding:0.25rem 1rem 0.75rem">
-          ${footerCredit.prefix} <a href="${sharedLegal.footer.credit.href}" target="_blank" rel="noopener">${sharedLegal.footer.credit.label}</a>. ${footerCredit.suffix}
+          ${footerCredit.prefix} <a href="${sharedLegal.footer.credit.href}" target="_blank" rel="noopener">${sharedLegal.footer.credit.label}</a>. ${footerCredit.suffix} ${sharedLegal.footer.operatorDisclosure.en}
         </div>
       </footer>
     </div>

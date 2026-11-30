@@ -9,7 +9,7 @@ export function renderPrivacyPage(container: HTMLElement): void {
   container.innerHTML = `
     <div class="card legal-card">
       <h1>Privacy — in plain words</h1>
-      <p>This instance is operated by <strong>OPERATOR_NAME</strong> (replace this placeholder with your own operator details before deploying). No accounts, no advertising, no tracking cookies, and no usage analytics. Two outside services see some data: <strong>Cloudflare</strong> (${turnstileOn ? "hosting and the bot check" : "hosting"}) and <strong>Resend</strong> (sending the download-link email). Details below.</p>
+      <p>This instance is operated by <strong>Alex Chernysh (Sip Your Drink — unincorporated studio name, Haifa, Israel)</strong>. No accounts, no advertising, no tracking cookies, and no usage analytics. Two outside services see some data: <strong>Cloudflare</strong> (${turnstileOn ? "hosting and the bot check" : "hosting"}) and <strong>Resend</strong> (sending the download-link email). Details below.</p>
       <h2>1. Importing &amp; editing</h2>
       <p>Plain text, JSON Resume, PDF, and LinkedIn ZIP parsing happen locally inside your browser. Your CV stays in browser memory unless you click <em>Save draft in browser</em> (that uses your browser's localStorage on this device; <em>Forget everything</em> wipes it).</p>
       <h2>2. Live previews</h2>
@@ -22,7 +22,7 @@ export function renderPrivacyPage(container: HTMLElement): void {
         <li><strong>A signed download session</strong> for <strong>30 minutes</strong>: an <code>HttpOnly; Secure; SameSite=Lax</code> cookie in your browser that contains your email address and draft ID, and a server record with a hash of your email.</li>
         <li><strong>Abuse counters</strong>: a SHA-256 hash of your email and of your IP address with a request count, deleted automatically after <strong>1 hour</strong>. A hash is not encryption: someone who already knows your address could match it.</li>
       </ul>
-      <p>Your email address is used <strong>only</strong> to send your single-use download link via Resend from <code>noreply@OPERATOR_DOMAIN</code> (no-reply). Resend keeps a record of the sent message (recipient, subject, delivery status) under its own retention policy. Your data is never sold, shared, or used for marketing email.</p>
+      <p>Your email address is used <strong>only</strong> to send your single-use download link via Resend from <code>hey@sipyourdrink.ltd</code> (contact &amp; support: <code>hey@sipyourdrink.ltd</code>). Resend keeps a record of the sent message (recipient, subject, delivery status) under its own retention policy. Your data is never sold, shared, or used for marketing email.</p>
       <h2>4. Cloudflare</h2>
       <p>Like any web host, Cloudflare processes your IP address and request headers to deliver the site and block attacks, and keeps aggregate traffic statistics. Cloudflare may also insert its own analytics script into pages; the Content-Security-Policy blocks it, so it does not load or run.</p>
       ${turnstileOn ? TURNSTILE_PRIVACY_HTML : ""}
@@ -37,7 +37,7 @@ export function renderTermsPage(container: HTMLElement): void {
   container.innerHTML = `
     <div class="card legal-card">
       <h1>Terms of Use</h1>
-      <p>This instance (operated by <strong>OPERATOR_NAME</strong>) is a CV layout builder that formats the facts you supply into standalone HTML, JSON Resume, and export recipe files.</p>
+      <p>This instance (operated by <strong>Alex Chernysh (Sip Your Drink — unincorporated studio name, Haifa, Israel)</strong>) is a CV layout builder that formats the facts you supply into standalone HTML, JSON Resume, and export recipe files.</p>
       <ul>
         <li><strong>Your content stays yours.</strong> You retain full ownership of any CV text and data you import and any files you export.</li>
         <li><strong>Accuracy is yours to check.</strong> Templates are designed not to invent metrics or employers, but you are responsible for verifying every exported CV before sending it to an employer.</li>
