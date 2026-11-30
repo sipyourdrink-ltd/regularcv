@@ -240,7 +240,7 @@ a:hover { color: var(--accent-hover); }
 }
 .hero-disclaimer {
   margin: 0 0 11px;
-  max-width: 66ch;
+  max-width: 76ch;
   font-size: 12px;
   line-height: 1.45;
   color: var(--ink-muted);
