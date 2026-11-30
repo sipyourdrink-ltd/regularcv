@@ -34,9 +34,6 @@ function hasGroundedYears(view: CVView): boolean {
   for (const j of view.jobs) {
     if (extractYears(j.when).length > 0) return true;
   }
-  for (const ed of view.education ?? []) {
-    if (extractYears(ed.when).length > 0) return true;
-  }
   return false;
 }
 
@@ -261,13 +258,13 @@ function buildGrowthRulerSvg(): string {
 }
 
 function buildCycleDiagramSvg(specimenCode: string): string {
-  // 378 x 268 circular life-cycle diagram synthesizing uploaded_media_10 & uploaded_media_11
+  // 378 x 268 circular four-stage botanical life-cycle diagram
   return `<svg class="cycle-svg" width="378" height="268" viewBox="0 0 378 268" role="group" aria-label="Four-stage butterfly metamorphosis cycle">
-    <!-- Soft dusty-rose botanical cycle ring (uploaded_media_11) -->
+    <!-- Soft dusty-rose botanical cycle ring -->
     <ellipse cx="189" cy="128" rx="124" ry="84" fill="none" stroke="#e3bfb8" stroke-width="15"/>
     <ellipse cx="189" cy="128" rx="108" ry="69" fill="none" stroke="#c79b92" stroke-width="1" stroke-dasharray="3 3"/>
 
-    <!-- 4 Bold Curved Clockwise Directional Arrows (uploaded_media_10) -->
+    <!-- 4 Bold Curved Clockwise Directional Arrows -->
     <!-- Top-Left: Stage I -> Stage II -->
     <path d="M74 82 C72 48, 102 28, 134 32" fill="none" stroke="#281d16" stroke-width="6.5" stroke-linecap="round"/>
     <polygon points="146,35 129,22 131,43" fill="#281d16"/>

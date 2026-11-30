@@ -25,7 +25,6 @@ function safeSpan(view: CVView): string {
   const ys: number[] = [];
   if (view.highlight?.since) ys.push(...extractYears(view.highlight.since));
   for (const j of view.jobs) ys.push(...extractYears(j.when));
-  for (const ed of view.education ?? []) ys.push(...extractYears(ed.when));
   if (ys.length === 0) return '';
   return deriveSpan(view);
 }

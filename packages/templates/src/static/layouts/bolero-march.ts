@@ -19,12 +19,16 @@ const ID = 'bolero-march';
 
 const DYNAMICS_LADDER = ['pp', 'p', 'mp', 'mf', 'f', 'ff'] as const;
 
+function stripProto(raw?: string): string {
+  if (!raw) return '';
+  return raw.trim().replace(/^https?:\/\//i, '');
+}
+
 function safeGroundedSpan(view: CVView): string {
   if (view.span && view.span.trim()) return view.span.trim();
   const ys: number[] = [];
   if (view.highlight?.since) ys.push(...extractYears(view.highlight.since));
   for (const j of view.jobs) ys.push(...extractYears(j.when));
-  for (const ed of view.education ?? []) ys.push(...extractYears(ed.when));
   if (ys.length === 0) return '';
   return deriveSpan(view);
 }
@@ -108,9 +112,6 @@ function buildPageBackdropSvg(seed: number): string {
     }
   }
 
-  let paperPattern = `<rect width="96" height="96" fill="#f5f3ed"/>`;
-  paperPattern += buildStippleDots(rng, 58, 0, 0, 96, 96, 0.35, 0.68, 0.05, 0.12, '#181816');
-
   let sprockets = '';
   for (let i = 0; i < 62; i++) {
     const y = 7.5 + i * 18;
@@ -132,7 +133,6 @@ function buildPageBackdropSvg(seed: number): string {
     <pattern id="${ID}-shadow" width="48" height="48" patternUnits="userSpaceOnUse">${shadowPattern}</pattern>
     <pattern id="${ID}-void" width="28" height="28" patternUnits="userSpaceOnUse">${voidPattern}</pattern>
     <pattern id="${ID}-cobble" width="64" height="26" patternUnits="userSpaceOnUse">${cobblePattern}</pattern>
-    <pattern id="${ID}-paper" width="96" height="96" patternUnits="userSpaceOnUse">${paperPattern}</pattern>
   </defs>
   <rect x="24" y="0" width="746" height="1123" fill="url(#${ID}-wall)"/>
   <path d="M 28 214 L 28 1114 M 766 214 L 766 1114" stroke="#181816" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.42"/>
@@ -643,7 +643,7 @@ export const boleroMarchTemplate: Template = {
       typeof view.years === 'number' && view.years > 0 ? `${view.years} yrs` : '';
     const baseText = (view.base ?? '').trim();
     const hybText = hybridLine(view, ' / ');
-    const contactText = contactLine(view, ' · ');
+    const contactText = contactLine(view, ' · ').replace(/https?:\/\//gi, '');
     const summaryText = view.summary.trim();
 
     const nameSize =
@@ -701,7 +701,7 @@ export const boleroMarchTemplate: Template = {
     let soloHtml = '';
     if (h) {
       const hMeta = [h.role, h.since, h.license ? `[${h.license}]` : ''].filter(Boolean);
-      const hSub = [h.what, h.url, h.install].filter(Boolean);
+      const hSub = [h.what, stripProto(h.url), h.install].filter(Boolean);
       soloHtml = `<div class="stone-panel">
         <div class="panel-kicker"><span>SOLO VOICE · CADENZA</span><span>ff</span></div>
         <div class="solo-head"><b>${esc(h.name)}</b>${hMeta.length ? ` <span class="muted">· ${hMeta.map(esc).join(' · ')}</span>` : ''}</div>
@@ -768,7 +768,7 @@ export const boleroMarchTemplate: Template = {
 #${ID} .ost-btn{position:absolute;right:7px;top:6px;padding:2px 7px;background:#f4f2ec;border:1.2px solid #121211;box-shadow:1.5px 1.5px 0 #121211;font:700 8.5px/1.2 'Courier New',monospace;color:#121211;cursor:pointer}
 #${ID} .ost-btn:hover{background:#e7e4da}
 #${ID} .ost-btn:active{transform:translate(1px,1px);box-shadow:none}
-#${ID} .lintel{flex:0 0 auto;background:url(#${ID}-paper) #f5f3ed;border:1.6px solid #121211;box-shadow:2px 2px 0 #141413;padding:7px 11px}
+#${ID} .lintel{flex:0 0 auto;background:#f5f3ed;border:1.6px solid #121211;box-shadow:2px 2px 0 #141413;padding:7px 11px}
 #${ID} .lintel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #${ID} .id-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 #${ID} .seal{flex:0 0 30px;width:30px;height:30px;border:1.4px solid #121211;background:#e5e2d8;display:flex;align-items:center;justify-content:center;font:700 10.5px/1 'Courier New',monospace;letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px #f5f3ed}
@@ -785,7 +785,7 @@ export const boleroMarchTemplate: Template = {
 #${ID} .arches-grid{flex:1 1 auto;display:grid;gap:5.5px;align-content:space-evenly}
 #${ID} .arches-grid.stretch-rows{grid-auto-rows:minmax(58px,96px)}
 #${ID} .arches-grid.two-col{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(56px,94px);align-content:space-evenly}
-#${ID} .arch-card{display:flex;align-items:center;gap:9px;background:url(#${ID}-paper) #f5f3ed;border:1.4px solid #121211;box-shadow:1.8px 1.8px 0 #141413;padding:6px 11px 6px 8px;overflow:hidden;transition:background-color .15s}
+#${ID} .arch-card{display:flex;align-items:center;gap:9px;background:#f5f3ed;border:1.4px solid #121211;box-shadow:1.8px 1.8px 0 #141413;padding:6px 11px 6px 8px;overflow:hidden;transition:background-color .15s}
 #${ID} .arch-card.is-active{background:#e7e3d6;outline:1.5px solid #121211}
 #${ID} .mini-arch{flex:0 0 44px}
 #${ID} .arch-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -799,7 +799,7 @@ export const boleroMarchTemplate: Template = {
 #${ID} .prom-svg{display:block;width:730px;height:100%}
 #${ID} .prom-tag{position:absolute;right:7px;bottom:4px;padding:1px 5px;background:rgba(245,243,237,.92);border:1px solid #141413;font:700 7.6px/1.15 'Courier New',monospace;letter-spacing:.07em;color:#121211}
 #${ID} .cadenza-row{flex:0 0 auto;display:grid;gap:6px}
-#${ID} .stone-panel{background:url(#${ID}-paper) #f5f3ed;border:1.5px solid #121211;box-shadow:1.8px 1.8px 0 #141413;padding:6px 10px;overflow:hidden}
+#${ID} .stone-panel{background:#f5f3ed;border:1.5px solid #121211;box-shadow:1.8px 1.8px 0 #141413;padding:6px 10px;overflow:hidden}
 #${ID} .panel-kicker{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141413;padding-bottom:2.5px;margin-bottom:4px;font:700 8.4px/1.1 'Courier New',monospace;letter-spacing:.08em;color:#181816}
 #${ID} .solo-head{font-size:11.3px;line-height:1.22}
 #${ID} .muted{color:#35342f;font-size:9.8px}
@@ -807,7 +807,7 @@ export const boleroMarchTemplate: Template = {
 #${ID} .solo-list{font-size:9.5px;line-height:1.28;color:#1d1c1a;margin-top:2.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #${ID} .pe-list{display:flex;flex-direction:column;gap:3px;font-size:9.6px;line-height:1.3;color:#1c1b19}
 #${ID} .pe-item{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#${ID} .pediment{flex:0 0 auto;background:url(#${ID}-paper) #f5f3ed;border:1.6px solid #121211;box-shadow:2px 2px 0 #141413;padding:6px 10px}
+#${ID} .pediment{flex:0 0 auto;background:#f5f3ed;border:1.6px solid #121211;box-shadow:2px 2px 0 #141413;padding:6px 10px}
 #${ID} .ped-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141413;padding-bottom:3px;margin-bottom:4px;font:700 8.6px/1.15 'Courier New',monospace;letter-spacing:.08em}
 #${ID} .primo-badge{padding:1px 6px;background:#181816;color:#f4f2ec;font:700 8.8px/1.2 'Courier New',monospace}
 #${ID} .stack-grid{display:grid;gap:6px}

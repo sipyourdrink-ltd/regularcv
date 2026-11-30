@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { fit, SAMPLE_SYNTHETIC_CV, type CVView } from "@regularcv/schema";
+import { fit, SAMPLE_SYNTHETIC_CV, verifyRenderedFacts, type CVView } from "@regularcv/schema";
 import {
   ALL_TEMPLATES,
   ANIMATED_TEMPLATES,
@@ -513,6 +513,35 @@ describe("Plain CV + sanitized set2 (opera-game, bayeux-embroidery)", () => {
           expect(() => new Function(m[1]!), `${id} (${mode}) JS syntax error`).not.toThrow();
         }
       }
+    }
+  });
+
+  test("0-job CVs with education dates emit zero ungrounded fallback years across illustrated parody templates", () => {
+    const eduOnlyCv: CVView = {
+      name: "Nora Fischer",
+      role: "Graduate Researcher",
+      summary: "Studying consensus algorithms.",
+      contact: { email: "nora@example.edu", links: [] },
+      languages: [["English", "fluent"]],
+      proof: [],
+      jobs: [],
+      education: [{ when: "2018–2022", school: "ETH Zurich", what: "BSc Computer Science" }],
+      stack: { primary: "Rust", groups: [] },
+    };
+    const stripTags = (html: string) =>
+      html
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<[^>]+>/g, " ");
+
+    for (const id of ["holiday-poo", "bolero-march", "desktop-128k", "metamorphosis", "how-to-hire"] as const) {
+      const tpl = getPublicTemplate(id)!;
+      const frag = tpl.render(eduOnlyCv, { seed: 42 });
+      expect(frag, `${id} leaked attachment ref`).not.toContain("uploaded_media");
+      const vis = stripTags(frag);
+      expect(verifyRenderedFacts(eduOnlyCv, vis), `${id} ungrounded facts`).toEqual([]);
+      expect(vis).not.toContain("2020");
+      expect(vis).not.toContain("2026");
     }
   });
 });

@@ -741,7 +741,7 @@ export const howToHireTemplate: Template = {
         <span class="co-t">Tips:</span>Reach out directly via <b>${esc(contactsStr || 'direct inquiry')}</b>. Verified toolkit: ${esc(allStack.length ? allStack.join(', ') : roleText)}.
       </div>
       <div class="callout warn-box">
-        <span class="warn-ic">!</span><span class="co-t">Warning:</span>Skip vague hand-waving — ${esc(first)} expects reproducible reproducers, clean interfaces, and tested rollouts.
+        <span class="warn-ic">!</span><span class="co-t">Warning:</span>Skip vague hand-waving — ${esc(first)} expects minimal reproducers, clean interfaces, and tested rollouts.
       </div>
       <div class="helpful-bar">
         <span class="h-msg" data-how-msg>Did this summary help you?</span>

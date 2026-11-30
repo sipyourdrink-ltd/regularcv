@@ -4,7 +4,7 @@ import {
   contactLine,
   deriveSpan,
   esc,
-   extractYears,
+  extractYears,
   hybridLine,
   initials,
   jobHeader,
@@ -37,9 +37,6 @@ function hasSourceYears(view: CVView): boolean {
   if (view.highlight?.since && extractYears(view.highlight.since).length > 0) return true;
   for (const j of view.jobs) {
     if (extractYears(j.when).length > 0) return true;
-  }
-  for (const ed of view.education || []) {
-    if (extractYears(ed.when).length > 0) return true;
   }
   return false;
 }
