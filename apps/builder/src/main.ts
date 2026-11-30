@@ -8,8 +8,6 @@ import { renderDownloadPage, renderRequestLinkStep } from "./components/export-s
 import { renderPrivacyPage, renderTermsPage } from "./components/legal-pages.js";
 import sharedLegal from "./shared-legal.json";
 
-const footerCredit = sharedLegal.footer.credit.locales.en;
-const footerLinks = sharedLegal.footer.links.bySite["regularcv.com"] ?? sharedLegal.footer.links.default;
 const notFoundCopy = sharedLegal.notFound.locales.en;
 const notFoundArt = sharedLegal.notFound.art;
 
@@ -21,21 +19,46 @@ let patefonaAudio: HTMLAudioElement | null = null;
 let patefonaPlaying = false;
 let patefonaMount: "valve" | "clean" = "valve";
 
+function syncPatefonaStripUi(): void {
+  const playBtn = document.querySelector<HTMLButtonElement>("#aj-patefona-play");
+  if (playBtn) {
+    playBtn.textContent = patefonaPlaying
+      ? "[ ‖ Pause · Patefona ]"
+      : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`;
+  }
+  document.querySelectorAll<HTMLButtonElement>("button[data-patefona-mount]").forEach((btn) => {
+    const active = btn.dataset.patefonaMount === patefonaMount;
+    btn.classList.toggle("on", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function ensurePatefonaAudio(): HTMLAudioElement {
   if (!patefonaAudio) {
     patefonaAudio = new Audio();
     patefonaAudio.preload = "none";
+    patefonaAudio.addEventListener("pause", () => {
+      if (patefonaPlaying) {
+        patefonaPlaying = false;
+        syncPatefonaStripUi();
+      }
+    });
+    patefonaAudio.addEventListener("error", () => {
+      patefonaPlaying = false;
+      syncPatefonaStripUi();
+    });
   }
   return patefonaAudio;
 }
 
 function stopPatefona(): void {
+  patefonaPlaying = false;
   if (patefonaAudio) {
     patefonaAudio.pause();
     patefonaAudio.removeAttribute("src");
     patefonaAudio.load();
   }
-  patefonaPlaying = false;
+  syncPatefonaStripUi();
 }
 
 async function startPatefona(mount: "valve" | "clean"): Promise<void> {
@@ -47,6 +70,7 @@ async function startPatefona(mount: "valve" | "clean"): Promise<void> {
   } catch {
     patefonaPlaying = false;
   }
+  syncPatefonaStripUi();
 }
 
 const LOCAL_DRAFT_KEY = "regularcv_cv_draft_v1";
@@ -175,31 +199,26 @@ async function render(): Promise<void> {
       <main class="main" id="aj-main"></main>
       <footer class="footer">
         <div class="footer-in">
-          <div class="footer-links">
-            ${footerLinks
-              .map(
-                (item) =>
-                  `<a href="${item.href}" data-route="${item.href}">${item.label}</a>`,
-              )
-              .join("")}
+          <div class="footer-colophon-left">
+            <span>Made by one person</span>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://alexchernysh.com" target="_blank" rel="noopener">alexchernysh.com</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms" data-route="/terms">Terms</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/privacy" data-route="/privacy">Privacy</a>
+            <span aria-hidden="true">&middot;</span>
             <a href="/download" data-route="/download">Downloads</a>
+            <span aria-hidden="true">&middot;</span>
             <a href="https://github.com/sipyourdrink-ltd/regularcv" target="_blank" rel="noopener">Source</a>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:0.78rem;opacity:0.85">
-            <button type="button" id="aj-patefona-play" style="background:none;border:1px solid currentColor;border-radius:3px;padding:0.12rem 0.45rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.72rem;color:inherit;cursor:pointer">
-              ${patefonaPlaying ? "[ ‖ Pause · Patefona ]" : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`}
-            </button>
-            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.72rem">
-              <button type="button" data-patefona-mount="valve" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:${patefonaMount === "valve" ? "underline" : "none"}">Valve</button>
-              /
-              <button type="button" data-patefona-mount="clean" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:${patefonaMount === "clean" ? "underline" : "none"}">Clean</button>
-              · <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com ↗</a>
-              · <a href="https://patefona.com/#credits" target="_blank" rel="noopener">AI IDs · Credits ↗</a>
-            </span>
+          <div class="footer-colophon-right">
+            <button type="button" id="aj-patefona-play" class="footer-patefona-btn">${patefonaPlaying ? "[ ‖ Pause · Patefona ]" : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`}</button>
+            <span aria-hidden="true">&middot;</span>
+            <span class="footer-patefona-mounts"><button type="button" class="footer-mount-btn ${patefonaMount === "valve" ? "on" : ""}" data-patefona-mount="valve" aria-pressed="${patefonaMount === "valve"}">Valve</button> / <button type="button" class="footer-mount-btn ${patefonaMount === "clean" ? "on" : ""}" data-patefona-mount="clean" aria-pressed="${patefonaMount === "clean"}">Clean</button></span>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com &#8599;</a>
           </div>
-        </div>
-        <div style="text-align:center;font-size:0.7rem;opacity:0.6;padding:0.25rem 1rem 0.75rem">
-          ${footerCredit.prefix} <a href="${sharedLegal.footer.credit.href}" target="_blank" rel="noopener">${sharedLegal.footer.credit.label}</a>. ${footerCredit.suffix} ${sharedLegal.footer.operatorDisclosure.en}
         </div>
       </footer>
     </div>
@@ -223,13 +242,12 @@ async function render(): Promise<void> {
     });
   });
 
-  // Whisper-quiet Patefona colophon controls (zero autoplay)
+  // Whisper-quiet Patefona colophon controls (zero autoplay, in-place UI sync)
   root.querySelector<HTMLButtonElement>("#aj-patefona-play")?.addEventListener("click", () => {
     if (patefonaPlaying) {
       stopPatefona();
-      void render();
     } else {
-      void startPatefona(patefonaMount).then(() => render());
+      void startPatefona(patefonaMount);
     }
   });
   root.querySelectorAll<HTMLButtonElement>("button[data-patefona-mount]").forEach((b) => {
@@ -238,9 +256,9 @@ async function render(): Promise<void> {
       if (next === patefonaMount) return;
       patefonaMount = next;
       if (patefonaPlaying) {
-        void startPatefona(next).then(() => render());
+        void startPatefona(next);
       } else {
-        void render();
+        syncPatefonaStripUi();
       }
     });
   });
