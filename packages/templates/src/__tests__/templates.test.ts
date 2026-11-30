@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { fit, SAMPLE_SYNTHETIC_CV, type CVView } from "@regularcv/schema";
+import { fit, SAMPLE_SYNTHETIC_CV, verifyRenderedFacts, type CVView } from "@regularcv/schema";
 import {
   ALL_TEMPLATES,
   ANIMATED_TEMPLATES,
@@ -89,9 +89,9 @@ describe("Templates registry & rendering", () => {
     expect(VOL4_TEMPLATES.every((t) => t.personal === false)).toBe(true);
     expect(PUBLIC_TEMPLATES.some((t) => t.personal)).toBe(false);
     expect(ALL_TEMPLATES.length).toBe(ANIMATED_TEMPLATES.length + STATIC_TEMPLATES.length + VOL4_TEMPLATES.length);
-    expect(ALL_TEMPLATES.length).toBe(69);
-    expect(PUBLIC_TEMPLATES.length).toBe(69);
-    expect(getPublicCatalog().length).toBe(69);
+    expect(ALL_TEMPLATES.length).toBe(74);
+    expect(PUBLIC_TEMPLATES.length).toBe(74);
+    expect(getPublicCatalog().length).toBe(74);
     expect(PUBLIC_TEMPLATES[0]?.id).toBe("plain");
     expect(getPublicCatalog()[0]?.id).toBe("plain");
     expect(getPublicTemplate("plain")?.personal).toBe(false);
@@ -451,7 +451,16 @@ describe("Plain CV + sanitized set2 (opera-game, bayeux-embroidery)", () => {
     },
   };
 
-  const TARGET_IDS = ["plain", "opera-game", "bayeux-embroidery"] as const;
+  const TARGET_IDS = [
+    "plain",
+    "opera-game",
+    "bayeux-embroidery",
+    "holiday-poo",
+    "bolero-march",
+    "desktop-128k",
+    "metamorphosis",
+    "how-to-hire",
+  ] as const;
   const STRICT_LEAK_RE = PLACEHOLDER_LEAK_RE;
 
   test("zero placeholder leak tokens on SAMPLE_SYNTHETIC_CV and minimal Samira K. (0 & 1 jobs) + long strings", () => {
@@ -489,7 +498,7 @@ describe("Plain CV + sanitized set2 (opera-game, bayeux-embroidery)", () => {
     }
   });
 
-  test("XSS payloads in every CVView field are safely escaped across plain, opera-game, and bayeux-embroidery", () => {
+  test("XSS payloads in every CVView field are safely escaped and scripts parse cleanly across plain, set2, and illustrated parody templates", () => {
     for (const id of TARGET_IDS) {
       const tpl = getPublicTemplate(id)!;
       for (const mode of ["preview", "export"] as const) {
@@ -498,7 +507,41 @@ describe("Plain CV + sanitized set2 (opera-game, bayeux-embroidery)", () => {
         expect(doc).not.toContain("<img src=x onerror=");
         expect(doc).not.toContain("<svg onload=");
         expect(doc).not.toMatch(/href="javascript:/i);
+        const scripts = [...doc.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+        expect(scripts.length).toBeGreaterThanOrEqual(2);
+        for (const m of scripts) {
+          expect(() => new Function(m[1]!), `${id} (${mode}) JS syntax error`).not.toThrow();
+        }
       }
+    }
+  });
+
+  test("0-job CVs with education dates emit zero ungrounded fallback years across illustrated parody templates", () => {
+    const eduOnlyCv: CVView = {
+      name: "Nora Fischer",
+      role: "Graduate Researcher",
+      summary: "Studying consensus algorithms.",
+      contact: { email: "nora@example.edu", links: [] },
+      languages: [["English", "fluent"]],
+      proof: [],
+      jobs: [],
+      education: [{ when: "2018–2022", school: "ETH Zurich", what: "BSc Computer Science" }],
+      stack: { primary: "Rust", groups: [] },
+    };
+    const stripTags = (html: string) =>
+      html
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<[^>]+>/g, " ");
+
+    for (const id of ["holiday-poo", "bolero-march", "desktop-128k", "metamorphosis", "how-to-hire"] as const) {
+      const tpl = getPublicTemplate(id)!;
+      const frag = tpl.render(eduOnlyCv, { seed: 42 });
+      expect(frag, `${id} leaked attachment ref`).not.toContain("uploaded_media");
+      const vis = stripTags(frag);
+      expect(verifyRenderedFacts(eduOnlyCv, vis), `${id} ungrounded facts`).toEqual([]);
+      expect(vis).not.toContain("2020");
+      expect(vis).not.toContain("2026");
     }
   });
 });

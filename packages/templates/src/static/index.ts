@@ -24,6 +24,11 @@ import { scatteringAmplitudeTemplate } from "./layouts/scattering-amplitude.js";
 import { genomeBrowserTemplate } from "./layouts/genome-browser.js";
 import { magnumOpusTemplate } from "./layouts/magnum-opus.js";
 import { careerCrissCrossTemplate } from "./layouts/career-criss-cross.js";
+import { holidayPooTemplate } from "./layouts/holiday-poo.js";
+import { boleroMarchTemplate } from "./layouts/bolero-march.js";
+import { desktop128kTemplate } from "./layouts/desktop-128k.js";
+import { metamorphosisTemplate } from "./layouts/metamorphosis.js";
+import { howToHireTemplate } from "./layouts/how-to-hire.js";
 
 export type { CVView, SlotSpec, Template } from "./types.js";
 export { fit } from "./types.js";
@@ -59,10 +64,19 @@ export const ARCHIVAL_PLATE_TEMPLATES: Template[] = [
   careerCrissCrossTemplate,
 ];
 
+export const ILLUSTRATED_PARODY_TEMPLATES: Template[] = [
+  holidayPooTemplate,
+  boleroMarchTemplate,
+  desktop128kTemplate,
+  metamorphosisTemplate,
+  howToHireTemplate,
+];
+
 export const STATIC_TEMPLATES: Template[] = [
   plainTemplate,
   ...EDITORIAL_POSTER_TEMPLATES,
   ...ARCHIVAL_PLATE_TEMPLATES,
+  ...ILLUSTRATED_PARODY_TEMPLATES,
 ];
 
 export function getStaticTemplate(id: string): Template | undefined {

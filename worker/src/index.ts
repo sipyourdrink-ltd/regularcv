@@ -15,7 +15,7 @@
  *  - Everything else                   -> static assets SPA (apps/builder/dist) wrapped with strict CSP & security headers
  */
 import { normalizeCVView, type CVView } from "@regularcv/schema";
-import { getPublicCatalog, getPublicTemplate } from "@regularcv/templates";
+import { getPublicCatalog, getPublicTemplate, PUBLIC_TEMPLATES } from "@regularcv/templates";
 import type { Env } from "./env.js";
 import { sendMagicLinkEmail, type EmailSenderDeps } from "./email.js";
 import { renderCleanExport, renderWatermarkedPreview } from "./export.js";
@@ -259,7 +259,7 @@ export async function handleRequest(
     const validTemplates = (Array.isArray(draftInput.templates) ? draftInput.templates : [])
       .map((id) => String(id))
       .filter((id) => Boolean(getPublicTemplate(id)))
-      .slice(0, 69);
+      .slice(0, PUBLIC_TEMPLATES.length);
     if (validTemplates.length === 0) {
       const first = getPublicCatalog()[0];
       if (first) validTemplates.push(first.id);

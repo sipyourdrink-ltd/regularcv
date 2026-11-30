@@ -1,11 +1,12 @@
 /**
  * Server-side template registry (Worker & CLI only — NEVER imported by apps/builder static assets).
- * Combines plain CV, 14 animated vol.3 templates, 24 static templates, and 30 vol.4 CVView-native templates (69 total).
+ * Combines plain CV, 14 animated vol.3 templates, 29 static templates, and 30 vol.4 CVView-native templates (74 total).
  */
 import type { Template, TemplateMeta } from "@regularcv/schema";
 import {
   ARCHIVAL_PLATE_TEMPLATES,
   EDITORIAL_POSTER_TEMPLATES,
+  ILLUSTRATED_PARODY_TEMPLATES,
   plainTemplate,
   STATIC_TEMPLATES,
 } from "./static/index.js";
@@ -17,6 +18,7 @@ export { renderDocumentHtml, type DocumentRenderOptions } from "./document-rende
 export {
   ARCHIVAL_PLATE_TEMPLATES,
   EDITORIAL_POSTER_TEMPLATES,
+  ILLUSTRATED_PARODY_TEMPLATES,
   plainTemplate,
   STATIC_TEMPLATES,
 } from "./static/index.js";
@@ -34,6 +36,7 @@ export const ALL_TEMPLATES: Template[] = [
   ...ANIMATED_TEMPLATES,
   ...EDITORIAL_POSTER_TEMPLATES,
   ...ARCHIVAL_PLATE_TEMPLATES,
+  ...ILLUSTRATED_PARODY_TEMPLATES,
   ...VOL4_TEMPLATES,
 ];
 

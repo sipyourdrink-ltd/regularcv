@@ -73,7 +73,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
     <div class="samples-head">
       <div>
         <h2>Sample layouts</h2>
-        <p class="muted" style="margin:0">12 of 69 layouts rendered with the fictional sample CV (Priya Nair). Click any tile to enlarge.</p>
+        <p class="muted" style="margin:0">12 of 74 layouts rendered with the fictional sample CV (Priya Nair). Click any tile to enlarge.</p>
       </div>
       <div class="samples-nav">
         <button type="button" class="btn sm" id="aj-samples-prev" aria-label="Previous layout samples">&larr;</button>
