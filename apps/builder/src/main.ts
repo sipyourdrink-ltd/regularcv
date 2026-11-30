@@ -6,6 +6,48 @@ import { renderEditStep } from "./components/edit-step.js";
 import { renderGalleryStep, type GalleryFilter } from "./components/gallery-step.js";
 import { renderDownloadPage, renderRequestLinkStep } from "./components/export-step.js";
 import { renderPrivacyPage, renderTermsPage } from "./components/legal-pages.js";
+import sharedLegal from "./shared-legal.json";
+
+const footerCredit = sharedLegal.footer.credit.locales.en;
+const footerLinks = sharedLegal.footer.links.bySite["regularcv.com"] ?? sharedLegal.footer.links.default;
+const notFoundCopy = sharedLegal.notFound.locales.en;
+const notFoundArt = sharedLegal.notFound.art;
+
+const PATEFONA_STREAMS = {
+  valve: "https://patefona.com/radio-world-warm.mp3",
+  clean: "https://patefona.com/radio-world.mp3",
+} as const;
+let patefonaAudio: HTMLAudioElement | null = null;
+let patefonaPlaying = false;
+let patefonaMount: "valve" | "clean" = "valve";
+
+function ensurePatefonaAudio(): HTMLAudioElement {
+  if (!patefonaAudio) {
+    patefonaAudio = new Audio();
+    patefonaAudio.preload = "none";
+  }
+  return patefonaAudio;
+}
+
+function stopPatefona(): void {
+  if (patefonaAudio) {
+    patefonaAudio.pause();
+    patefonaAudio.removeAttribute("src");
+    patefonaAudio.load();
+  }
+  patefonaPlaying = false;
+}
+
+async function startPatefona(mount: "valve" | "clean"): Promise<void> {
+  const el = ensurePatefonaAudio();
+  el.src = `${PATEFONA_STREAMS[mount]}?t=${Date.now()}`;
+  try {
+    await el.play();
+    patefonaPlaying = true;
+  } catch {
+    patefonaPlaying = false;
+  }
+}
 
 const LOCAL_DRAFT_KEY = "regularcv_cv_draft_v1";
 
@@ -134,14 +176,30 @@ async function render(): Promise<void> {
       <footer class="footer">
         <div class="footer-in">
           <div class="footer-links">
-            <a href="/privacy" data-route="/privacy">Privacy</a>
-            <a href="/terms" data-route="/terms">Terms</a>
+            ${footerLinks
+              .map(
+                (item) =>
+                  `<a href="${item.href}" data-route="${item.href}">${item.label}</a>`,
+              )
+              .join("")}
             <a href="/download" data-route="/download">Downloads</a>
             <a href="https://github.com/sipyourdrink-ltd/regularcv" target="_blank" rel="noopener">Source</a>
           </div>
-          <div>
-            Made by <a href="https://alexchernysh.com/cv" target="_blank" rel="noopener">Alex Chernysh</a>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:0.78rem;opacity:0.85">
+            <button type="button" id="aj-patefona-play" style="background:none;border:1px solid currentColor;border-radius:3px;padding:0.12rem 0.45rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.72rem;color:inherit;cursor:pointer">
+              ${patefonaPlaying ? "[ ‖ Pause · Patefona ]" : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`}
+            </button>
+            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.72rem">
+              <button type="button" data-patefona-mount="valve" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:${patefonaMount === "valve" ? "underline" : "none"}">Valve</button>
+              /
+              <button type="button" data-patefona-mount="clean" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:${patefonaMount === "clean" ? "underline" : "none"}">Clean</button>
+              · <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com ↗</a>
+              · <a href="https://patefona.com/#credits" target="_blank" rel="noopener">AI IDs · Credits ↗</a>
+            </span>
           </div>
+        </div>
+        <div style="text-align:center;font-size:0.7rem;opacity:0.6;padding:0.25rem 1rem 0.75rem">
+          ${footerCredit.prefix} <a href="${sharedLegal.footer.credit.href}" target="_blank" rel="noopener">${sharedLegal.footer.credit.label}</a>. ${footerCredit.suffix} ${sharedLegal.footer.operatorDisclosure.en}
         </div>
       </footer>
     </div>
@@ -162,6 +220,28 @@ async function render(): Promise<void> {
       state.flash = null;
       state.step = b.dataset.step as Step;
       void render();
+    });
+  });
+
+  // Whisper-quiet Patefona colophon controls (zero autoplay)
+  root.querySelector<HTMLButtonElement>("#aj-patefona-play")?.addEventListener("click", () => {
+    if (patefonaPlaying) {
+      stopPatefona();
+      void render();
+    } else {
+      void startPatefona(patefonaMount).then(() => render());
+    }
+  });
+  root.querySelectorAll<HTMLButtonElement>("button[data-patefona-mount]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const next = b.dataset.patefonaMount as "valve" | "clean";
+      if (next === patefonaMount) return;
+      patefonaMount = next;
+      if (patefonaPlaying) {
+        void startPatefona(next).then(() => render());
+      } else {
+        void render();
+      }
     });
   });
 
@@ -190,11 +270,19 @@ async function render(): Promise<void> {
 
   if (state.route === "/404") {
     bodyHost.innerHTML = `
-      <div class="card not-found">
-        <h1>Page not found</h1>
-        <p class="muted">There is nothing at <code class="mono" id="aj-404-path"></code>.</p>
-        <div class="row-actions">
-          <a class="btn primary" href="/" data-route="/">Back to the builder</a>
+      <div class="card not-found" style="text-align:center;padding:2.5rem 1.5rem">
+        <svg viewBox="${notFoundArt.viewBox}" width="152" height="152" fill="none" aria-hidden="true" focusable="false" style="display:block;margin:0 auto 1.25rem;color:currentColor">
+          <path d="${notFoundArt.serpent}" fill="currentColor" fill-rule="evenodd" />
+          <path d="${notFoundArt.head}" fill="currentColor" fill-rule="evenodd" />
+          <path d="${notFoundArt.boulder}" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="${notFoundArt.facets}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${notFoundArt.figure}" fill="currentColor" />
+          <circle cx="${notFoundArt.headCircle.cx}" cy="${notFoundArt.headCircle.cy}" r="${notFoundArt.headCircle.r}" fill="currentColor" />
+        </svg>
+        <h1>${notFoundCopy.statement} <em style="font-weight:400;opacity:0.8">${notFoundCopy.question}</em></h1>
+        <p class="muted">Nothing at <code class="mono" id="aj-404-path"></code>.</p>
+        <div class="row-actions" style="justify-content:center">
+          <a class="btn primary" href="/" data-route="/">${notFoundCopy.home}</a>
         </div>
       </div>
     `;

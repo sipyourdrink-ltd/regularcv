@@ -182,7 +182,7 @@ export const CSP_EXPORT =
  * Keep in sync with apps/builder/public/_headers.
  */
 export const CSP_SPA =
-  "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob: https://challenges.cloudflare.com; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' https://patefona.com; connect-src 'self'; frame-src 'self' blob: https://challenges.cloudflare.com; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 
 /**
  * Attach strict Content-Security-Policy and baseline security headers to EVERY Worker & SPA response.

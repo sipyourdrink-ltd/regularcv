@@ -16,6 +16,8 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   hero.innerHTML = `
     <h1>A builder for even more boring CVs.</h1>
     <p class="hero-sub">Paste your CV, pick a layout, download. Free.</p>
+    <p class="hero-proofread">A site made <s class="red-pen-strike">by</s> <ins class="red-pen-insert"><span class="red-pen-caret" aria-hidden="true">^</span>for</ins> the unemployed.</p>
+    <p class="hero-disclaimer">Warning: We cannot guarantee that using CV templates from this site will positively affect your career or adjacent areas of life, and we cannot recommend any specific template.</p>
     <ul class="hero-facts" aria-label="How this builder works">
       <li>Free, including the download: no paywall at the last step, no card, no account.</li>
       <li>We ask for an email only to stop bots: one message with a one-time link, nothing else. No puzzle to solve.</li>
