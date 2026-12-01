@@ -16,10 +16,6 @@
       "upstream": "scripts/sync_design.py",
       "sha256": "baf84fb5696545ea1a9ff245a633190d6cc60cf824794b5be98f288c1f3e00c6"
     },
-    "apps/builder/src/icons.ts": {
-      "upstream": "v1/icons/syd-icons.ts",
-      "sha256": "6ee087a040056eafd18581aa4257d078c03723c15bd4a2b8b9b47c11037f2ed9"
-    },
     "apps/builder/src/syd-icons.ts": {
       "upstream": "v1/icons/syd-icons.ts",
       "sha256": "6ee087a040056eafd18581aa4257d078c03723c15bd4a2b8b9b47c11037f2ed9"

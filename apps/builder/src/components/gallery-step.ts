@@ -3,6 +3,7 @@ import { sydIconSvg } from "../icons.js";
 
 let previewFrameSeq = 0;
 let focusActiveCardNextMount = false;
+let focusControlIdNextMount: "aj-prev-tpl" | "aj-next-tpl" | null = null;
 
 export type GalleryFilter = "all" | TemplateKind;
 
@@ -268,18 +269,32 @@ export function renderGalleryStep(
     focusActiveCardNextMount = false;
   }
 
-  const stepFiltered = (delta: 1 | -1, keepCardFocus = false) => {
-    if (filtered.length === 0) return;
+  if (focusControlIdNextMount) {
+    const btnId = focusControlIdNextMount;
+    focusControlIdNextMount = null;
+    stage.querySelector<HTMLButtonElement>(`#${btnId}`)?.focus({ preventScroll: true });
+  }
+
+  const stepFiltered = (
+    delta: 1 | -1,
+    opts: { keepCardFocus?: boolean; controlId?: "aj-prev-tpl" | "aj-next-tpl" } = {},
+  ) => {
+    if (filtered.length <= 1) return;
     const baseIdx = selectedFilteredIdx >= 0 ? selectedFilteredIdx : 0;
     const nextIdx = (baseIdx + delta + filtered.length) % filtered.length;
     const nextTpl = filtered[nextIdx];
-    if (!nextTpl) return;
-    focusActiveCardNextMount = keepCardFocus;
+    if (!nextTpl || nextTpl.id === selected?.id) return;
+    focusActiveCardNextMount = Boolean(opts.keepCardFocus);
+    focusControlIdNextMount = opts.controlId ?? null;
     cb.onSelect(nextTpl.id);
   };
 
-  stage.querySelector("#aj-prev-tpl")!.addEventListener("click", () => stepFiltered(-1, false));
-  stage.querySelector("#aj-next-tpl")!.addEventListener("click", () => stepFiltered(1, false));
+  stage.querySelector("#aj-prev-tpl")!.addEventListener("click", () =>
+    stepFiltered(-1, { controlId: "aj-prev-tpl" }),
+  );
+  stage.querySelector("#aj-next-tpl")!.addEventListener("click", () =>
+    stepFiltered(1, { controlId: "aj-next-tpl" }),
+  );
 
   const onWindowKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -293,16 +308,16 @@ export function renderGalleryStep(
     const inTplList = Boolean(active && listEl.contains(active));
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      stepFiltered(-1, inTplList);
+      stepFiltered(-1, { keepCardFocus: inTplList });
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      stepFiltered(1, inTplList);
+      stepFiltered(1, { keepCardFocus: inTplList });
     } else if (inTplList && e.key === "ArrowUp") {
       e.preventDefault();
-      stepFiltered(-1, true);
+      stepFiltered(-1, { keepCardFocus: true });
     } else if (inTplList && e.key === "ArrowDown") {
       e.preventDefault();
-      stepFiltered(1, true);
+      stepFiltered(1, { keepCardFocus: true });
     }
   };
   window.addEventListener("keydown", onWindowKeyDown);

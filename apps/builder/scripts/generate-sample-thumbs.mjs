@@ -64,9 +64,15 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;backg
 </style>`;
 
 function groupForTemplate(tpl) {
-  if (tpl.vol === 3) return "Vol. 3";
-  if (tpl.vol === 4) return "Vol. 4";
+  if (tpl.vol === 4 || String(tpl.id).startsWith("vol4-")) return "Vol. 4";
+  if (tpl.vol === 3 || String(tpl.id).startsWith("vol3-")) return "Vol. 3";
   return "Static";
+}
+
+function altForTemplate(tpl) {
+  const name = String(tpl.name);
+  const article = /^the\s+/i.test(name) ? "" : "the ";
+  return `Sample CV for Priya Nair rendered in ${article}${name} layout`;
 }
 
 async function main() {
@@ -91,7 +97,7 @@ async function main() {
       name: tpl.name,
       group: groupForTemplate(tpl),
       thumb: `/samples/${tpl.id}.webp`,
-      alt: `Sample CV for Priya Nair rendered in the ${tpl.name} layout`,
+      alt: altForTemplate(tpl),
       tpl,
     }));
 

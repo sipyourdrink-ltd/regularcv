@@ -132,7 +132,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
       </div>
       <div class="sample-dialog-foot">
         <div class="sample-dialog-pager">
-          <span class="mono" id="aj-sample-dlg-count"></span>
+          <span class="mono" id="aj-sample-dlg-count" aria-live="polite"></span>
           <span class="muted sample-dialog-hint">${sydIconSvg("arrow-left", 12)} ${sydIconSvg("arrow-right", 12)} keys browse all ${totalCount}</span>
         </div>
         <div class="sample-dialog-actions">
@@ -150,8 +150,30 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
 
   let activeDialogIndex = 0;
   let lastTriggerEl: HTMLElement | null = null;
+  let restoreFocusOnClose = true;
 
   const isDialogOpen = () => dialog.open || dialog.hasAttribute("open");
+
+  const restoreDialogFocus = () => {
+    const tiles = Array.from(trackEl.querySelectorAll<HTMLButtonElement>(".sample-tile"));
+    const targetTile = activeDialogIndex < tiles.length ? tiles[activeDialogIndex] : null;
+    if (targetTile) {
+      targetTile.focus({ preventScroll: true });
+      targetTile.scrollIntoView({
+        behavior: reducedMotionMq?.matches ? "auto" : "smooth",
+        block: "nearest",
+        inline: "nearest",
+      });
+    } else if (lastTriggerEl && document.contains(lastTriggerEl)) {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+  };
+
+  dialog.addEventListener("close", () => {
+    const shouldRestore = restoreFocusOnClose;
+    restoreFocusOnClose = true;
+    if (shouldRestore) restoreDialogFocus();
+  });
 
   const preloadNeighbor = (idx: number) => {
     const item = pool[(idx + pool.length) % pool.length];
@@ -186,6 +208,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   const openSampleDialog = (index: number, triggerEl?: HTMLElement) => {
     activeDialogIndex = ((index % pool.length) + pool.length) % pool.length;
     lastTriggerEl = triggerEl ?? (document.activeElement as HTMLElement | null);
+    restoreFocusOnClose = true;
     syncDialogView();
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) dialog.showModal();
@@ -195,25 +218,13 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   };
 
   const closeSampleDialog = (restoreFocus = true) => {
-    const wasOpen = isDialogOpen();
+    if (!isDialogOpen()) return;
     if (typeof dialog.close === "function" && dialog.open) {
+      restoreFocusOnClose = restoreFocus;
       dialog.close();
     } else {
       dialog.removeAttribute("open");
-    }
-    if (wasOpen && restoreFocus) {
-      const tiles = Array.from(trackEl.querySelectorAll<HTMLButtonElement>(".sample-tile"));
-      const targetTile = activeDialogIndex < tiles.length ? tiles[activeDialogIndex] : null;
-      if (targetTile) {
-        targetTile.focus({ preventScroll: true });
-        targetTile.scrollIntoView({
-          behavior: reducedMotionMq?.matches ? "auto" : "smooth",
-          block: "nearest",
-          inline: "nearest",
-        });
-      } else if (lastTriggerEl && document.contains(lastTriggerEl)) {
-        lastTriggerEl.focus({ preventScroll: true });
-      }
+      if (restoreFocus) restoreDialogFocus();
     }
   };
 
@@ -227,13 +238,16 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
       tile.dataset.poolIndex = String(idx);
       tile.innerHTML = `
         <span class="sample-tile-frame">
-          <img src="${item.thumb}" alt="${item.alt}" width="420" height="594" loading="lazy" decoding="async" />
+          <img width="420" height="594" loading="lazy" decoding="async" />
         </span>
         <span class="sample-tile-meta">
           <span class="sample-tile-name"></span>
           <span class="sample-tile-group"></span>
         </span>
       `;
+      const tileImg = tile.querySelector("img") as HTMLImageElement;
+      tileImg.src = item.thumb;
+      tileImg.alt = item.alt;
       tile.querySelector(".sample-tile-name")!.textContent = item.name;
       tile.querySelector(".sample-tile-group")!.textContent = item.group;
       tile.addEventListener("click", () => openSampleDialog(idx, tile));
@@ -260,6 +274,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
 
   // Keyboard arrow navigation across carousel tiles
   trackEl.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") {
       return;
     }
@@ -289,6 +304,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   // Keyboard arrow navigation when the preview lightbox dialog is open
   const onWindowKeyDown = (e: KeyboardEvent) => {
     if (!isDialogOpen()) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       stepDialog(-1);
@@ -303,6 +319,9 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
       e.preventDefault();
       activeDialogIndex = Math.max(0, pool.length - 1);
       syncDialogView();
+    } else if (e.key === "Escape" && !dialog.open && dialog.hasAttribute("open")) {
+      e.preventDefault();
+      closeSampleDialog(true);
     }
   };
   window.addEventListener("keydown", onWindowKeyDown);

@@ -9,7 +9,7 @@ import { SAMPLE_CAROUSEL_ITEMS } from "../sample-carousel-data.js";
 const builderPublicDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../public");
 
 describe("sample carousel catalog & rotation", () => {
-  it("includes all 74 public templates with existing WebP thumbnails", () => {
+  it("includes all 74 public templates with existing WebP thumbnails and accurate group/alt metadata", () => {
     expect(SAMPLE_CAROUSEL_ITEMS.length).toBe(PUBLIC_TEMPLATES.length);
     expect(SAMPLE_CAROUSEL_ITEMS.length).toBe(74);
     const ids = new Set(SAMPLE_CAROUSEL_ITEMS.map((i) => i.id));
@@ -17,7 +17,21 @@ describe("sample carousel catalog & rotation", () => {
     for (const tpl of PUBLIC_TEMPLATES) {
       expect(ids.has(tpl.id)).toBe(true);
     }
+
+    const vol3 = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Vol. 3");
+    const vol4 = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Vol. 4");
+    const stat = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Static");
+    expect(vol3.length).toBe(14);
+    expect(vol4.length).toBe(30);
+    expect(stat.length).toBe(30);
+
     for (const item of SAMPLE_CAROUSEL_ITEMS) {
+      if (item.id.startsWith("vol3-")) expect(item.group).toBe("Vol. 3");
+      else if (item.id.startsWith("vol4-")) expect(item.group).toBe("Vol. 4");
+      else expect(item.group).toBe("Static");
+
+      expect(item.alt.includes("the The ")).toBe(false);
+
       const diskPath = resolve(builderPublicDir, item.thumb.replace(/^\/+/, ""));
       expect(existsSync(diskPath), `missing thumbnail ${diskPath}`).toBe(true);
     }
