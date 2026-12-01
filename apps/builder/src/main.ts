@@ -6,6 +6,7 @@ import { renderEditStep } from "./components/edit-step.js";
 import { renderGalleryStep, type GalleryFilter } from "./components/gallery-step.js";
 import { renderDownloadPage, renderRequestLinkStep } from "./components/export-step.js";
 import { renderPrivacyPage, renderTermsPage } from "./components/legal-pages.js";
+import { sydIconSvg } from "./icons.js";
 import sharedLegal from "./shared-legal.json";
 
 const notFoundCopy = sharedLegal.notFound.locales.en;
@@ -19,12 +20,16 @@ let patefonaAudio: HTMLAudioElement | null = null;
 let patefonaPlaying = false;
 let patefonaMount: "valve" | "clean" = "valve";
 
+function patefonaLabelHtml(): string {
+  return patefonaPlaying
+    ? `[ ${sydIconSvg("pause-fill", 11)} Pause · Patefona ]`
+    : `[ ${sydIconSvg("play-fill", 11)} Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`;
+}
+
 function syncPatefonaStripUi(): void {
   const playBtn = document.querySelector<HTMLButtonElement>("#aj-patefona-play");
   if (playBtn) {
-    playBtn.textContent = patefonaPlaying
-      ? "[ ‖ Pause · Patefona ]"
-      : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`;
+    playBtn.innerHTML = patefonaLabelHtml();
   }
   document.querySelectorAll<HTMLButtonElement>("button[data-patefona-mount]").forEach((btn) => {
     const active = btn.dataset.patefonaMount === patefonaMount;
@@ -213,11 +218,11 @@ async function render(): Promise<void> {
             <a href="https://github.com/sipyourdrink-ltd/regularcv" target="_blank" rel="noopener">Source</a>
           </div>
           <div class="footer-colophon-right">
-            <button type="button" id="aj-patefona-play" class="footer-patefona-btn">${patefonaPlaying ? "[ ‖ Pause · Patefona ]" : `[ ▶ Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`}</button>
+            <button type="button" id="aj-patefona-play" class="footer-patefona-btn">${patefonaLabelHtml()}</button>
             <span aria-hidden="true">&middot;</span>
             <span class="footer-patefona-mounts"><button type="button" class="footer-mount-btn ${patefonaMount === "valve" ? "on" : ""}" data-patefona-mount="valve" aria-pressed="${patefonaMount === "valve"}">Valve</button> / <button type="button" class="footer-mount-btn ${patefonaMount === "clean" ? "on" : ""}" data-patefona-mount="clean" aria-pressed="${patefonaMount === "clean"}">Clean</button></span>
             <span aria-hidden="true">&middot;</span>
-            <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com &#8599;</a>
+            <a href="https://patefona.com" target="_blank" rel="noopener">patefona.com ${sydIconSvg("arrow-up-right", 11)}</a>
           </div>
         </div>
       </footer>
@@ -411,10 +416,6 @@ async function render(): Promise<void> {
       galleryH2.replaceWith(h1);
     }
     bodyHost.querySelectorAll(".preview-bar code").forEach((el) => el.remove());
-    const dlBtn2 = bodyHost.querySelector("#aj-go-download-2");
-    if (dlBtn2) {
-      dlBtn2.textContent = "Get clean download link →";
-    }
   } else if (state.step === "export") {
     await ensureTemplatesLoaded();
     cleanupView = renderRequestLinkStep(bodyHost, {

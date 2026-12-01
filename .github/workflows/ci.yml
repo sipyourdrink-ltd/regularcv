@@ -14,11 +14,26 @@ concurrency:
 
 jobs:
   node:
-    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@e172e71dee69d55e12a50c9dbb26dd3dd102cf0c # v1.2
+    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
     with:
       scripts: "typecheck test build"
 
+  ui:
+    uses: sipyourdrink-ltd/ci/.github/workflows/ui-hygiene.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
+    with:
+      paths: "apps/builder/src worker/src design.lock.json"
+      exclude-substr: "packages/templates __tests__"
+
+  design-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/sync_design.py --check
+
   links:
-    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@e172e71dee69d55e12a50c9dbb26dd3dd102cf0c # v1.2
+    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
     with:
       paths: "README.md"

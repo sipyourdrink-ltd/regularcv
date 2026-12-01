@@ -1,4 +1,5 @@
 import { checkCVViewFacts, type CVView } from "@regularcv/schema";
+import { sydIconSvg } from "../icons.js";
 
 export interface EditCallbacks {
   onChange(view: CVView): void;
@@ -24,7 +25,7 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
       <div class="row-actions">
         <button type="button" class="btn sm" id="aj-save-local">Save draft in browser</button>
         <button type="button" class="btn sm danger" id="aj-forget-all">Forget everything</button>
-        <button type="button" class="btn primary" id="aj-to-gallery">Choose layout &rarr;</button>
+        <button type="button" class="btn primary" id="aj-to-gallery">Choose layout ${sydIconSvg("arrow-right", 14)}</button>
       </div>
     </div>
     <div id="aj-fact-issues"></div>

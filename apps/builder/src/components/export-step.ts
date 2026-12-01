@@ -1,5 +1,6 @@
 import type { CVView, TemplateMeta } from "@regularcv/schema";
 import { fetchSession, forgetSession, requestMagicLink } from "../api.js";
+import { sydIconSvg } from "../icons.js";
 import {
   getTurnstileSiteKey,
   mountTurnstileWidget,
@@ -60,7 +61,7 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
       <div id="aj-turnstile-host" aria-hidden="true"></div>
       <div class="row-actions">
         <button type="submit" class="btn primary" id="aj-send-link">Email my download link</button>
-        <button type="button" class="btn" id="aj-back-gal">&larr; Back to previews</button>
+        <button type="button" class="btn" id="aj-back-gal">${sydIconSvg("arrow-left", 14)} Back to previews</button>
       </div>
     </form>
     <div id="aj-link-ack" style="margin-top:14px"></div>
@@ -218,7 +219,7 @@ export async function renderDownloadPage(
         <strong>Self-contained HTML (clean, no watermark)</strong>
         <div class="muted" style="margin:2px 0 0">Single standalone .html file. Works offline via file://, includes recipe SHA-256 meta tag and A4 print CSS.</div>
       </div>
-      <a class="btn primary" id="aj-dl-html" href="#">Download HTML</a>
+      <a class="btn primary" id="aj-dl-html" href="#">${sydIconSvg("download-simple", 14)} Download HTML</a>
     </div>
 
     <div class="dl-row">
@@ -226,7 +227,7 @@ export async function renderDownloadPage(
         <strong>JSON Resume v1 (+ x-cv)</strong>
         <div class="muted" style="margin:2px 0 0">Portable structured resume file for re-importing later or sharing with tools.</div>
       </div>
-      <a class="btn" id="aj-dl-json" href="#">Download JSON Resume</a>
+      <a class="btn" id="aj-dl-json" href="#">${sydIconSvg("download-simple", 14)} Download JSON Resume</a>
     </div>
 
     <div class="dl-row">
@@ -234,11 +235,11 @@ export async function renderDownloadPage(
         <strong>Deterministic Recipe (.json)</strong>
         <div class="muted" style="margin:2px 0 0">Stores resume + template@version + seed + SHA-256 hash to reproduce the exact same file.</div>
       </div>
-      <a class="btn" id="aj-dl-recipe" href="#">Download Recipe</a>
+      <a class="btn" id="aj-dl-recipe" href="#">${sydIconSvg("download-simple", 14)} Download Recipe</a>
     </div>
 
     <div class="banner" style="margin-top:12px;margin-bottom:0">
-      <strong>Need a PDF?</strong> Download the clean HTML file above, open it locally in Chrome / Safari / Firefox, and press <strong>Cmd+P / Ctrl+P &rarr; Save as PDF</strong> (A4, margins: None, background graphics: On).
+      <strong>Need a PDF?</strong> Download the clean HTML file above, open it locally in Chrome / Safari / Firefox, and press <strong>Cmd+P / Ctrl+P ${sydIconSvg("arrow-right", 12)} Save as PDF</strong> (A4, margins: None, background graphics: On).
     </div>
   `;
 
