@@ -858,4 +858,40 @@ describe("Turnstile verification on POST /api/link", () => {
       fetchSpy.mockRestore();
     }
   });
+
+  test("SEO routing: SPA allowlist serves 200, llms.txt sets noindex, unknown paths return real 404 + noindex", async () => {
+    const env: Env = {
+      CV_KV: makeMockKV(),
+      ASSETS: {
+        fetch: async (req: Request) => {
+          const p = new URL(req.url).pathname;
+          if (p === "/index.html" || p === "/") {
+            return new Response("<!doctype html><html><body>Builder</body></html>", { status: 200, headers: { "content-type": "text/html" } });
+          }
+          if (p === "/robots.txt" || p === "/llms.txt") {
+            return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "content-type": "text/plain" } });
+          }
+          return new Response("Not Found", { status: 404 });
+        },
+      } as unknown as Fetcher,
+      JWT_SHARED_SECRET: TEST_SECRET,
+      DEV_MODE: "1",
+      MAIL_FROM: "regularcv.com <noreply@regularcv.com>",
+      APP_ORIGIN: "https://regularcv.com",
+    };
+
+    for (const spaPath of ["/", "/download", "/privacy", "/terms", "/privacy/"]) {
+      const r = await handleRequest(new Request(`https://regularcv.com${spaPath}`), env);
+      expect(r.status, spaPath).toBe(200);
+    }
+    const llms = await handleRequest(new Request("https://regularcv.com/llms.txt"), env);
+    expect(llms.status).toBe(200);
+    expect(llms.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+
+    for (const badPath of ["/404", "/does-not-exist", "/random/nested/route"]) {
+      const nf = await handleRequest(new Request(`https://regularcv.com${badPath}`), env);
+      expect(nf.status, badPath).toBe(404);
+      expect(nf.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
 });

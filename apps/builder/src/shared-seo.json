@@ -1,0 +1,30 @@
+{
+  "source": "sipyourdrink-ltd/seo",
+  "ref": "5bf93dc02547ce21799a66cfdad92a7eef8a64e3",
+  "site": "regularcv.com",
+  "origin": "https://regularcv.com",
+  "title": "regularcv.com — Plain, ATS-Clean CV Builder",
+  "description": "Free open-source CV builder for calm, readable, ATS-friendly resumes. Local-first in your browser with instant PDF export and zero signup.",
+  "routes": [
+    {
+      "path": "/",
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/download",
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/privacy",
+      "priority": "0.3",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/terms",
+      "priority": "0.3",
+      "changefreq": "monthly"
+    }
+  ]
+}

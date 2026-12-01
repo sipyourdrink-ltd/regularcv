@@ -398,10 +398,34 @@ export async function handleRequest(
     );
   }
 
-  // 9. Static assets fallback (apps/builder/dist) wrapped with strict SPA CSP & security headers
+  // 9. Static assets + explicit SPA route allowlist (unknown paths return real HTTP 404 + noindex!)
+  const SPA_ROUTES = new Set(["/", "/download", "/privacy", "/terms"]);
   if (env.ASSETS) {
+    const normalizedPath = url.pathname !== "/" ? url.pathname.replace(/\/+$/, "") : "/";
     const assetRes = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(assetRes, "spa");
+    if (assetRes.status !== 404) {
+      const res = withSecurityHeaders(assetRes, "spa");
+      if (url.pathname === "/llms.txt" || url.pathname === "/ai.txt") {
+        res.headers.set("x-robots-tag", "noindex, nofollow");
+      }
+      return res;
+    }
+    if (SPA_ROUTES.has(normalizedPath)) {
+      const indexUrl = new URL("/index.html", url.origin);
+      const spaRes = await env.ASSETS.fetch(new Request(indexUrl.toString(), request));
+      return withSecurityHeaders(spaRes, "spa");
+    }
+    const notFoundHtml =
+      '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>404 — Page not found · regularcv.com</title></head><body style="font-family:Georgia,serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;color:#141413"><h1>404 — Page not found</h1><p>This address does not exist on regularcv.com.</p><p><a href="/">← Return to regularcv.com</a></p></body></html>';
+    const nf = withSecurityHeaders(
+      new Response(notFoundHtml, {
+        status: 404,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+      }),
+      "spa",
+    );
+    nf.headers.set("x-robots-tag", "noindex, nofollow");
+    return nf;
   }
   return json({ error: "Not found" }, 404);
 }
