@@ -1,30 +1,29 @@
 #!/usr/bin/env node
 /**
- * Regenerate the pre-rendered WebP layout thumbnails for the home-page carousel
- * (apps/builder/public/samples/<id>.webp) from SAMPLE_SYNTHETIC_CV, the fictional
- * Priya Nair sample. The layout list lives in apps/builder/src/sample-carousel-data.ts.
+ * Regenerate all 74 pre-rendered WebP layout thumbnails for the home-page carousel
+ * (apps/builder/public/samples/<id>.webp) from SAMPLE_SYNTHETIC_CV (Priya Nair),
+ * and write apps/builder/src/sample-carousel-data.ts for the full public catalog.
  *
- * Requirements:
- *   - Headless Chrome/Chromium (auto-detected or set CHROME_BIN)
- *   - `cwebp` on PATH (e.g. `brew install webp`)
- *
- * Usage (from the repo root):
- *   npm run generate:thumbs
+ * Pass `--force` to re-render thumbnails that already exist on disk.
  */
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { createServer } from "vite";
 
+const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../../..");
 const OUT_DIR = path.join(ROOT, "apps", "builder", "public", "samples");
-const MAX_TOTAL_BYTES = 400 * 1024;
+const DATA_FILE = path.join(ROOT, "apps", "builder", "src", "sample-carousel-data.ts");
+const MAX_TOTAL_BYTES = 2800 * 1024;
 const THUMB_W = 420;
 const THUMB_H = 594;
-const WEBP_QUALITY = 74;
+const WEBP_QUALITY = 70;
+const CONCURRENCY = 6;
 
 function findChrome() {
   const candidates = [
@@ -40,7 +39,6 @@ function findChrome() {
     if (fs.existsSync(p)) return p;
   }
 
-  // Fallback: Playwright's cached Chromium on macOS
   const pwCache = path.join(os.homedir(), "Library/Caches/ms-playwright");
   if (fs.existsSync(pwCache)) {
     for (const entry of fs.readdirSync(pwCache).sort().reverse()) {
@@ -57,7 +55,6 @@ function findChrome() {
   throw new Error("Could not find Chrome/Chromium binary. Set CHROME_BIN=/path/to/chrome.");
 }
 
-// Crop to the A4 page and hide the vol. 3 play badge in the poster frame.
 const CHROME_CROP_CSS = `<style>
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
 #bar{display:none!important}
@@ -66,11 +63,17 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;backg
 .h-play{display:none!important}
 </style>`;
 
+function groupForTemplate(tpl) {
+  if (tpl.vol === 3) return "Vol. 3";
+  if (tpl.vol === 4) return "Vol. 4";
+  return "Static";
+}
+
 async function main() {
+  const force = process.argv.includes("--force");
   const chromeBin = findChrome();
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  // Load the workspace TypeScript sources through Vite's SSR loader, as scripts/generate-media.mjs does.
   const vite = await createServer({
     root: ROOT,
     server: { middlewareMode: true },
@@ -79,49 +82,54 @@ async function main() {
   });
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "regularcv-thumbs-"));
 
-  let totalBytes = 0;
-  let count = 0;
   try {
     const { SAMPLE_SYNTHETIC_CV } = await vite.ssrLoadModule("/packages/schema/src/index.ts");
-    const { getPublicTemplate, renderDocumentHtml } = await vite.ssrLoadModule("/packages/templates/src/index.ts");
-    const { SAMPLE_CAROUSEL_ITEMS } = await vite.ssrLoadModule("/apps/builder/src/sample-carousel-data.ts");
+    const { PUBLIC_TEMPLATES, renderDocumentHtml } = await vite.ssrLoadModule("/packages/templates/src/index.ts");
 
-    for (const item of SAMPLE_CAROUSEL_ITEMS) {
-      const tpl = getPublicTemplate(item.id);
-      if (!tpl) {
-        throw new Error(`Template not found in public catalog: ${item.id}`);
-      }
+    const items = PUBLIC_TEMPLATES.map((tpl) => ({
+      id: tpl.id,
+      name: tpl.name,
+      group: groupForTemplate(tpl),
+      thumb: `/samples/${tpl.id}.webp`,
+      alt: `Sample CV for Priya Nair rendered in the ${tpl.name} layout`,
+      tpl,
+    }));
 
-      const rawHtml = renderDocumentHtml(tpl, SAMPLE_SYNTHETIC_CV, {
-        seed: 20261128,
-        mode: "export",
-      });
-      const html = rawHtml.replace("</head>", `${CHROME_CROP_CSS}\n</head>`);
-      const htmlPath = path.join(tmpDir, `${item.id}.html`);
-      const pngPath = path.join(tmpDir, `${item.id}.png`);
-      const webpPath = path.join(OUT_DIR, `${item.id}.webp`);
-      fs.writeFileSync(htmlPath, html, "utf8");
+    let cursor = 0;
+    async function worker() {
+      while (cursor < items.length) {
+        const idx = cursor++;
+        const item = items[idx];
+        const webpPath = path.join(OUT_DIR, `${item.id}.webp`);
+        if (!force && fs.existsSync(webpPath) && fs.statSync(webpPath).size > 512) {
+          continue;
+        }
+        const rawHtml = renderDocumentHtml(item.tpl, SAMPLE_SYNTHETIC_CV, {
+          seed: 20261128,
+          mode: "export",
+        });
+        const html = rawHtml.replace("</head>", `${CHROME_CROP_CSS}\n</head>`);
+        const htmlPath = path.join(tmpDir, `${item.id}.html`);
+        const pngPath = path.join(tmpDir, `${item.id}.png`);
+        const userDataDir = path.join(tmpDir, `profile-${idx}`);
+        fs.mkdirSync(userDataDir, { recursive: true });
+        fs.writeFileSync(htmlPath, html, "utf8");
 
-      const fileUrl = `${pathToFileURL(htmlPath).href}?poster=1`;
-      execFileSync(
-        chromeBin,
-        [
+        const fileUrl = `${pathToFileURL(htmlPath).href}?poster=1`;
+        await execFileAsync(chromeBin, [
           "--headless=new",
           "--disable-gpu",
           "--hide-scrollbars",
           "--no-sandbox",
           "--disable-dev-shm-usage",
+          `--user-data-dir=${userDataDir}`,
           "--window-size=794,1123",
-          "--virtual-time-budget=3000",
+          "--virtual-time-budget=2200",
           `--screenshot=${pngPath}`,
           fileUrl,
-        ],
-        { stdio: "pipe" },
-      );
+        ]);
 
-      execFileSync(
-        "cwebp",
-        [
+        await execFileAsync("cwebp", [
           "-quiet",
           "-m",
           "6",
@@ -133,23 +141,55 @@ async function main() {
           pngPath,
           "-o",
           webpPath,
-        ],
-        { stdio: "pipe" },
-      );
+        ]);
 
-      const bytes = fs.statSync(webpPath).size;
-      totalBytes += bytes;
-      count += 1;
-      console.log(`  ${item.id.padEnd(26)} ${(bytes / 1024).toFixed(1).padStart(5)} KB -> public/samples/${item.id}.webp`);
+        const bytes = fs.statSync(webpPath).size;
+        console.log(`  [${idx + 1}/${items.length}] ${item.id.padEnd(28)} ${(bytes / 1024).toFixed(1).padStart(5)} KB`);
+      }
+    }
+
+    await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+
+    const dataTs =
+      `export interface SampleCarouselItem {\n` +
+      `  id: string;\n` +
+      `  name: string;\n` +
+      `  group: "Static" | "Vol. 3" | "Vol. 4";\n` +
+      `  thumb: string;\n` +
+      `  alt: string;\n` +
+      `}\n\n` +
+      `/**\n` +
+      ` * Full ${items.length}-layout public catalog showcase rendered with SAMPLE_SYNTHETIC_CV (Priya Nair).\n` +
+      ` * Generated into apps/builder/public/samples/ via \`npm run generate:thumbs\`.\n` +
+      ` */\n` +
+      `export const SAMPLE_CAROUSEL_ITEMS: readonly SampleCarouselItem[] = [\n` +
+      items
+        .map(
+          (it) =>
+            `  {\n` +
+            `    id: ${JSON.stringify(it.id)},\n` +
+            `    name: ${JSON.stringify(it.name)},\n` +
+            `    group: ${JSON.stringify(it.group)},\n` +
+            `    thumb: ${JSON.stringify(it.thumb)},\n` +
+            `    alt: ${JSON.stringify(it.alt)},\n` +
+            `  },`,
+        )
+        .join("\n") +
+      `\n];\n`;
+
+    fs.writeFileSync(DATA_FILE, dataTs, "utf8");
+
+    let totalBytes = 0;
+    for (const item of items) {
+      totalBytes += fs.statSync(path.join(OUT_DIR, `${item.id}.webp`)).size;
+    }
+    console.log(`Total: ${items.length} WebP thumbnails = ${(totalBytes / 1024).toFixed(1)} KB (${totalBytes} bytes)`);
+    if (totalBytes >= MAX_TOTAL_BYTES) {
+      throw new Error(`Total thumbnail size ${totalBytes} bytes exceeds ${MAX_TOTAL_BYTES} bytes`);
     }
   } finally {
     await vite.close();
     fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-
-  console.log(`Total: ${count} WebP thumbnails = ${(totalBytes / 1024).toFixed(1)} KB (${totalBytes} bytes)`);
-  if (totalBytes >= MAX_TOTAL_BYTES) {
-    throw new Error(`Total thumbnail size ${totalBytes} bytes exceeds the 400 KB budget (${MAX_TOTAL_BYTES} bytes)`);
   }
 }
 

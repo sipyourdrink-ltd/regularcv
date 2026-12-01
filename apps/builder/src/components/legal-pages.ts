@@ -1,3 +1,4 @@
+import { sydIconSvg } from "../icons.js";
 import sharedLegal from "../shared-legal.json";
 
 interface LegalSection {
@@ -51,7 +52,7 @@ function renderLegalDoc(container: HTMLElement, loc: LegalLocaleDoc): void {
       <h1>${escapeHtml(loc.title)}</h1>
       <p class="muted" style="margin:0 0 12px;font-size:13px">${escapeHtml(loc.updatedLabel)}</p>
       ${sectionsHtml}
-      <p style="margin-top:16px"><a class="btn" href="/" data-route="/">&larr; Back to builder</a></p>
+      <p style="margin-top:16px"><a class="btn" href="/" data-route="/">${sydIconSvg("arrow-left", 14)} Back to builder</a></p>
     </div>
   `;
 }

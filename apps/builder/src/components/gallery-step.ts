@@ -1,6 +1,8 @@
 import { fit, type CVView, type TemplateKind, type TemplateMeta } from "@regularcv/schema";
+import { sydIconSvg } from "../icons.js";
 
 let previewFrameSeq = 0;
+let focusActiveCardNextMount = false;
 
 export type GalleryFilter = "all" | TemplateKind;
 
@@ -60,6 +62,7 @@ export function renderGalleryStep(
     filtered.find((t) => t.id === state.selectedId) ??
     filtered[0] ??
     state.templates[0];
+  const selectedFilteredIdx = selected ? filtered.findIndex((t) => t.id === selected.id) : -1;
 
   const topCard = document.createElement("div");
   topCard.className = "card";
@@ -69,7 +72,7 @@ export function renderGalleryStep(
         <h2>Choose a layout &amp; preview live</h2>
         <p class="muted" style="margin:0">
           Live previews are free without login and carry a baked-in <strong>PREVIEW &middot; regularcv.com</strong> watermark.
-          One sandboxed iframe runs at a time to keep memory flat on desktop and mobile.
+          Use Left/Right arrow keys to step across layouts; one sandboxed iframe runs at a time.
         </p>
       </div>
       <div class="row-actions">
@@ -77,8 +80,8 @@ export function renderGalleryStep(
           <span>Seed</span>
           <input type="number" id="aj-seed" value="${state.seed}" style="width:110px;padding:6px 8px" />
         </label>
-        <button type="button" class="btn sm" id="aj-rand-seed">Roll seed</button>
-        <button type="button" class="btn primary" id="aj-go-download">Get clean download link &rarr;</button>
+        <button type="button" class="btn sm" id="aj-rand-seed">${sydIconSvg("shuffle", 13)} Roll seed</button>
+        <button type="button" class="btn primary" id="aj-go-download">Get clean download link ${sydIconSvg("arrow-right", 14)}</button>
       </div>
     </div>
   `;
@@ -146,7 +149,7 @@ export function renderGalleryStep(
     areaSel.addEventListener("change", () => cb.onAreaFilter(areaSel.value));
   }
 
-  const listEl = sidebar.querySelector("#aj-tpl-list")!;
+  const listEl = sidebar.querySelector("#aj-tpl-list") as HTMLElement;
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "muted";
@@ -189,6 +192,11 @@ export function renderGalleryStep(
   stage.innerHTML = `
     <div class="preview-bar">
       <span id="aj-prev-title"></span>
+      <div class="preview-bar-nav">
+        <span class="mono preview-bar-count" id="aj-prev-count"></span>
+        <button type="button" class="preview-nav-btn" id="aj-prev-tpl" aria-label="Previous layout (Left arrow)">${sydIconSvg("arrow-left", 13)}</button>
+        <button type="button" class="preview-nav-btn" id="aj-next-tpl" aria-label="Next layout (Right arrow)">${sydIconSvg("arrow-right", 13)}</button>
+      </div>
       <code>sandbox="allow-scripts" · watermarked preview</code>
     </div>
     <div class="iframe-host" id="aj-iframe-host">
@@ -196,6 +204,7 @@ export function renderGalleryStep(
     </div>
   `;
   const prevTitle = stage.querySelector("#aj-prev-title")!;
+  const prevCount = stage.querySelector("#aj-prev-count") as HTMLElement;
   if (selected) {
     const strong = document.createElement("strong");
     strong.textContent = selected.name;
@@ -204,8 +213,11 @@ export function renderGalleryStep(
     if (metaSuffix) {
       prevTitle.appendChild(document.createTextNode(` · ${metaSuffix}`));
     }
+    prevCount.textContent =
+      selectedFilteredIdx >= 0 ? `${selectedFilteredIdx + 1} / ${filtered.length}` : "";
   } else {
     prevTitle.textContent = "No template";
+    prevCount.textContent = "";
   }
   iframeHost = stage.querySelector("#aj-iframe-host");
   rightCol.appendChild(stage);
@@ -220,7 +232,7 @@ export function renderGalleryStep(
     <div id="aj-fit-status"></div>
     <div class="row-actions" style="margin-top:8px">
       <button type="button" class="btn" disabled title="AI rewrite is disabled in v1">Rewrite for this layout (AI) — unavailable in v1</button>
-      <button type="button" class="btn primary" id="aj-go-download-2">Get the download link &rarr;</button>
+      <button type="button" class="btn primary" id="aj-go-download-2">Get clean download link ${sydIconSvg("arrow-right", 14)}</button>
     </div>
     <p class="muted" style="margin:8px 0 0;font-size:12px">
       AI rewrite is intentionally disabled in v1 (zero third-party LLM calls). Trim overflowing slots directly in Step 2 (Review &amp; edit) if needed.
@@ -243,6 +255,57 @@ export function renderGalleryStep(
 
   layout.append(sidebar, rightCol);
   container.appendChild(layout);
+
+  // Keep active card scrolled into view (and focused if stepped via keyboard)
+  const activeCardEl = listEl.querySelector<HTMLButtonElement>(".tpl-card.on");
+  if (activeCardEl) {
+    if (focusActiveCardNextMount) {
+      focusActiveCardNextMount = false;
+      activeCardEl.focus({ preventScroll: true });
+    }
+    activeCardEl.scrollIntoView({ block: "nearest" });
+  } else {
+    focusActiveCardNextMount = false;
+  }
+
+  const stepFiltered = (delta: 1 | -1, keepCardFocus = false) => {
+    if (filtered.length === 0) return;
+    const baseIdx = selectedFilteredIdx >= 0 ? selectedFilteredIdx : 0;
+    const nextIdx = (baseIdx + delta + filtered.length) % filtered.length;
+    const nextTpl = filtered[nextIdx];
+    if (!nextTpl) return;
+    focusActiveCardNextMount = keepCardFocus;
+    cb.onSelect(nextTpl.id);
+  };
+
+  stage.querySelector("#aj-prev-tpl")!.addEventListener("click", () => stepFiltered(-1, false));
+  stage.querySelector("#aj-next-tpl")!.addEventListener("click", () => stepFiltered(1, false));
+
+  const onWindowKeyDown = (e: KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const active = document.activeElement as HTMLElement | null;
+    if (active) {
+      const tag = active.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || active.isContentEditable) {
+        return;
+      }
+    }
+    const inTplList = Boolean(active && listEl.contains(active));
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepFiltered(-1, inTplList);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepFiltered(1, inTplList);
+    } else if (inTplList && e.key === "ArrowUp") {
+      e.preventDefault();
+      stepFiltered(-1, true);
+    } else if (inTplList && e.key === "ArrowDown") {
+      e.preventDefault();
+      stepFiltered(1, true);
+    }
+  };
+  window.addEventListener("keydown", onWindowKeyDown);
 
   // Wire controls
   sidebar.querySelectorAll<HTMLButtonElement>(".pill").forEach((btn) => {
@@ -301,6 +364,7 @@ export function renderGalleryStep(
   loadPreview();
 
   return () => {
+    window.removeEventListener("keydown", onWindowKeyDown);
     if (iframeHost) teardownPreviewIframe(iframeHost);
   };
 }
