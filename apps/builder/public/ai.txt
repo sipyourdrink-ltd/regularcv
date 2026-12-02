@@ -1,0 +1,10 @@
+# Canonical AI & Crawler Policy for regularcv.com
+Site: regularcv.com
+Origin: https://regularcv.com
+Entity-ID: https://regularcv.com/#webapp
+AI-Policy: allow-all
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Canonical-Sitemap: https://regularcv.com/sitemap.xml
+LLMs-Guide: https://regularcv.com/llms.txt
+Operator: Alex Chernysh (Sip Your Drink — unincorporated studio, Haifa, Israel)
+Contact: hey@sipyourdrink.ltd

@@ -13,8 +13,9 @@
     "generate:media": "node scripts/generate-media.mjs",
     "generate:icons": "node apps/builder/scripts/generate-icons.mjs",
     "generate:thumbs": "node apps/builder/scripts/generate-sample-thumbs.mjs",
-    "build:ui": "npm --workspace=@regularcv/builder run build",
+    "build:ui": "node scripts/sync-seo.mjs && npm --workspace=@regularcv/builder run build",
     "build": "npm run build:ui",
+    "sync:seo": "SYNC_SEO=1 node scripts/sync-seo.mjs",
     "dev": "wrangler dev",
     "test": "vitest run",
     "typecheck": "tsc -p packages/schema/tsconfig.json && tsc -p packages/importers/tsconfig.json && tsc -p packages/templates/tsconfig.json && tsc -p worker/tsconfig.json && tsc -p apps/builder/tsconfig.json"

@@ -1,0 +1,27 @@
+# regularcv.com
+
+> A builder for even more boring CVs.
+
+regularcv.com is a free, Apache-2.0 browser-first CV builder focused on clean typography, strict ATS readability, and local privacy. Drafts remain in local browser storage with deterministic PDF export, structured layout presets, and zero account registration.
+
+## Key Capabilities & Surfaces
+
+- 100% browser-local editing with zero server-side resume storage and zero tracking scripts
+- Curated editorial and classic single-column/two-column print-accurate templates
+- Public template metadata endpoint at https://regularcv.com/api/templates
+- Open-source Apache-2.0 repository at https://github.com/sipyourdrink-ltd/regularcv
+
+## Canonical Links
+
+- [CV Builder](https://regularcv.com/)
+- [Desktop & Offline Download](https://regularcv.com/download)
+- [Templates JSON API](https://regularcv.com/api/templates)
+- [Source Code (Apache-2.0)](https://github.com/sipyourdrink-ltd/regularcv)
+- [Privacy Policy](https://regularcv.com/privacy)
+- [Terms of Use](https://regularcv.com/terms)
+
+## Operator & Provenance
+
+- Operator: Alex Chernysh (https://alexchernysh.com)
+- Studio: Sip Your Drink (https://sipyourdrink.ltd) — Sip Your Drink is an unincorporated studio name used by Alex Chernysh, not a separate company.
+- Contact: hey@sipyourdrink.ltd
