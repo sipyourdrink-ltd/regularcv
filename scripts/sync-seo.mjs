@@ -13,12 +13,16 @@ const pubDir = path.join(root, 'apps/builder/public');
 const indexHtmlPath = path.join(root, 'apps/builder/index.html');
 const sharedJsonPath = path.join(root, 'apps/builder/src/shared-seo.json');
 const SEO_REF = process.env.SEO_REF || '5bf93dc02547ce21799a66cfdad92a7eef8a64e3';
-const localSeoRoot = process.env.SEO_LOCAL_DIR || '/Users/sasha/code/products/seo';
+const localSeoRoot = process.env.SEO_LOCAL_DIR || null;
 
 async function main() {
   if (process.env.SYNC_SEO !== '1' && fs.existsSync(sharedJsonPath)) {
     console.log('sync-seo: using committed snapshot (set SYNC_SEO=1 to refresh).');
     return;
+  }
+  if (!localSeoRoot) {
+    console.error('sync-seo: SEO_LOCAL_DIR is required when SYNC_SEO=1 (set SEO_LOCAL_DIR=/path/to/seo).');
+    process.exit(1);
   }
   const genUrl = pathToFileURL(path.join(localSeoRoot, 'generators/index.mjs')).href;
   const { buildSiteBundle, injectStaticHeadBlock, writeOgPng } = await import(genUrl);

@@ -859,14 +859,19 @@ describe("Turnstile verification on POST /api/link", () => {
     }
   });
 
-  test("SEO routing: SPA allowlist serves 200, llms.txt sets noindex, unknown paths return real 404 + noindex", async () => {
+  test("SEO routing: SPA allowlist rewrites canonical + og:url per route, rejects non-GET/HEAD with 405, and returns 404 + noindex for unknown paths", async () => {
+    const indexShell =
+      '<!doctype html><html><head><link rel="canonical" href="https://regularcv.com/"><meta property="og:url" content="https://regularcv.com/"></head><body>Builder</body></html>';
     const env: Env = {
       CV_KV: makeMockKV(),
       ASSETS: {
         fetch: async (req: Request) => {
           const p = new URL(req.url).pathname;
           if (p === "/index.html" || p === "/") {
-            return new Response("<!doctype html><html><body>Builder</body></html>", { status: 200, headers: { "content-type": "text/html" } });
+            return new Response(req.method === "HEAD" ? null : indexShell, {
+              status: 200,
+              headers: { "content-type": "text/html; charset=utf-8" },
+            });
           }
           if (p === "/robots.txt" || p === "/llms.txt") {
             return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "content-type": "text/plain" } });
@@ -880,10 +885,38 @@ describe("Turnstile verification on POST /api/link", () => {
       APP_ORIGIN: "https://regularcv.com",
     };
 
-    for (const spaPath of ["/", "/download", "/privacy", "/terms", "/privacy/"]) {
+    const rootRes = await handleRequest(new Request("https://regularcv.com/"), env);
+    expect(rootRes.status).toBe(200);
+    expect(rootRes.headers.get("content-security-policy")).toBe(CSP_SPA);
+    const rootHtml = await rootRes.text();
+    expect(rootHtml).toContain('<link rel="canonical" href="https://regularcv.com/">');
+    expect(rootHtml).toContain('<meta property="og:url" content="https://regularcv.com/">');
+
+    for (const [spaPath, expectedCanonical] of [
+      ["/download", "https://regularcv.com/download"],
+      ["/privacy", "https://regularcv.com/privacy"],
+      ["/terms", "https://regularcv.com/terms"],
+      ["/privacy/", "https://regularcv.com/privacy"],
+    ] as const) {
       const r = await handleRequest(new Request(`https://regularcv.com${spaPath}`), env);
       expect(r.status, spaPath).toBe(200);
+      expect(r.headers.get("content-security-policy")).toBe(CSP_SPA);
+      const html = await r.text();
+      expect(html, `${spaPath} canonical`).toContain(`<link rel="canonical" href="${expectedCanonical}">`);
+      expect(html, `${spaPath} og:url`).toContain(`<meta property="og:url" content="${expectedCanonical}">`);
     }
+
+    const headDl = await handleRequest(new Request("https://regularcv.com/download", { method: "HEAD" }), env);
+    expect(headDl.status).toBe(200);
+    expect(headDl.headers.get("content-security-policy")).toBe(CSP_SPA);
+    expect(await headDl.text()).toBe("");
+
+    for (const badMethod of ["POST", "PUT", "DELETE"]) {
+      const mRes = await handleRequest(new Request("https://regularcv.com/download", { method: badMethod }), env);
+      expect(mRes.status, `${badMethod} /download`).toBe(405);
+      expect(mRes.headers.get("allow")).toBe("GET, HEAD");
+    }
+
     const llms = await handleRequest(new Request("https://regularcv.com/llms.txt"), env);
     expect(llms.status).toBe(200);
     expect(llms.headers.get("x-robots-tag")).toBe("noindex, nofollow");
@@ -892,6 +925,7 @@ describe("Turnstile verification on POST /api/link", () => {
       const nf = await handleRequest(new Request(`https://regularcv.com${badPath}`), env);
       expect(nf.status, badPath).toBe(404);
       expect(nf.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(await nf.text()).toContain('<meta name="robots" content="noindex,nofollow">');
     }
   });
 });

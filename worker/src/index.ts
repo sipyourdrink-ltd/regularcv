@@ -402,6 +402,9 @@ export async function handleRequest(
   const SPA_ROUTES = new Set(["/", "/download", "/privacy", "/terms"]);
   if (env.ASSETS) {
     const normalizedPath = url.pathname !== "/" ? url.pathname.replace(/\/+$/, "") : "/";
+    if (method !== "GET" && method !== "HEAD") {
+      return json({ error: "Method not allowed" }, 405, { allow: "GET, HEAD" });
+    }
     const assetRes = await env.ASSETS.fetch(request);
     if (assetRes.status !== 404) {
       const res = withSecurityHeaders(assetRes, "spa");
@@ -412,13 +415,43 @@ export async function handleRequest(
     }
     if (SPA_ROUTES.has(normalizedPath)) {
       const indexUrl = new URL("/index.html", url.origin);
-      const spaRes = await env.ASSETS.fetch(new Request(indexUrl.toString(), request));
-      return withSecurityHeaders(spaRes, "spa");
+      const spaRes = await env.ASSETS.fetch(
+        new Request(indexUrl.toString(), { method, headers: request.headers }),
+      );
+      const secured = withSecurityHeaders(spaRes, "spa");
+      if (normalizedPath !== "/") {
+        const headers = new Headers(secured.headers);
+        headers.delete("content-length");
+        headers.delete("etag");
+        if (method === "HEAD") {
+          return new Response(null, {
+            status: secured.status,
+            statusText: secured.statusText,
+            headers,
+          });
+        }
+        const canonicalUrl = `https://regularcv.com${normalizedPath}`;
+        const html = (await secured.text())
+          .replace(
+            /<link\s+rel="canonical"\s+href="https:\/\/regularcv\.com\/"\s*\/?>/i,
+            `<link rel="canonical" href="${canonicalUrl}">`,
+          )
+          .replace(
+            /<meta\s+property="og:url"\s+content="https:\/\/regularcv\.com\/"\s*\/?>/i,
+            `<meta property="og:url" content="${canonicalUrl}">`,
+          );
+        return new Response(html, {
+          status: secured.status,
+          statusText: secured.statusText,
+          headers,
+        });
+      }
+      return secured;
     }
     const notFoundHtml =
       '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>404 — Page not found · regularcv.com</title></head><body style="font-family:Georgia,serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;color:#141413"><h1>404 — Page not found</h1><p>This address does not exist on regularcv.com.</p><p><a href="/">← Return to regularcv.com</a></p></body></html>';
     const nf = withSecurityHeaders(
-      new Response(notFoundHtml, {
+      new Response(method === "HEAD" ? null : notFoundHtml, {
         status: 404,
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
       }),
