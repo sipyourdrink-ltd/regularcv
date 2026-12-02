@@ -415,15 +415,20 @@ export async function handleRequest(
     }
     if (SPA_ROUTES.has(normalizedPath)) {
       const indexUrl = new URL("/index.html", url.origin);
+      const spaReqHeaders = new Headers(request.headers);
+      if (normalizedPath !== "/") {
+        spaReqHeaders.delete("if-none-match");
+        spaReqHeaders.delete("if-modified-since");
+      }
       const spaRes = await env.ASSETS.fetch(
-        new Request(indexUrl.toString(), { method, headers: request.headers }),
+        new Request(indexUrl.toString(), { method, headers: spaReqHeaders }),
       );
       const secured = withSecurityHeaders(spaRes, "spa");
       if (normalizedPath !== "/") {
         const headers = new Headers(secured.headers);
         headers.delete("content-length");
         headers.delete("etag");
-        if (method === "HEAD") {
+        if (method === "HEAD" || secured.status === 204 || secured.status === 304) {
           return new Response(null, {
             status: secured.status,
             statusText: secured.statusText,

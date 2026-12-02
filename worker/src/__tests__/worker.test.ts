@@ -868,9 +868,12 @@ describe("Turnstile verification on POST /api/link", () => {
         fetch: async (req: Request) => {
           const p = new URL(req.url).pathname;
           if (p === "/index.html" || p === "/") {
+            if (req.headers.has("if-none-match") || req.headers.has("if-modified-since")) {
+              return new Response(null, { status: 304 });
+            }
             return new Response(req.method === "HEAD" ? null : indexShell, {
               status: 200,
-              headers: { "content-type": "text/html; charset=utf-8" },
+              headers: { "content-type": "text/html; charset=utf-8", etag: '"shell-v1"' },
             });
           }
           if (p === "/robots.txt" || p === "/llms.txt") {
@@ -910,6 +913,22 @@ describe("Turnstile verification on POST /api/link", () => {
     expect(headDl.status).toBe(200);
     expect(headDl.headers.get("content-security-policy")).toBe(CSP_SPA);
     expect(await headDl.text()).toBe("");
+
+    const condDl = await handleRequest(
+      new Request("https://regularcv.com/download", {
+        headers: { "if-none-match": '"shell-v1"', "if-modified-since": "Wed, 02 Dec 2026 00:00:00 GMT" },
+      }),
+      env,
+    );
+    expect(condDl.status).toBe(200);
+    expect(condDl.headers.get("etag")).toBeNull();
+    expect(await condDl.text()).toContain('<link rel="canonical" href="https://regularcv.com/download">');
+
+    const condRoot = await handleRequest(
+      new Request("https://regularcv.com/", { headers: { "if-none-match": '"shell-v1"' } }),
+      env,
+    );
+    expect(condRoot.status).toBe(304);
 
     for (const badMethod of ["POST", "PUT", "DELETE"]) {
       const mRes = await handleRequest(new Request("https://regularcv.com/download", { method: badMethod }), env);
