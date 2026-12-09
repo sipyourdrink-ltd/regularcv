@@ -540,13 +540,13 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
     expect(captured[0]).not.toHaveProperty("replyTo");
   });
 
-  test("GET /api/templates returns 74 public templates (all public: plain first + sanitized set2 + 5 illustrated parody + 30 vol.4), and POST /api/link allows up to 74 templates", async () => {
+  test("GET /api/templates returns 104 public templates (all public: plain first + sanitized set2 + 5 illustrated parody + 30 vol.4), and POST /api/link allows up to 104 templates", async () => {
     const tplRes = await handleRequest(new Request("https://regularcv.com/api/templates"), env);
     expect(tplRes.status).toBe(200);
     const tplData = (await tplRes.json()) as {
       templates: { id: string; kind: string; area?: string; vol?: number; lists?: Record<string, [number, number]> }[];
     };
-    expect(tplData.templates.length).toBe(74);
+    expect(tplData.templates.length).toBe(104);
     expect(tplData.templates[0]?.id).toBe("plain");
     const ids = new Set(tplData.templates.map((t) => t.id));
     expect(ids.has("opera-game")).toBe(true);
@@ -569,6 +569,12 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
       "metamorphosis",
       "how-to-hire",
       "vol4-d15-numbers-station",
+      "cat-library",
+      "steam-night-mail",
+      "von-neumann-nursery",
+      "voyager-golden-record",
+      "berry-sisters-hava-nagila",
+      "jacquard-loom",
     ]) {
       const prevRes = await handleRequest(
         new Request("https://regularcv.com/api/preview", {
@@ -586,16 +592,16 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
       expect(prevHtml).not.toContain("fonts.googleapis.com");
     }
 
-    // Verify POST /api/link caps templates list at 74
-    const seventyFiveIds = Array.from({ length: 75 }, (_, i) => tplData.templates[i % tplData.templates.length]!.id);
+    // Verify POST /api/link caps templates list at 104
+    const oneHundredFiveIds = Array.from({ length: 105 }, (_, i) => tplData.templates[i % tplData.templates.length]!.id);
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const linkRes = await handleRequest(
       new Request("https://regularcv.com/api/link", {
         method: "POST",
         headers: { origin: "https://regularcv.com", "content-type": "application/json" },
         body: JSON.stringify({
-          email: "cap74@nair-systems.example",
-          draft: { view: SAMPLE_SYNTHETIC_CV, templates: seventyFiveIds, seed: 42 },
+          email: "cap104@nair-systems.example",
+          draft: { view: SAMPLE_SYNTHETIC_CV, templates: oneHundredFiveIds, seed: 42 },
         }),
       }),
       env,
@@ -605,7 +611,7 @@ describe("SEC-3, SEC-5, SEC-6 & full Worker HTTP contract", () => {
     const draftKey = [...kv._store.keys()].find((k) => k.startsWith("draft:"));
     expect(draftKey).toBeDefined();
     const savedDraft = JSON.parse(kv._store.get(draftKey!)!.value) as { templates: string[] };
-    expect(savedDraft.templates.length).toBe(74);
+    expect(savedDraft.templates.length).toBe(104);
   });
 });
 

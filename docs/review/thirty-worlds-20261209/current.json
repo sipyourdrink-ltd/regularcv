@@ -1,0 +1,4135 @@
+{
+  "kind": "review-receipt",
+  "scope": "30 rebuilt Vol5 scenes; 120 synthetic fixture renders",
+  "runs": {
+    "full": {
+      "sha256": "a1652c6a14960bcf800f4e74cc96b4372bf3f37fa85a380b7f6714b22d77adb9",
+      "bytes": 111629
+    },
+    "mycelium-correction": {
+      "sha256": "e79a44b7a0e48e66d955b6df1ce6bc9068daae7b5d399b34b24c27c5c4cb1348",
+      "bytes": 4842
+    },
+    "reduced-motion-recheck": {
+      "sha256": "57e560695ff712d2edf7d86bd682c79045cd0bd6c1d1d486960d80a003bbac9c",
+      "bytes": 4531
+    },
+    "gallery": {
+      "sha256": "51256fa45bc4ec67f66353b0a59de92e224dfb440f310432ee119b891e1d1905",
+      "bytes": 1363
+    },
+    "motion-preview": {
+      "sha256": "5a09ffc3dcb9297066061ef4dc78d0dcb94430b622174c05302c506c5e08fe8e",
+      "bytes": 442
+    }
+  },
+  "current_checks": 631,
+  "current_passed": 631,
+  "initial_failures_preserved": [
+    {
+      "name": "tea-ceremony: reduced motion stays still",
+      "passed": false,
+      "detail": 21
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion stays still",
+      "passed": false,
+      "detail": 2
+    }
+  ],
+  "followup_explanation": {
+    "mycelium": "Header contrast corrected; four fixtures rerendered and rechecked.",
+    "reduced_motion": "First locator screenshot scrolls the tall page. Prime the locator screenshot before two strict zero-difference captures. Original 21- and 2-pixel failures retained; no threshold relaxed."
+  },
+  "html_sha256": {
+    "apothecary-cabinet-long.html": "e45e2d3f7b265b9476a1d3fa47aeae243060fdfd3168be67d89abf871435aea3",
+    "apothecary-cabinet-minimal.html": "e24b21677ea27e2cf4f65a78135db1678a35629ce1f65f4afbc2199a631c0ba8",
+    "apothecary-cabinet-rtl.html": "005ea5dd128702f0430f257989d3835825cf41d7f6e7324b75786a2eb153a636",
+    "apothecary-cabinet-standard.html": "9e8d5f62baaf08a4c526306e9e605b30b1b5c627cd4de6236db2480b6eff6aee",
+    "bee-dance-fieldbook-long.html": "46d6f853c01f6ae5fb84b6814e68f570e68970dfa0806a3e31432b63886bf1f4",
+    "bee-dance-fieldbook-minimal.html": "e4cc5e67370c165939d8b7479481c6a02376053960ac19985d19b96c86097524",
+    "bee-dance-fieldbook-rtl.html": "0eb9aa3a62deeeab76725236803d66c1b892d6b168bda6d326578cfccd706229",
+    "bee-dance-fieldbook-standard.html": "7c96e90e204c1610eec37f5567cff3776cd63a0e656ac29ea7345e49ac04a791",
+    "berry-sisters-hava-nagila-long.html": "7d312bfa2c2f1b8791f7bcff56065d853fa7f5ad854361def42aeb6974034b67",
+    "berry-sisters-hava-nagila-minimal.html": "a71d216c9b754ef3ea34b01ccfcf0f2362ef5b281cb042a5f952f635177d0e3d",
+    "berry-sisters-hava-nagila-rtl.html": "12793a753f9608b76eb80b1569c5622e43a5cdcfe8e0d5001aea91ebbe7f9e73",
+    "berry-sisters-hava-nagila-standard.html": "2fe368c2a5da9320d38be65b9b1c4debe9e4df641e76556a9427f8eac8a11161",
+    "cat-library-long.html": "ac2aed3f777a61233b03d5d81c0b7d1c9c434144aaabbf33c74a81d9009c3354",
+    "cat-library-minimal.html": "abd25d71c33a9645667b11dd56166c1f0e3022f9bb1475c5dcd1c495136953ad",
+    "cat-library-rtl.html": "8cdb2834a2de3c1aa798e32ddc0e6b1477cd59b8601422f6eddfe9fa825dc0d1",
+    "cat-library-standard.html": "e30eb371df04f04091218286b861b1901b3ad306f926b0b1d9979fce2cb331de",
+    "cipher-bureau-long.html": "08147197dc37f357ea655913177dd7d7f62505cb1d8edc0f7db7db2006bbd9d8",
+    "cipher-bureau-minimal.html": "a36a416d80db17655d65b5f76a63d6978798291e918ce7f37f19895db60caba1",
+    "cipher-bureau-rtl.html": "d8b20549e2ea01125a925ed5ecedb0ab2439bc8e9a67dd115531a2f62a2376f8",
+    "cipher-bureau-standard.html": "1da4d4984a5259dbfe469c9f7e4a2e1b917dc0f34792814c9ed777fcc5d1bf05",
+    "clockmakers-bench-long.html": "6eb8b151a4cec78fa4e49e70b90c57ad4c85efd2eaf114cff086f484d03d5abe",
+    "clockmakers-bench-minimal.html": "adbdc873c0f5c9b0f3cec8a50fd87b583449eb9bbdd3b46c6ac36a3a3e2d2e3c",
+    "clockmakers-bench-rtl.html": "069c4399ff5597b1502bc3f8562874d1f1da71f740ff1b9ceec9c82b1dbe83f3",
+    "clockmakers-bench-standard.html": "3aec77f2de78c2d2d0dd15ad95301a85672b180079a7b6151be074266baaa909",
+    "coral-city-long.html": "2479543e7cf1673127a7ff801e5a2cf7cb664f595f294f9b542131888450f193",
+    "coral-city-minimal.html": "17183e2bd3b4d6e9d2c0323826ec6c457bbac7bcb422f954db0c43f8cf26fc5c",
+    "coral-city-rtl.html": "3f3fc7cfffa509fbb739cea9f5e4baa005ea5ae853d9cd3c9c83b4260f57c3fd",
+    "coral-city-standard.html": "ccda00319aa2daf1259a41280d53bec67bff52e637d73c583a005d74098c3154",
+    "difference-engine-long.html": "6139c1c2fc9b24d883dcf2108126cbdb0a4cb6fe7893b0da1a5265855280e888",
+    "difference-engine-minimal.html": "c55a3fc72f2cf0adf458f2d65d017892d3e8216e7fc8733141e145d04424ee47",
+    "difference-engine-rtl.html": "e6fa0c95831cddfabfd1dbb625d533854ed36ea29aacc1c830587b90f5c2833d",
+    "difference-engine-standard.html": "6afd0a84828c36f5db4a86abbc9c2ce105c7984fcad17dc060704070dc4485f1",
+    "eniac-patchbay-long.html": "9374214c2211e13ea44ef3ca77b9e83e0804f9f17bb6ee5661b3a6cbecbf8b49",
+    "eniac-patchbay-minimal.html": "02673dacd73c295d8d2f0077938fc79b6318ec82101fecb293fdea280def6ab3",
+    "eniac-patchbay-rtl.html": "dc388d0de065b8e245980a8c2f9d4b8cbd0e04b21f61bada15a0270296be054b",
+    "eniac-patchbay-standard.html": "abb269d17e34ac83abf3f25445b4be17f32663e98907be70b0afcd2a8a1eec03",
+    "glassblower-ledger-long.html": "ddff3b09cc781b4e3503d1b0cc69192703bd7c06c441000a7435bedb027e0827",
+    "glassblower-ledger-minimal.html": "243a17461a914c35f1a64eab36e2f7564023e4b02bcdfaddf786d75de01ad4ad",
+    "glassblower-ledger-rtl.html": "563c2fa207ec1119e741908cb9648a1846ff6c7328fada43b0479320b59c9c93",
+    "glassblower-ledger-standard.html": "1b7051927becf581c2d0abcc75841f6b108a9d63d7e5fab4a44270a6bf7488b3",
+    "glider-flight-card-long.html": "72d732db58126cca3201b616af97f07cc8b00acc0774b51bbc696033230d3cf4",
+    "glider-flight-card-minimal.html": "80e4c8ba6524f2d8a6fd5566c7fbdfbb9e50c2fa4d9b2fcbd42bd83da3a47885",
+    "glider-flight-card-rtl.html": "77f8be4b95da251ee79227dbb76aff94d18208e0dc5dfd004ac082edd91d812c",
+    "glider-flight-card-standard.html": "83d40096b68297d87099240b0a469c1ed1e4a4af1247af62cc55535bd1f92212",
+    "jacquard-loom-long.html": "54f38f574814389c50fdebc1ad8ce8d438b5568f5ee263a9982e0146d8088001",
+    "jacquard-loom-minimal.html": "53bde943874970a9aa5d5e1a5518c59593c056d0885fa12a347771c62a6a45d5",
+    "jacquard-loom-rtl.html": "f9da3aabef928d715fac00e561927ad7e3702130b5f3ed344e3cee8a1384c92a",
+    "jacquard-loom-standard.html": "05fe6e042c0df64d8418f396fbb08733e7132a75a6140b21331dfdc7d43bddab",
+    "kite-festival-long.html": "18f39d027df07327dd88914be8ef120032f7be29e0711993a84de943c6be18c5",
+    "kite-festival-minimal.html": "f0750297f92eb2017416d043275ba7232bdcd163ff8490e4a4a2b10659fc3d2d",
+    "kite-festival-rtl.html": "f10c3659d2b7d0324a0deb15364134e3ba5588514f10927c66dab0b6f57363d1",
+    "kite-festival-standard.html": "ad0851e80151c0e2efba90984b66e8f7a2a059c241155b9611908af2d5c1292c",
+    "letterpress-specimen-long.html": "43ae05f883e33029ee60f18839537baafe5fdfbbc83ed370b3a1c9cd1ddc20be",
+    "letterpress-specimen-minimal.html": "f4d11778b1a1915b2b949663d9dde7e67a8307b086fea34996e5429024257e35",
+    "letterpress-specimen-rtl.html": "f6ddd25bf1778ca9164e0d7198127dd4106fd27687631e9e706d332c8a554c53",
+    "letterpress-specimen-standard.html": "9714ed44b14211a89df1adc649cc36cfca332ac1b02fe467940d68f42e3aeb56",
+    "lunar-lander-checklist-long.html": "20df817aef59ffa534f454f1b7828f0d3ec13b865e182c001144884559c281a3",
+    "lunar-lander-checklist-minimal.html": "218cd41785ab4fd6468fe4bc6ae8ec0bef8040eae3f5cc9be8ff4e4047acc0fd",
+    "lunar-lander-checklist-rtl.html": "5b4e39bde6cb66b3a66240049b3e6e316f9fcdee051b350c9f7d503c9bf5edb9",
+    "lunar-lander-checklist-standard.html": "270b360071d4eb82e8b370e9db99b8c64634305b1c70fa2437863088e1cf40b1",
+    "migration-passport-long.html": "8467a6d01221d1b60e220231b759aae05f0e34778420be33417dae54bbb34403",
+    "migration-passport-minimal.html": "81798d6875c3eca5bfd89d39f76ddd76cc877ac08fd0b28c694e36dc3aa85b01",
+    "migration-passport-rtl.html": "85f1dcaf1c67aeed0a37100b5e6e3e89bfab9b0c5c95128fece08672fe5e5a58",
+    "migration-passport-standard.html": "d7de6227ece8afb2e69726faef1ef9523c1a8815b1ed89684affd984b696a209",
+    "monsoon-observatory-long.html": "344140987e982cf77cdf5d8030fb272f599c54b3005d5d7a9c9d174637c3f13b",
+    "monsoon-observatory-minimal.html": "7ab7e9824be72d8a7ce00a0cc6126b40891fd0c639a18ab74871246764988887",
+    "monsoon-observatory-rtl.html": "4a51c0314e06645df3793d048791c1088f65888450d87519472ce668d7e61065",
+    "monsoon-observatory-standard.html": "61d981f9145bdd7aba602404a03b904b36ba2a481ba8f46c240fd1eb242bb06d",
+    "mycelium-exchange-long.html": "1494f540d37a9e4ee6e4f8c010b34bc9d98ac81587231ceb6b82f82fea0fc867",
+    "mycelium-exchange-minimal.html": "94e61d44e68baa506d22a526782bdc0457d55b9ae9c712811762a20b725a3bdf",
+    "mycelium-exchange-rtl.html": "7149d6bb9a6b0b96ccb501eeb49404f5a11f52cce946a292c765b780cad3f9ea",
+    "mycelium-exchange-standard.html": "633c99c8960bdac1e2034275ba1140f24b92816bce8b781294070a8c323bdf81",
+    "paper-lantern-festival-long.html": "22077e96dd7c2dea21c9d4fb9a102a974050609eafdfdf4bd0e2816a9dba76e4",
+    "paper-lantern-festival-minimal.html": "a59a29ebbbea1c188c0dd07b9c16e1cb9de0673097dd0a79591c3b8e486ea720",
+    "paper-lantern-festival-rtl.html": "3ac706fd7c07e8e52006e15a9903ab0b5baea0f66b656aec4f5361125e84b493",
+    "paper-lantern-festival-standard.html": "b401acd5abd01eb35322a8f10ec5f1252f7ccbf51d209f17219df94662cd7c08",
+    "pneumatic-post-long.html": "d88ac364441194d923c8aeaef5c58030022d394d2df3550826ade34f44a91b84",
+    "pneumatic-post-minimal.html": "09f58aa3fa7e2199a75108ed015fcc3b193ca868eb65f15b12c62f999cb3783c",
+    "pneumatic-post-rtl.html": "89ce7e14235e356a1191fc0e956d2eb93a2030db1dd9e66ded65c00318bf6c67",
+    "pneumatic-post-standard.html": "0e679c39037096cd53b0aacaba95e4d1fc7f366e1fbb3efebabfc318b949ab18",
+    "pottery-kiln-long.html": "d43be31f0a98aef36ee75cdcff3e45770c9c14849f3ae80221ab4f901717f7eb",
+    "pottery-kiln-minimal.html": "1ebd45a0f3894e1329b86c50704ad09362879d958eea1773a7c940e12d51bf84",
+    "pottery-kiln-rtl.html": "30c2c7b217894db9e5d4cd68506e32820afdcd43cbfef13bb2aa0fde7af501db",
+    "pottery-kiln-standard.html": "da5b1b468ba31cfca8ad22a667a1cd4389f4c26d4d114a96860f60bc461f0c29",
+    "seed-vault-long.html": "49687e824045096ccdf968acdf9636621ef0f53b17706f1b778ffc2e4987b042",
+    "seed-vault-minimal.html": "f6acdce77937224a4c7beabe29a04f7b7eb3890afb6ba1ce55ef54eacf455ba9",
+    "seed-vault-rtl.html": "259267c698863566bdadf8a314a317c88888b0b813619f27b5fd9b83a864d905",
+    "seed-vault-standard.html": "c25b876dec27462bb0297061b471968a17eed6f01e005bd0e94f2c74600b79b0",
+    "soap-bubble-laboratory-long.html": "2d9eca61dfcfa01530dfc8893ec9e8eeb4cef32b93163476094e1e6945a8d552",
+    "soap-bubble-laboratory-minimal.html": "3abf072fc250fa4db1a3e5755cbb377843b48fc48ce5196897e53e7526ccee2d",
+    "soap-bubble-laboratory-rtl.html": "221ac9d35dc5a1c668447430d1c76e6d18be551a9a5317483ff533d8596daeba",
+    "soap-bubble-laboratory-standard.html": "991a095f0434d593bcd42a3191f98f92914c8b2e33efe14c5607d91f03643024",
+    "steam-night-mail-long.html": "922411fdde9ae3368ee2cb6bad4f2d1648fc35479be794be735501e9b22f95a7",
+    "steam-night-mail-minimal.html": "83f7d81270b100c7f0e7d8d2272de53ed5d02e8521b709c0f8151b83d0beb13b",
+    "steam-night-mail-rtl.html": "3b1071727c602b4f948aea38f2fddc391ed8774c9ac737358f29486cdd435c71",
+    "steam-night-mail-standard.html": "1e420d03777aeae9a82d64a15603578388c80b2574e744ad25f2e5647ee2f720",
+    "submarine-watch-long.html": "f813025dbfcbd42780f09bc88039187007e1893d8f768745d0f181c317edb281",
+    "submarine-watch-minimal.html": "059d5c8a1028c8c8aacb0c9f8a2b1d32e8f3cbc48d3b259052ff2e330719dc9d",
+    "submarine-watch-rtl.html": "658bc1f1be23bbf0449222d0415365172db9e4e2909c0ebe3f84e9c76daeaf00",
+    "submarine-watch-standard.html": "337612dd18d52dab69826b0966a67f2fe4afcc48ffa277b9cec3db277ade456b",
+    "tea-ceremony-long.html": "6508efb751bded4b5873f17e52ed305379fb5ac97949d2d0f2e7252ea492cc46",
+    "tea-ceremony-minimal.html": "aa39562aaca8679daac252bee26683db1a3c8a66af5a292de0a1a5289f3f6fde",
+    "tea-ceremony-rtl.html": "e87d93bcf9340d20455f99b1714e72b457144d2fd81187798aa5826d94cfffa1",
+    "tea-ceremony-standard.html": "11d4a2bd1ef2cc983a8845a109d25203391f12ad7b0c85297c017f5c1585861c",
+    "tide-pool-census-long.html": "961ac1b70f09822ac97309bf83381e1769e1951b2c94bf976e332f28526efcf8",
+    "tide-pool-census-minimal.html": "8b42f27e329d3f542d45a47c5608fdb5a2b5f2240cd5b914ef458bfe2fddd6be",
+    "tide-pool-census-rtl.html": "bad3d6138a75a32805d1c194171b714bac78ec497ec4ffcf0cdf7547fdd899cc",
+    "tide-pool-census-standard.html": "cfe2341e191e164c8839236a05ab2d501aa6478e6315b947b4ec8bc2a8511f97",
+    "von-neumann-nursery-long.html": "a21698e247705b9af103daee944159081e087aecd764a1e32df846c601ef4f36",
+    "von-neumann-nursery-minimal.html": "25411ca4a2ac800ddf680b7fad35e1bb9f863e47ce9757475e6e91889decea97",
+    "von-neumann-nursery-rtl.html": "3269cd014aba9bc22d76dd4bab3d1b7c3dee97d9996a4ba48ae0d75730fe25ca",
+    "von-neumann-nursery-standard.html": "62420bb64d2523b2d25f47260118193d1ac27184055eb7c57bb8c2f886cea417",
+    "voyager-golden-record-long.html": "934b9a5860ad6953129129626ec5e34ebec24c0f4e02556e4743e690e44f32c2",
+    "voyager-golden-record-minimal.html": "dd417620319b0da9c41a132a256e6b6f6861ac250ee720062236fc9c39424a16",
+    "voyager-golden-record-rtl.html": "9cbb9274efc7d3e2472be6d5bb53463990f54aa9e231b959cf36fbb0a25144c7",
+    "voyager-golden-record-standard.html": "e68ad19ec0f3a01b30e3df1cf9a8d36691ac33e7281a02954c6b5f0b77c1bb11",
+    "weather-balloon-notebook-long.html": "e01e68c85c0054eb1f80b6311a8fdc159e826db5c3867e485d3d5b51915735df",
+    "weather-balloon-notebook-minimal.html": "54fb7216013e1eb04b30247e152e66933acf9d621f5d909dda53f29c2754c18a",
+    "weather-balloon-notebook-rtl.html": "0cb5addee2262c33421189ccadc0cc0dce7140e237d0354f765290bced9b5a74",
+    "weather-balloon-notebook-standard.html": "d397a1483016bae6877b393aec14f2da84c0c2a31edb155a8be75b739921fbd0"
+  },
+  "checks": [
+    {
+      "name": "cat-library/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: visible live motion",
+      "passed": true,
+      "detail": 2156,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: meaningful action changes scene",
+      "passed": true,
+      "detail": 3142,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cat-library/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: visible live motion",
+      "passed": true,
+      "detail": 13202,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: meaningful action changes scene",
+      "passed": true,
+      "detail": 58943,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "steam-night-mail/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: visible live motion",
+      "passed": true,
+      "detail": 6258,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: meaningful action changes scene",
+      "passed": true,
+      "detail": 13321,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "von-neumann-nursery/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: visible live motion",
+      "passed": true,
+      "detail": 1578,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: meaningful action changes scene",
+      "passed": true,
+      "detail": 6223,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "voyager-golden-record/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: visible live motion",
+      "passed": true,
+      "detail": 14807,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: meaningful action changes scene",
+      "passed": true,
+      "detail": 20135,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "difference-engine/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: visible live motion",
+      "passed": true,
+      "detail": 13007,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: meaningful action changes scene",
+      "passed": true,
+      "detail": 18074,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "eniac-patchbay/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: visible live motion",
+      "passed": true,
+      "detail": 71063,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: meaningful action changes scene",
+      "passed": true,
+      "detail": 29525,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: visible live motion",
+      "passed": true,
+      "detail": 3794,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: meaningful action changes scene",
+      "passed": true,
+      "detail": 145867,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "jacquard-loom/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: visible live motion",
+      "passed": true,
+      "detail": 9654,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: meaningful action changes scene",
+      "passed": true,
+      "detail": 11249,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tide-pool-census/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "mycelium-exchange/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: visible live motion",
+      "passed": true,
+      "detail": 378,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: meaningful action changes scene",
+      "passed": true,
+      "detail": 436027,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "mycelium-exchange/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "mycelium-correction.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: visible live motion",
+      "passed": true,
+      "detail": 4651,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: meaningful action changes scene",
+      "passed": true,
+      "detail": 7764,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: visible live motion",
+      "passed": true,
+      "detail": 2493,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: meaningful action changes scene",
+      "passed": true,
+      "detail": 13445,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glider-flight-card/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: visible live motion",
+      "passed": true,
+      "detail": 412,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: meaningful action changes scene",
+      "passed": true,
+      "detail": 8626,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pneumatic-post/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: visible live motion",
+      "passed": true,
+      "detail": 15842,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: meaningful action changes scene",
+      "passed": true,
+      "detail": 78699,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "tea-ceremony/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "tea-ceremony/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: visible live motion",
+      "passed": true,
+      "detail": 15436,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: meaningful action changes scene",
+      "passed": true,
+      "detail": 30859,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "glassblower-ledger/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: visible live motion",
+      "passed": true,
+      "detail": 5068,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: meaningful action changes scene",
+      "passed": true,
+      "detail": 50500,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "apothecary-cabinet/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: visible live motion",
+      "passed": true,
+      "detail": 18175,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: meaningful action changes scene",
+      "passed": true,
+      "detail": 225042,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "coral-city/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: visible live motion",
+      "passed": true,
+      "detail": 3250,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: meaningful action changes scene",
+      "passed": true,
+      "detail": 6536,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: visible live motion",
+      "passed": true,
+      "detail": 3220,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: meaningful action changes scene",
+      "passed": true,
+      "detail": 181097,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "migration-passport/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: visible live motion",
+      "passed": true,
+      "detail": 3704,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: meaningful action changes scene",
+      "passed": true,
+      "detail": 14578,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "cipher-bureau/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: visible live motion",
+      "passed": true,
+      "detail": 23388,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: meaningful action changes scene",
+      "passed": true,
+      "detail": 177977,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "kite-festival/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: visible live motion",
+      "passed": true,
+      "detail": 47847,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: meaningful action changes scene",
+      "passed": true,
+      "detail": 98498,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "clockmakers-bench/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: visible live motion",
+      "passed": true,
+      "detail": 27469,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: meaningful action changes scene",
+      "passed": true,
+      "detail": 107127,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "monsoon-observatory/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: visible live motion",
+      "passed": true,
+      "detail": 5136,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: meaningful action changes scene",
+      "passed": true,
+      "detail": 61184,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "submarine-watch/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: visible live motion",
+      "passed": true,
+      "detail": 8670,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: meaningful action changes scene",
+      "passed": true,
+      "detail": 59742,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "seed-vault/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: visible live motion",
+      "passed": true,
+      "detail": 45326,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: meaningful action changes scene",
+      "passed": true,
+      "detail": 98264,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "pottery-kiln/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: visible live motion",
+      "passed": true,
+      "detail": 1477,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: meaningful action changes scene",
+      "passed": true,
+      "detail": 97652,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "letterpress-specimen/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: visible live motion",
+      "passed": true,
+      "detail": 52014,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: meaningful action changes scene",
+      "passed": true,
+      "detail": 300963,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "paper-lantern-festival/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: visible live motion",
+      "passed": true,
+      "detail": 6883,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: meaningful action changes scene",
+      "passed": true,
+      "detail": 153998,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "reduced-motion-recheck.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/standard: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/standard: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: visible live motion",
+      "passed": true,
+      "detail": 4144,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: pause freezes motion",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: meaningful action changes scene",
+      "passed": true,
+      "detail": 180902,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: reduced motion starts paused",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: reduced motion stays still",
+      "passed": true,
+      "detail": 0,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      },
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: print facts retained",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/standard: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/long: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/long: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook: long print final fact",
+      "passed": true,
+      "detail": null,
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/long: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: facts visible",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: no clipped factual text",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: no script errors",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    },
+    {
+      "name": "No external requests",
+      "passed": true,
+      "detail": [],
+      "receipt": "full.json"
+    }
+  ],
+  "owner_aesthetic_acceptance": "PENDING"
+}

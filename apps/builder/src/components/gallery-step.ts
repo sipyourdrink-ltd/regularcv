@@ -72,6 +72,7 @@ export function renderGalleryStep(
       <div>
         <h2>Choose a layout &amp; preview live</h2>
         <p class="muted" style="margin:0">
+          <strong>For job applications, start with Plain CV.</strong> Creative layouts are for portfolios and personal sharing.<br>
           Live previews are free without login and carry a baked-in <strong>PREVIEW &middot; regularcv.com</strong> watermark.
           Use Left/Right arrow keys to step across layouts; one sandboxed iframe runs at a time.
         </p>

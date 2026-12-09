@@ -1,0 +1,19 @@
+{
+  "frames": 24,
+  "durationMs": 6000,
+  "size": 506416,
+  "sha256": "99387ae4287b8b9f51814ac3345a07d7c8157d05af32f12591750007a57de745",
+  "states": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "width": 864,
+  "height": 662,
+  "source": "Six exported synthetic-CV documents rendered in Chromium; animation timelines sampled at 320ms, actual scene controls clicked at frames10/18."
+}

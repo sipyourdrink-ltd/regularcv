@@ -1,13 +1,13 @@
 export interface SampleCarouselItem {
   id: string;
   name: string;
-  group: "Static" | "Vol. 3" | "Vol. 4";
+  group: "Static" | "Vol. 3" | "Vol. 4" | "Vol. 5";
   thumb: string;
   alt: string;
 }
 
 /**
- * Full 74-layout public catalog showcase rendered with SAMPLE_SYNTHETIC_CV (Priya Nair).
+ * Full 104-layout public catalog showcase rendered with SAMPLE_SYNTHETIC_CV (Priya Nair).
  * Generated into apps/builder/public/samples/ via `npm run generate:thumbs`.
  */
 export const SAMPLE_CAROUSEL_ITEMS: readonly SampleCarouselItem[] = [
@@ -528,5 +528,215 @@ export const SAMPLE_CAROUSEL_ITEMS: readonly SampleCarouselItem[] = [
     group: "Vol. 4",
     thumb: "/samples/vol4-d44-move-list.webp",
     alt: "Sample CV for Priya Nair rendered in the Move List layout",
+  },
+  {
+    id: "cat-library",
+    name: "Cat Library",
+    group: "Vol. 5",
+    thumb: "/samples/cat-library.webp",
+    alt: "Sample CV for Priya Nair rendered in the Cat Library layout",
+  },
+  {
+    id: "steam-night-mail",
+    name: "Steam Night Mail",
+    group: "Vol. 5",
+    thumb: "/samples/steam-night-mail.webp",
+    alt: "Sample CV for Priya Nair rendered in the Steam Night Mail layout",
+  },
+  {
+    id: "von-neumann-nursery",
+    name: "Von Neumann Nursery",
+    group: "Vol. 5",
+    thumb: "/samples/von-neumann-nursery.webp",
+    alt: "Sample CV for Priya Nair rendered in the Von Neumann Nursery layout",
+  },
+  {
+    id: "voyager-golden-record",
+    name: "Voyager / Golden Record",
+    group: "Vol. 5",
+    thumb: "/samples/voyager-golden-record.webp",
+    alt: "Sample CV for Priya Nair rendered in the Voyager / Golden Record layout",
+  },
+  {
+    id: "difference-engine",
+    name: "Difference Engine",
+    group: "Vol. 5",
+    thumb: "/samples/difference-engine.webp",
+    alt: "Sample CV for Priya Nair rendered in the Difference Engine layout",
+  },
+  {
+    id: "eniac-patchbay",
+    name: "ENIAC Patchbay",
+    group: "Vol. 5",
+    thumb: "/samples/eniac-patchbay.webp",
+    alt: "Sample CV for Priya Nair rendered in the ENIAC Patchbay layout",
+  },
+  {
+    id: "berry-sisters-hava-nagila",
+    name: "Berry Sisters / Hava Nagila",
+    group: "Vol. 5",
+    thumb: "/samples/berry-sisters-hava-nagila.webp",
+    alt: "Sample CV for Priya Nair rendered in the Berry Sisters / Hava Nagila layout",
+  },
+  {
+    id: "jacquard-loom",
+    name: "Jacquard Loom",
+    group: "Vol. 5",
+    thumb: "/samples/jacquard-loom.webp",
+    alt: "Sample CV for Priya Nair rendered in the Jacquard Loom layout",
+  },
+  {
+    id: "tide-pool-census",
+    name: "Tide Pool Census",
+    group: "Vol. 5",
+    thumb: "/samples/tide-pool-census.webp",
+    alt: "Sample CV for Priya Nair rendered in the Tide Pool Census layout",
+  },
+  {
+    id: "mycelium-exchange",
+    name: "Mycelium Exchange",
+    group: "Vol. 5",
+    thumb: "/samples/mycelium-exchange.webp",
+    alt: "Sample CV for Priya Nair rendered in the Mycelium Exchange layout",
+  },
+  {
+    id: "bee-dance-fieldbook",
+    name: "Bee Dance Fieldbook",
+    group: "Vol. 5",
+    thumb: "/samples/bee-dance-fieldbook.webp",
+    alt: "Sample CV for Priya Nair rendered in the Bee Dance Fieldbook layout",
+  },
+  {
+    id: "glider-flight-card",
+    name: "Glider Flight Card",
+    group: "Vol. 5",
+    thumb: "/samples/glider-flight-card.webp",
+    alt: "Sample CV for Priya Nair rendered in the Glider Flight Card layout",
+  },
+  {
+    id: "pneumatic-post",
+    name: "Pneumatic Post",
+    group: "Vol. 5",
+    thumb: "/samples/pneumatic-post.webp",
+    alt: "Sample CV for Priya Nair rendered in the Pneumatic Post layout",
+  },
+  {
+    id: "tea-ceremony",
+    name: "Tea Ceremony",
+    group: "Vol. 5",
+    thumb: "/samples/tea-ceremony.webp",
+    alt: "Sample CV for Priya Nair rendered in the Tea Ceremony layout",
+  },
+  {
+    id: "glassblower-ledger",
+    name: "Glassblower Ledger",
+    group: "Vol. 5",
+    thumb: "/samples/glassblower-ledger.webp",
+    alt: "Sample CV for Priya Nair rendered in the Glassblower Ledger layout",
+  },
+  {
+    id: "apothecary-cabinet",
+    name: "Apothecary Cabinet",
+    group: "Vol. 5",
+    thumb: "/samples/apothecary-cabinet.webp",
+    alt: "Sample CV for Priya Nair rendered in the Apothecary Cabinet layout",
+  },
+  {
+    id: "coral-city",
+    name: "Coral City",
+    group: "Vol. 5",
+    thumb: "/samples/coral-city.webp",
+    alt: "Sample CV for Priya Nair rendered in the Coral City layout",
+  },
+  {
+    id: "lunar-lander-checklist",
+    name: "Lunar Lander Checklist",
+    group: "Vol. 5",
+    thumb: "/samples/lunar-lander-checklist.webp",
+    alt: "Sample CV for Priya Nair rendered in the Lunar Lander Checklist layout",
+  },
+  {
+    id: "migration-passport",
+    name: "Migration Passport",
+    group: "Vol. 5",
+    thumb: "/samples/migration-passport.webp",
+    alt: "Sample CV for Priya Nair rendered in the Migration Passport layout",
+  },
+  {
+    id: "cipher-bureau",
+    name: "Cipher Bureau",
+    group: "Vol. 5",
+    thumb: "/samples/cipher-bureau.webp",
+    alt: "Sample CV for Priya Nair rendered in the Cipher Bureau layout",
+  },
+  {
+    id: "kite-festival",
+    name: "Kite Festival",
+    group: "Vol. 5",
+    thumb: "/samples/kite-festival.webp",
+    alt: "Sample CV for Priya Nair rendered in the Kite Festival layout",
+  },
+  {
+    id: "clockmakers-bench",
+    name: "Clockmaker’s Bench",
+    group: "Vol. 5",
+    thumb: "/samples/clockmakers-bench.webp",
+    alt: "Sample CV for Priya Nair rendered in the Clockmaker’s Bench layout",
+  },
+  {
+    id: "monsoon-observatory",
+    name: "Monsoon Observatory",
+    group: "Vol. 5",
+    thumb: "/samples/monsoon-observatory.webp",
+    alt: "Sample CV for Priya Nair rendered in the Monsoon Observatory layout",
+  },
+  {
+    id: "submarine-watch",
+    name: "Submarine Watch",
+    group: "Vol. 5",
+    thumb: "/samples/submarine-watch.webp",
+    alt: "Sample CV for Priya Nair rendered in the Submarine Watch layout",
+  },
+  {
+    id: "seed-vault",
+    name: "Seed Vault",
+    group: "Vol. 5",
+    thumb: "/samples/seed-vault.webp",
+    alt: "Sample CV for Priya Nair rendered in the Seed Vault layout",
+  },
+  {
+    id: "pottery-kiln",
+    name: "Pottery Kiln",
+    group: "Vol. 5",
+    thumb: "/samples/pottery-kiln.webp",
+    alt: "Sample CV for Priya Nair rendered in the Pottery Kiln layout",
+  },
+  {
+    id: "letterpress-specimen",
+    name: "Letterpress Specimen",
+    group: "Vol. 5",
+    thumb: "/samples/letterpress-specimen.webp",
+    alt: "Sample CV for Priya Nair rendered in the Letterpress Specimen layout",
+  },
+  {
+    id: "paper-lantern-festival",
+    name: "Paper Lantern Festival",
+    group: "Vol. 5",
+    thumb: "/samples/paper-lantern-festival.webp",
+    alt: "Sample CV for Priya Nair rendered in the Paper Lantern Festival layout",
+  },
+  {
+    id: "soap-bubble-laboratory",
+    name: "Soap Bubble Laboratory",
+    group: "Vol. 5",
+    thumb: "/samples/soap-bubble-laboratory.webp",
+    alt: "Sample CV for Priya Nair rendered in the Soap Bubble Laboratory layout",
+  },
+  {
+    id: "weather-balloon-notebook",
+    name: "Weather Balloon Notebook",
+    group: "Vol. 5",
+    thumb: "/samples/weather-balloon-notebook.webp",
+    alt: "Sample CV for Priya Nair rendered in the Weather Balloon Notebook layout",
   },
 ];

@@ -89,7 +89,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   grid.append(pasteCard, fileCard);
   container.appendChild(grid);
 
-  // Sample layouts carousel: rotated from all 74 pre-rendered WebP thumbnails on each visit
+  // Sample layouts carousel: rotated from all 104 pre-rendered WebP thumbnails on each visit
   let pool = shuffleSamplePool(SAMPLE_CAROUSEL_ITEMS);
   const totalCount = pool.length;
   const shownCount = Math.min(VISIBLE_SAMPLE_COUNT, totalCount);

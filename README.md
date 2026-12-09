@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg">
-  <img alt="regularcv — Local-first CV builder with 74 printable, interactive, and generative layouts" src="assets/brand/header-light.svg" width="100%">
+  <img alt="regularcv — Local-first CV builder with 104 printable, interactive, and generative layouts" src="assets/brand/header-light.svg" width="100%">
 </picture>
 
 <p align="left">
@@ -11,12 +11,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-873A08" alt="Apache-2.0 License" valign="middle"></a>
 </p>
 
-Interactive CV builder behind [regularcv.com](https://regularcv.com): import your CV locally in the browser, preview 74 layouts with live watermarks, and download a clean self-contained HTML file via a single-use email link.
+Interactive CV builder behind [regularcv.com](https://regularcv.com): import your CV locally in the browser, preview 104 layouts with live watermarks, and download a clean self-contained HTML file via a single-use email link.
 
 ## What it does
 
 - **Local import in the browser:** paste plain text, drop a PDF (parsed client-side via `pdfjs-dist`), upload a [JSON Resume v1](https://jsonresume.org/schema/) file, or drop a LinkedIn data-export ZIP (parsed client-side via native `DecompressionStream`). Nothing is uploaded during editing.
-- **74 public layouts:** 30 static A4 layouts (starting with a clean `Plain CV`, plus 12 editorial posters, 12 archival plates, and 5 illustrated parody plates), 14 interactive/animated layouts (vol. 3), and 30 `CVView`-native animated, still, and game layouts (vol. 4).
+- **104 public layouts:** 30 static A4 layouts (starting with a clean `Plain CV`, plus 12 editorial posters, 12 archival plates, and 5 illustrated parody plates), 14 interactive/animated layouts (vol. 3), 30 `CVView`-native animated, still, and game layouts (vol. 4), and 30 original kinetic worlds (Thirty Worlds / vol. 5).
 - **Fact-checked `CVView` schema:** flags invented percentages, star ratings, or missing role metadata without silently mutating overlapping career dates or independent (`org: null`) work.
 - **Watermarked live preview:** previews render inside a sandboxed `iframe` with `PREVIEW · regularcv.com` overlays, masked contact details, canvas stamping, and print disabled.
 - **Single-use download link:** requesting a download stores the draft in Cloudflare KV (24-hour TTL), hashes a random 32-byte link token with `SHA-256` (15-minute TTL, single use), and sends the link by email via Resend. Opening the link burns the token and sets a 30-minute `HS256`-signed session cookie (`HttpOnly; Secure; SameSite=Lax`) to unlock clean exports.
@@ -24,7 +24,7 @@ Interactive CV builder behind [regularcv.com](https://regularcv.com): import you
 
 ## Layout gallery sample
 
-All 74 templates render from the same typed `CVView` payload (shown below with the built-in synthetic fixture `SAMPLE_SYNTHETIC_CV`):
+All 104 templates render from the same typed `CVView` payload (shown below with the built-in synthetic fixture `SAMPLE_SYNTHETIC_CV`):
 
 | Plain CV (`plain`) | Suprematism (`suprematism`) | Uranographia (`uranographia`) |
 | :---: | :---: | :---: |
@@ -35,6 +35,33 @@ All 74 templates render from the same typed `CVView` payload (shown below with t
 | :---: | :---: | :---: |
 | <img src="assets/previews/bayeux-embroidery.webp" alt="Bayeux Tapestry layout preview" width="260"> | <img src="assets/previews/vol3-d02-acid-line.webp" alt="303 Acid Line layout preview" width="260"> | <img src="assets/previews/vol4-d15-numbers-station.webp" alt="Numbers Station layout preview" width="260"> |
 | Three-band linen chronicle · static A4 | Interactive TB-303 step sequencer · vol. 3 | Shortwave cipher receiver · vol. 4 |
+
+## Thirty Worlds: 30 kinetic scenes
+
+**For job applications, we recommend Plain CV.** The themed layouts are for portfolios, personal sharing and creative contexts.
+
+Your CV becomes the contents of a peculiar machine, collection, expedition or performance. A cat runs the library; a locomotive delivers the career record; probes replicate through a star chart; an ENIAC patchbay lights its valves; a duet revolves on a revue stage. Each scene has its own composition, continuous motion and a control that changes the scene.
+
+| Worlds | Scenes |
+| --- | --- |
+| Machines and transmissions | Steam Night Mail · Difference Engine · ENIAC Patchbay · Pneumatic Post · Cipher Bureau · Clockmaker’s Bench |
+| Outward journeys | Von Neumann Nursery · Voyager / Golden Record · Glider Flight Card · Lunar Lander Checklist · Submarine Watch · Weather Balloon Notebook |
+| Peculiar living systems | Cat Library · Tide Pool Census · Mycelium Exchange · Bee Dance Fieldbook · Coral City · Migration Passport · Seed Vault |
+| Performances and materials | Berry Sisters / Hava Nagila · Jacquard Loom · Tea Ceremony · Glassblower Ledger · Apothecary Cabinet · Kite Festival · Monsoon Observatory · Pottery Kiln · Letterpress Specimen · Paper Lantern Festival · Soap Bubble Laboratory |
+
+Pause the motion at any time. Reduced-motion preferences start the scene still. The supplied CV facts stay selectable and readable; printing uses a separate complete reading layout that can continue across pages. All scenes work offline with original vector artwork and system fonts. Existing preview contact masking and watermarks remain in place.
+
+The Berry Sisters / Hava Nagila scene uses original revue and circle-dance geometry, without recordings, lyrics, cover art or implied endorsement.
+
+[Download the interactive 30-scene demo](docs/demos/thirty-worlds.html) and open it locally. It contains a synthetic CV and works offline; use each scene's own controls to change its state or pause it.
+
+![Six actual browser-rendered scenes in motion](docs/assets/thirty-worlds-motion.gif)
+
+The motion preview samples browser animation timelines and real button clicks. It is a short montage, not a real-time screen recording.
+
+![Thirty Worlds: thirty distinct kinetic artifacts](docs/assets/thirty-worlds-contact-sheet.webp)
+
+[Design and verification contract](docs/design/thirty-worlds.md) · [Rework review and receipts](docs/review/thirty-worlds-20261209/README.md)
 
 ## Privacy
 
@@ -49,7 +76,7 @@ All 74 templates render from the same typed `CVView` payload (shown below with t
 | --- | --- | --- |
 | Schema & fact rules | `packages/schema` | `CVView` types, JSON Resume v1 `toView`/`fromView`, slot `fit()`, fact checks, HTML escaping |
 | Client importers | `packages/importers` | Browser-pure plain text, PDF, JSON Resume, and LinkedIn ZIP parsers |
-| Template engine | `packages/templates` | 74 layout renderers (`src/static/layouts/*`, `vol3-renderer.ts`, `vol4-renderer.ts`), catalog metadata (`catalog.ts`), preview watermarker (`watermark.ts`), standalone HTML wrapper (`document-renderer.ts`) |
+| Template engine | `packages/templates` | 104 layout renderers (`src/static/layouts/*`, `vol3-renderer.ts`, `vol4-renderer.ts`), catalog metadata (`catalog.ts`), preview watermarker (`watermark.ts`), standalone HTML wrapper (`document-renderer.ts`) |
 | Builder SPA | `apps/builder` | Vite + TypeScript UI (`import-step`, `edit-step`, `gallery-step`, `export-step`, `legal-pages`) |
 | Edge Worker | `worker` | Cloudflare Worker serving static assets, `POST /api/preview`, `POST /api/link`, `GET /dl/:token`, `GET /api/export`, `DELETE /api/session`, KV draft/token/session store, Durable Object rate limiter (`RateLimiterDO`), Resend mailer |
 

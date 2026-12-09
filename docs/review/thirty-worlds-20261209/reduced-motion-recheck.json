@@ -1,0 +1,176 @@
+{
+  "started": "2026-12-09T15:38:57.635708+00:00",
+  "identity": {
+    "baseSha": "c08aa2de7f58bce63db209d8692a811312a6c1de",
+    "dirty": "M README.md\n M apps/builder/scripts/generate-sample-thumbs.mjs\n M apps/builder/src/__tests__/sample-carousel.test.ts\n M docs/design/thirty-worlds.md\n M packages/templates/src/__tests__/static-layouts.test.ts\n M packages/templates/src/__tests__/templates.test.ts\n M packages/templates/src/__tests__/thirty-worlds.test.ts\n M packages/templates/src/document-renderer.ts\n M packages/templates/src/static/index.ts\n M packages/templates/src/static/layouts/thirty-worlds.ts\n?? packages/templates/src/static/layouts/worlds-a.ts\n?? packages/templates/src/static/layouts/worlds-b.ts\n?? packages/templates/src/static/layouts/worlds-c.ts\n?? packages/templates/src/static/layouts/worlds-core.ts",
+    "newCount": 30,
+    "catalogCount": 104
+  },
+  "cases": [
+    {
+      "id": "tea-ceremony",
+      "label": "standard",
+      "height": 2176.296875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "motionPixels": 15842,
+      "pausePixels": 0,
+      "actionPixels": 78699,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "soap-bubble-laboratory",
+      "label": "standard",
+      "height": 1963.265625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "motionPixels": 6883,
+      "pausePixels": 0,
+      "actionPixels": 153998,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "requests": [],
+  "checks": [
+    {
+      "name": "tea-ceremony/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony: visible live motion",
+      "passed": true,
+      "detail": 15842
+    },
+    {
+      "name": "tea-ceremony: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tea-ceremony: meaningful action changes scene",
+      "passed": true,
+      "detail": 78699
+    },
+    {
+      "name": "tea-ceremony: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "tea-ceremony: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tea-ceremony: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tea-ceremony: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "tea-ceremony: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory: visible live motion",
+      "passed": true,
+      "detail": 6883
+    },
+    {
+      "name": "soap-bubble-laboratory: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "soap-bubble-laboratory: meaningful action changes scene",
+      "passed": true,
+      "detail": 153998
+    },
+    {
+      "name": "soap-bubble-laboratory: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "soap-bubble-laboratory: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "soap-bubble-laboratory: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "No external requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "finished": "2026-12-09T15:39:13.352559+00:00",
+  "failed": [],
+  "passed": 23
+}

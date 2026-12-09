@@ -1,4 +1,6 @@
 import type { Template } from "./types.js";
+import { THIRTY_WORLDS_TEMPLATES } from "./layouts/thirty-worlds.js";
+export { THIRTY_WORLDS_TEMPLATES, WORLD_DEFINITIONS } from "./layouts/thirty-worlds.js";
 import { plainTemplate } from "./layouts/plain.js";
 import { suprematismTemplate } from "./layouts/suprematism.js";
 import { magritteTemplate } from "./layouts/magritte.js";

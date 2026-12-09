@@ -62,7 +62,7 @@ function buildHeaderSvg(theme) {
     .join(" ");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t">
-  <title id="t">regularcv: Local-first CV builder with 74 printable, interactive, and generative layouts — exported as zero-network HTML.</title>
+  <title id="t">regularcv: Local-first CV builder with 104 printable, interactive, and generative layouts — exported as zero-network HTML.</title>
   <!-- Rights holder: Alex Chernysh -->
   <rect width="1280" height="320" fill="${bg}"/>
   <defs>
@@ -77,7 +77,7 @@ function buildHeaderSvg(theme) {
     <path d="${vLines} ${hLines}"/>
   </g>
 
-  <!-- Stacked A4 sheets mark (1 schema -> 74 layouts) -->
+  <!-- Stacked A4 sheets mark (1 schema -> 104 layouts) -->
   <g fill="none" stroke="#FFFFFF" stroke-linecap="square" stroke-linejoin="miter">
     <!-- Back sheet -->
     <path d="M108 72 H204 V86" stroke-width="5" opacity="0.55"/>
@@ -97,7 +97,7 @@ function buildHeaderSvg(theme) {
   <!-- Right editorial typography panel -->
   <text x="376" y="106" fill="${ink}" font-family="Georgia, 'Iowan Old Style', 'Newsreader', 'Times New Roman', serif" font-size="68" font-weight="400" letter-spacing="-1.2">regularcv</text>
 
-  <text x="376" y="154" fill="${muted}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">Local-first CV builder with 74 printable, interactive,</text>
+  <text x="376" y="154" fill="${muted}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">Local-first CV builder with 104 printable, interactive,</text>
   <text x="376" y="188" fill="${muted}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23.5" font-weight="400">and generative layouts — exported as zero-network HTML.</text>
 
   <!-- Signature accent rule with folio notch -->
@@ -298,11 +298,11 @@ function buildBannerHtml(plateDataUris) {
         <div class="eyebrow">Sip Your Drink Ltd &middot; Open Source</div>
         <h1>regularcv<span>.com</span></h1>
         <p class="lead">
-          Import once in the browser. Preview 74 typographic, archival, and generative layouts. Export a single self-contained HTML file.
+          Import once in the browser. Preview 104 typographic, archival, and generative layouts. Export a single self-contained HTML file.
         </p>
         <div class="stats">
           <div class="stat">
-            <div class="stat-val">74</div>
+            <div class="stat-val">104</div>
             <div class="stat-lbl">Public layouts</div>
           </div>
           <div class="stat">
@@ -340,7 +340,7 @@ function buildBannerHtml(plateDataUris) {
         </div>
       </div>
       <div class="foot">
-        <span>Static A4 &middot; Interactive Vol.3 &middot; Generative Vol.4</span>
+        <span>Static &middot; Interactive &middot; Thirty Worlds</span>
         <span>SHA-256 recipe</span>
       </div>
     </div>

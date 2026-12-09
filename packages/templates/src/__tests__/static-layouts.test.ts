@@ -64,11 +64,11 @@ const CROSS_LEAK_TOKENS = [
   'candidate@example.com',
 ];
 
-test('registry loads all 30 static templates (plain + 12 set1 + 12 set2 + 5 illustrated parody) with unique kebab-case ids and all public', () => {
+test('registry loads all 30 original static templates with unique kebab-case ids and all public', () => {
   assert.strictEqual(EDITORIAL_POSTER_TEMPLATES.length, 12, 'set 1 must have 12 templates');
   assert.strictEqual(ARCHIVAL_PLATE_TEMPLATES.length, 12, 'set 2 must have 12 templates');
   assert.strictEqual(ILLUSTRATED_PARODY_TEMPLATES.length, 5, 'illustrated parody set must have 5 templates');
-  assert.strictEqual(STATIC_TEMPLATES.length, 30, 'total static templates must be 30 (plain + 29 plates)');
+  assert.strictEqual(STATIC_TEMPLATES.length, 30, 'total original static templates must be 30');
   assert.strictEqual(STATIC_TEMPLATES[0]?.id, 'plain', 'plain must be first in STATIC_TEMPLATES');
   assert.deepEqual(
     STATIC_TEMPLATES.filter((t) => t.personal).map((t) => t.id),
