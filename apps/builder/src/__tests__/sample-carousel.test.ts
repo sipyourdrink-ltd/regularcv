@@ -9,9 +9,9 @@ import { SAMPLE_CAROUSEL_ITEMS } from "../sample-carousel-data.js";
 const builderPublicDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../public");
 
 describe("sample carousel catalog & rotation", () => {
-  it("includes all 74 public templates with existing WebP thumbnails and accurate group/alt metadata", () => {
+  it("includes all 104 public templates with existing WebP thumbnails and accurate group/alt metadata", () => {
     expect(SAMPLE_CAROUSEL_ITEMS.length).toBe(PUBLIC_TEMPLATES.length);
-    expect(SAMPLE_CAROUSEL_ITEMS.length).toBe(74);
+    expect(SAMPLE_CAROUSEL_ITEMS.length).toBe(104);
     const ids = new Set(SAMPLE_CAROUSEL_ITEMS.map((i) => i.id));
     expect(ids.size).toBe(PUBLIC_TEMPLATES.length);
     for (const tpl of PUBLIC_TEMPLATES) {
@@ -23,7 +23,7 @@ describe("sample carousel catalog & rotation", () => {
     const stat = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Static");
     expect(vol3.length).toBe(14);
     expect(vol4.length).toBe(30);
-    expect(stat.length).toBe(30);
+    expect(stat.length).toBe(60);
 
     for (const item of SAMPLE_CAROUSEL_ITEMS) {
       if (item.id.startsWith("vol3-")) expect(item.group).toBe("Vol. 3");
@@ -37,7 +37,7 @@ describe("sample carousel catalog & rotation", () => {
     }
   });
 
-  it("shuffles across the full 74-template pool rather than a fixed 12-item subset", () => {
+  it("shuffles across the full 104-template pool rather than a fixed 12-item subset", () => {
     const seenInFirstTwelve = new Set<string>();
     for (let run = 0; run < 20; run++) {
       const pool = shuffleSamplePool(SAMPLE_CAROUSEL_ITEMS);

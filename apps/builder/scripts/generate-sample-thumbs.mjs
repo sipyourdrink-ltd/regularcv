@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerate all 74 pre-rendered WebP layout thumbnails for the home-page carousel
+ * Regenerate all 104 pre-rendered WebP layout thumbnails for the home-page carousel
  * (apps/builder/public/samples/<id>.webp) from SAMPLE_SYNTHETIC_CV (Priya Nair),
  * and write apps/builder/src/sample-carousel-data.ts for the full public catalog.
  *

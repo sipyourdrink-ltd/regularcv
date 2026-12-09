@@ -1,12 +1,13 @@
 /**
  * Server-side template registry (Worker & CLI only — NEVER imported by apps/builder static assets).
- * Combines plain CV, 14 animated vol.3 templates, 29 static templates, and 30 vol.4 CVView-native templates (74 total).
+ * Combines plain CV, 14 animated vol.3 templates, 29 static plates, 30 vol.4 CVView-native templates, and 30 creative worlds (104 total).
  */
 import type { Template, TemplateMeta } from "@regularcv/schema";
 import {
   ARCHIVAL_PLATE_TEMPLATES,
   EDITORIAL_POSTER_TEMPLATES,
   ILLUSTRATED_PARODY_TEMPLATES,
+  THIRTY_WORLDS_TEMPLATES,
   plainTemplate,
   STATIC_TEMPLATES,
 } from "./static/index.js";
@@ -19,6 +20,7 @@ export {
   ARCHIVAL_PLATE_TEMPLATES,
   EDITORIAL_POSTER_TEMPLATES,
   ILLUSTRATED_PARODY_TEMPLATES,
+  THIRTY_WORLDS_TEMPLATES,
   plainTemplate,
   STATIC_TEMPLATES,
 } from "./static/index.js";
@@ -38,6 +40,7 @@ export const ALL_TEMPLATES: Template[] = [
   ...ARCHIVAL_PLATE_TEMPLATES,
   ...ILLUSTRATED_PARODY_TEMPLATES,
   ...VOL4_TEMPLATES,
+  ...THIRTY_WORLDS_TEMPLATES,
 ];
 
 /** Public gallery templates (excludes personal: true bespoke story pages). */

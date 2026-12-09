@@ -1,4 +1,6 @@
 import type { Template } from "./types.js";
+import { THIRTY_WORLDS_TEMPLATES } from "./layouts/thirty-worlds.js";
+export { THIRTY_WORLDS_TEMPLATES, WORLD_DEFINITIONS } from "./layouts/thirty-worlds.js";
 import { plainTemplate } from "./layouts/plain.js";
 import { suprematismTemplate } from "./layouts/suprematism.js";
 import { magritteTemplate } from "./layouts/magritte.js";
@@ -77,6 +79,7 @@ export const STATIC_TEMPLATES: Template[] = [
   ...EDITORIAL_POSTER_TEMPLATES,
   ...ARCHIVAL_PLATE_TEMPLATES,
   ...ILLUSTRATED_PARODY_TEMPLATES,
+  ...THIRTY_WORLDS_TEMPLATES,
 ];
 
 export function getStaticTemplate(id: string): Template | undefined {
