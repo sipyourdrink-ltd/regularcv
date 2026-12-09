@@ -16,7 +16,7 @@ Interactive CV builder behind [regularcv.com](https://regularcv.com): import you
 ## What it does
 
 - **Local import in the browser:** paste plain text, drop a PDF (parsed client-side via `pdfjs-dist`), upload a [JSON Resume v1](https://jsonresume.org/schema/) file, or drop a LinkedIn data-export ZIP (parsed client-side via native `DecompressionStream`). Nothing is uploaded during editing.
-- **104 public layouts:** 30 static A4 layouts (starting with a clean `Plain CV`, plus 12 editorial posters, 12 archival plates, and 5 illustrated parody plates), 14 interactive/animated layouts (vol. 3), 30 `CVView`-native animated, still, and game layouts (vol. 4), and 30 original creative, flowing layouts (Thirty Worlds / vol. 5).
+- **104 public layouts:** 30 static A4 layouts (starting with a clean `Plain CV`, plus 12 editorial posters, 12 archival plates, and 5 illustrated parody plates), 14 interactive/animated layouts (vol. 3), 30 `CVView`-native animated, still, and game layouts (vol. 4), and 30 original kinetic worlds (Thirty Worlds / vol. 5).
 - **Fact-checked `CVView` schema:** flags invented percentages, star ratings, or missing role metadata without silently mutating overlapping career dates or independent (`org: null`) work.
 - **Watermarked live preview:** previews render inside a sandboxed `iframe` with `PREVIEW · regularcv.com` overlays, masked contact details, canvas stamping, and print disabled.
 - **Single-use download link:** requesting a download stores the draft in Cloudflare KV (24-hour TTL), hashes a random 32-byte link token with `SHA-256` (15-minute TTL, single use), and sends the link by email via Resend. Opening the link burns the token and sets a 30-minute `HS256`-signed session cookie (`HttpOnly; Secure; SameSite=Lax`) to unlock clean exports.
@@ -36,26 +36,32 @@ All 104 templates render from the same typed `CVView` payload (shown below with 
 | <img src="assets/previews/bayeux-embroidery.webp" alt="Bayeux Tapestry layout preview" width="260"> | <img src="assets/previews/vol3-d02-acid-line.webp" alt="303 Acid Line layout preview" width="260"> | <img src="assets/previews/vol4-d15-numbers-station.webp" alt="Numbers Station layout preview" width="260"> |
 | Three-band linen chronicle · static A4 | Interactive TB-303 step sequencer · vol. 3 | Shortwave cipher receiver · vol. 4 |
 
-## Thirty Worlds: 30 creative layouts
+## Thirty Worlds: 30 kinetic scenes
 
-**For job applications, we recommend Plain CV.** The themed layouts are for portfolios, personal sharing and creative contexts; this is not an ATS-compatibility claim.
+**For job applications, we recommend Plain CV.** The themed layouts are for portfolios, personal sharing and creative contexts.
 
-The new collection has six information architectures, not thirty recolors. Each design uses original inline geometry, system fonts and ordinary selectable HTML text. It preserves the complete supplied CV; long content flows beyond one sheet. Printing the new collection uses a single reading column and can continue across A4 pages. Preview contact masking and watermarks still use the existing renderer.
+Your CV becomes the contents of a peculiar machine, collection, expedition or performance. A cat runs the library; a locomotive delivers the career record; probes replicate through a star chart; an ENIAC patchbay lights its valves; a duet revolves on a revue stage. Each scene has its own composition, continuous motion and a control that changes the scene.
 
-| Family | Layouts |
+| Worlds | Scenes |
 | --- | --- |
-| Specimen dossiers | Cat Library · Tide Pool Census · Pneumatic Post · Apothecary Cabinet · Pottery Kiln |
-| Chronological registers | Steam Night Mail · Difference Engine · Glider Flight Card · Cipher Bureau · Submarine Watch |
-| Instrument panels | Von Neumann Nursery · ENIAC Patchbay · Glassblower Ledger · Lunar Lander Checklist · Clockmaker’s Bench |
-| Navigation atlases | Voyager / Golden Record · Mycelium Exchange · Coral City · Monsoon Observatory · Soap Bubble Laboratory |
-| Stage programs | Berry Sisters / Hava Nagila · Tea Ceremony · Kite Festival · Letterpress Specimen · Paper Lantern Festival |
-| Field notebooks | Jacquard Loom · Bee Dance Fieldbook · Migration Passport · Seed Vault · Weather Balloon Notebook |
+| Machines and transmissions | Steam Night Mail · Difference Engine · ENIAC Patchbay · Pneumatic Post · Cipher Bureau · Clockmaker’s Bench |
+| Outward journeys | Von Neumann Nursery · Voyager / Golden Record · Glider Flight Card · Lunar Lander Checklist · Submarine Watch · Weather Balloon Notebook |
+| Peculiar living systems | Cat Library · Tide Pool Census · Mycelium Exchange · Bee Dance Fieldbook · Coral City · Migration Passport · Seed Vault |
+| Performances and materials | Berry Sisters / Hava Nagila · Jacquard Loom · Tea Ceremony · Glassblower Ledger · Apothecary Cabinet · Kite Festival · Monsoon Observatory · Pottery Kiln · Letterpress Specimen · Paper Lantern Festival · Soap Bubble Laboratory |
 
-The Berry Sisters / Hava Nagila design uses a duet program and circle-dance geometry. It includes no recording, lyrics, cover art, or implied endorsement. No new template makes external font, image or media requests.
+Pause the motion at any time. Reduced-motion preferences start the scene still. The supplied CV facts stay selectable and readable; printing uses a separate complete reading layout that can continue across pages. All scenes work offline with original vector artwork and system fonts. Existing preview contact masking and watermarks remain in place.
 
-![Thirty Worlds: all thirty layouts grouped by their six information architectures](docs/assets/thirty-worlds-contact-sheet.webp)
+The Berry Sisters / Hava Nagila scene uses original revue and circle-dance geometry, without recordings, lyrics, cover art or implied endorsement.
 
-[Design and verification contract](docs/design/thirty-worlds.md)
+[Download the interactive 30-scene demo](docs/demos/thirty-worlds.html) and open it locally. It contains a synthetic CV and works offline; use each scene's own controls to change its state or pause it.
+
+![Six actual browser-rendered scenes in motion](docs/assets/thirty-worlds-motion.gif)
+
+The motion preview samples browser animation timelines and real button clicks. It is a short montage, not a real-time screen recording.
+
+![Thirty Worlds: thirty distinct kinetic artifacts](docs/assets/thirty-worlds-contact-sheet.webp)
+
+[Design and verification contract](docs/design/thirty-worlds.md) · [Rework review and receipts](docs/review/thirty-worlds-20261209/README.md)
 
 ## Privacy
 

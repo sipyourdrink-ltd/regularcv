@@ -17,20 +17,16 @@ const LONG_CV: CVView = {
 const EMPTY_CV: CVView = { name: 'שירה לוי / 林', role: '', summary: '', contact: { links: [] }, jobs: [], proof: [], languages: [], stack: { groups: [] }, meta: { locale: 'he', dir: 'rtl' } };
 
 describe('Thirty Worlds creative collection', () => {
-  test('adds thirty unique public static layouts across six distinct structures, retaining Plain first', () => {
+  test('adds thirty unique kinetic worlds while retaining Plain first', () => {
     expect(THIRTY_WORLDS_TEMPLATES).toHaveLength(30);
     expect(new Set(THIRTY_WORLDS_TEMPLATES.map((t) => t.id)).size).toBe(30);
-    expect(new Set(WORLD_DEFINITIONS.map((t) => t.motif)).size).toBe(30);
-    const families = new Map<string, number>();
-    for (const world of WORLD_DEFINITIONS) families.set(world.family, (families.get(world.family) || 0) + 1);
-    expect(families.size).toBe(6);
-    expect([...families.values()]).toEqual([5, 5, 5, 5, 5, 5]);
+    expect(new Set(WORLD_DEFINITIONS.map((t) => t.formula)).size).toBe(30);
     expect(getPublicCatalog()).toHaveLength(104);
     expect(getPublicCatalog()[0]?.id).toBe('plain');
     for (const template of THIRTY_WORLDS_TEMPLATES) {
       expect(getPublicTemplate(template.id)).toBe(template);
       expect(template.area).toMatch(/^Creative · /);
-      expect(template.kind).toBe('static');
+      expect(template.kind).toBe('animated');
       expect(template.personal).toBe(false);
     }
   });
@@ -50,7 +46,10 @@ describe('Thirty Worlds creative collection', () => {
       expect(html).toContain('height:auto;min-height:1123px;overflow:visible');
       expect(html).toContain('break-inside:auto');
       expect(html).not.toMatch(/text-overflow:ellipsis|-webkit-line-clamp/);
-      expect(html).not.toContain('<canvas');
+      expect(html).toContain('data-world-action');
+      expect(html).toContain('data-world-pause');
+      expect(html).toContain('prefers-reduced-motion');
+      expect(html).toContain('world-print');
       expect(html).toBe(template.render(LONG_CV));
     });
 

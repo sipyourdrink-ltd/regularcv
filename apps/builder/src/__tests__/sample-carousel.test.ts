@@ -20,14 +20,17 @@ describe("sample carousel catalog & rotation", () => {
 
     const vol3 = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Vol. 3");
     const vol4 = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Vol. 4");
+    const vol5 = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Vol. 5");
     const stat = SAMPLE_CAROUSEL_ITEMS.filter((i) => i.group === "Static");
     expect(vol3.length).toBe(14);
     expect(vol4.length).toBe(30);
-    expect(stat.length).toBe(60);
+    expect(stat.length).toBe(30);
+    expect(vol5.length).toBe(30);
 
     for (const item of SAMPLE_CAROUSEL_ITEMS) {
       if (item.id.startsWith("vol3-")) expect(item.group).toBe("Vol. 3");
       else if (item.id.startsWith("vol4-")) expect(item.group).toBe("Vol. 4");
+      else if (PUBLIC_TEMPLATES.find((t) => t.id === item.id)?.vol === 5) expect(item.group).toBe("Vol. 5");
       else expect(item.group).toBe("Static");
 
       expect(item.alt.includes("the The ")).toBe(false);

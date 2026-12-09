@@ -5,6 +5,7 @@ import {
   ANIMATED_TEMPLATES,
   PUBLIC_TEMPLATES,
   STATIC_TEMPLATES,
+  THIRTY_WORLDS_TEMPLATES,
   VOL4_TEMPLATES,
   getPublicCatalog,
   getPublicTemplate,
@@ -88,7 +89,7 @@ describe("Templates registry & rendering", () => {
     expect(VOL4_TEMPLATES.length).toBe(30);
     expect(VOL4_TEMPLATES.every((t) => t.personal === false)).toBe(true);
     expect(PUBLIC_TEMPLATES.some((t) => t.personal)).toBe(false);
-    expect(ALL_TEMPLATES.length).toBe(ANIMATED_TEMPLATES.length + STATIC_TEMPLATES.length + VOL4_TEMPLATES.length);
+    expect(ALL_TEMPLATES.length).toBe(ANIMATED_TEMPLATES.length + STATIC_TEMPLATES.length + VOL4_TEMPLATES.length + THIRTY_WORLDS_TEMPLATES.length);
     expect(ALL_TEMPLATES.length).toBe(104);
     expect(PUBLIC_TEMPLATES.length).toBe(104);
     expect(getPublicCatalog().length).toBe(104);

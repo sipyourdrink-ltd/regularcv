@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "name": "30 worlds in selector",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "first scene initialized",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "iframe scene action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "iframe motion pause",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "previous wraps to last",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "last scene action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "next wraps to first",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dropdown switches scene",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile toolbar no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "mobile iframe control accessible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no external HTTP requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "sha256": "b3d9d49731f43a7ce33a4c52c536b0b2ce6cd713ed52968f58be6dcc26984208",
+  "passed": 12,
+  "failures": []
+}

@@ -79,7 +79,6 @@ export const STATIC_TEMPLATES: Template[] = [
   ...EDITORIAL_POSTER_TEMPLATES,
   ...ARCHIVAL_PLATE_TEMPLATES,
   ...ILLUSTRATED_PARODY_TEMPLATES,
-  ...THIRTY_WORLDS_TEMPLATES,
 ];
 
 export function getStaticTemplate(id: string): Template | undefined {

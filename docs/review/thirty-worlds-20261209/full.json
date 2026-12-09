@@ -1,0 +1,5013 @@
+{
+  "started": "2026-12-09T15:32:01.507651+00:00",
+  "identity": {
+    "baseSha": "c08aa2de7f58bce63db209d8692a811312a6c1de",
+    "dirty": "M README.md\n M apps/builder/scripts/generate-sample-thumbs.mjs\n M apps/builder/src/__tests__/sample-carousel.test.ts\n M docs/design/thirty-worlds.md\n M packages/templates/src/__tests__/static-layouts.test.ts\n M packages/templates/src/__tests__/templates.test.ts\n M packages/templates/src/__tests__/thirty-worlds.test.ts\n M packages/templates/src/document-renderer.ts\n M packages/templates/src/static/index.ts\n M packages/templates/src/static/layouts/thirty-worlds.ts\n?? packages/templates/src/static/layouts/worlds-a.ts\n?? packages/templates/src/static/layouts/worlds-b.ts\n?? packages/templates/src/static/layouts/worlds-c.ts\n?? packages/templates/src/static/layouts/worlds-core.ts",
+    "newCount": 30,
+    "catalogCount": 104
+  },
+  "cases": [
+    {
+      "id": "cat-library",
+      "label": "standard",
+      "height": 1603.515625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 2156,
+      "pausePixels": 0,
+      "actionPixels": 3142,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cat-library",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cat-library",
+      "label": "long",
+      "height": 3101.609375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cat-library",
+      "label": "rtl",
+      "height": 1357,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "steam-night-mail",
+      "label": "standard",
+      "height": 1871.84375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 9,
+      "motionPixels": 13202,
+      "pausePixels": 0,
+      "actionPixels": 58943,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "steam-night-mail",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 9,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "steam-night-mail",
+      "label": "long",
+      "height": 3658.40625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 9,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "steam-night-mail",
+      "label": "rtl",
+      "height": 1475.25,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 9,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "von-neumann-nursery",
+      "label": "standard",
+      "height": 1692.609375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "motionPixels": 6258,
+      "pausePixels": 0,
+      "actionPixels": 13321,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "von-neumann-nursery",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "von-neumann-nursery",
+      "label": "long",
+      "height": 3109.3125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "von-neumann-nursery",
+      "label": "rtl",
+      "height": 1452.9375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "voyager-golden-record",
+      "label": "standard",
+      "height": 1781.625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 1578,
+      "pausePixels": 0,
+      "actionPixels": 6223,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "voyager-golden-record",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "voyager-golden-record",
+      "label": "long",
+      "height": 2964.6875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "voyager-golden-record",
+      "label": "rtl",
+      "height": 1353.90625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "difference-engine",
+      "label": "standard",
+      "height": 1926.046875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "motionPixels": 14807,
+      "pausePixels": 0,
+      "actionPixels": 20135,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "difference-engine",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "difference-engine",
+      "label": "long",
+      "height": 3818.625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "difference-engine",
+      "label": "rtl",
+      "height": 1457.578125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "eniac-patchbay",
+      "label": "standard",
+      "height": 1790.75,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 45,
+      "motionPixels": 13007,
+      "pausePixels": 0,
+      "actionPixels": 18074,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "eniac-patchbay",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 45,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "eniac-patchbay",
+      "label": "long",
+      "height": 3233.875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 45,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "eniac-patchbay",
+      "label": "rtl",
+      "height": 1539.6875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 45,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "berry-sisters-hava-nagila",
+      "label": "standard",
+      "height": 1848.515625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "motionPixels": 71063,
+      "pausePixels": 0,
+      "actionPixels": 29525,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "berry-sisters-hava-nagila",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "berry-sisters-hava-nagila",
+      "label": "long",
+      "height": 3831.671875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "berry-sisters-hava-nagila",
+      "label": "rtl",
+      "height": 1759.9375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "jacquard-loom",
+      "label": "standard",
+      "height": 1968.296875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 3794,
+      "pausePixels": 0,
+      "actionPixels": 145867,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "jacquard-loom",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "jacquard-loom",
+      "label": "long",
+      "height": 3394.875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "jacquard-loom",
+      "label": "rtl",
+      "height": 1454.171875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tide-pool-census",
+      "label": "standard",
+      "height": 1904.6875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "motionPixels": 9654,
+      "pausePixels": 0,
+      "actionPixels": 11249,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tide-pool-census",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tide-pool-census",
+      "label": "long",
+      "height": 3968.75,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tide-pool-census",
+      "label": "rtl",
+      "height": 1383.125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "standard",
+      "height": 2068.3125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "motionPixels": 372,
+      "pausePixels": 0,
+      "actionPixels": 475699,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "long",
+      "height": 4248.234375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "rtl",
+      "height": 1499.140625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "bee-dance-fieldbook",
+      "label": "standard",
+      "height": 1820.125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 4651,
+      "pausePixels": 0,
+      "actionPixels": 7764,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "bee-dance-fieldbook",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "bee-dance-fieldbook",
+      "label": "long",
+      "height": 3376.09375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "bee-dance-fieldbook",
+      "label": "rtl",
+      "height": 1581.0625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glider-flight-card",
+      "label": "standard",
+      "height": 2109.453125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 2493,
+      "pausePixels": 0,
+      "actionPixels": 13445,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glider-flight-card",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glider-flight-card",
+      "label": "long",
+      "height": 4001.078125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glider-flight-card",
+      "label": "rtl",
+      "height": 1698.453125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pneumatic-post",
+      "label": "standard",
+      "height": 1981.140625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "motionPixels": 412,
+      "pausePixels": 0,
+      "actionPixels": 8626,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pneumatic-post",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pneumatic-post",
+      "label": "long",
+      "height": 3569.828125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pneumatic-post",
+      "label": "rtl",
+      "height": 1702.890625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tea-ceremony",
+      "label": "standard",
+      "height": 2176.296875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "motionPixels": 14977,
+      "pausePixels": 0,
+      "actionPixels": 78830,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tea-ceremony",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tea-ceremony",
+      "label": "long",
+      "height": 3583.15625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "tea-ceremony",
+      "label": "rtl",
+      "height": 1687.296875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glassblower-ledger",
+      "label": "standard",
+      "height": 1927.984375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 15436,
+      "pausePixels": 0,
+      "actionPixels": 30859,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glassblower-ledger",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glassblower-ledger",
+      "label": "long",
+      "height": 3555.515625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "glassblower-ledger",
+      "label": "rtl",
+      "height": 1655.421875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "apothecary-cabinet",
+      "label": "standard",
+      "height": 1939.265625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "motionPixels": 5068,
+      "pausePixels": 0,
+      "actionPixels": 50500,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "apothecary-cabinet",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "apothecary-cabinet",
+      "label": "long",
+      "height": 3549.140625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "apothecary-cabinet",
+      "label": "rtl",
+      "height": 1678.703125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "coral-city",
+      "label": "standard",
+      "height": 2414.9375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "motionPixels": 18175,
+      "pausePixels": 0,
+      "actionPixels": 225042,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "coral-city",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "coral-city",
+      "label": "long",
+      "height": 4954.796875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "coral-city",
+      "label": "rtl",
+      "height": 1741.4375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "lunar-lander-checklist",
+      "label": "standard",
+      "height": 2154.703125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "motionPixels": 3250,
+      "pausePixels": 0,
+      "actionPixels": 6536,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "lunar-lander-checklist",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "lunar-lander-checklist",
+      "label": "long",
+      "height": 4094.5625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "lunar-lander-checklist",
+      "label": "rtl",
+      "height": 1706.203125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 4,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "migration-passport",
+      "label": "standard",
+      "height": 1959.375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 3220,
+      "pausePixels": 0,
+      "actionPixels": 181097,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "migration-passport",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "migration-passport",
+      "label": "long",
+      "height": 3148.5625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "migration-passport",
+      "label": "rtl",
+      "height": 1700.4375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cipher-bureau",
+      "label": "standard",
+      "height": 2293.640625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "motionPixels": 3704,
+      "pausePixels": 0,
+      "actionPixels": 14578,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cipher-bureau",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cipher-bureau",
+      "label": "long",
+      "height": 4419.734375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "cipher-bureau",
+      "label": "rtl",
+      "height": 1773.140625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "kite-festival",
+      "label": "standard",
+      "height": 2127.046875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "motionPixels": 23388,
+      "pausePixels": 0,
+      "actionPixels": 177977,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "kite-festival",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "kite-festival",
+      "label": "long",
+      "height": 3950.359375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "kite-festival",
+      "label": "rtl",
+      "height": 1813.828125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "clockmakers-bench",
+      "label": "standard",
+      "height": 2376.734375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "motionPixels": 47847,
+      "pausePixels": 0,
+      "actionPixels": 98498,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "clockmakers-bench",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "clockmakers-bench",
+      "label": "long",
+      "height": 4479.65625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "clockmakers-bench",
+      "label": "rtl",
+      "height": 1862.703125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 5,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "monsoon-observatory",
+      "label": "standard",
+      "height": 2245.0625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "motionPixels": 27469,
+      "pausePixels": 0,
+      "actionPixels": 107127,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "monsoon-observatory",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "monsoon-observatory",
+      "label": "long",
+      "height": 4368.921875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "monsoon-observatory",
+      "label": "rtl",
+      "height": 1764.5,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 2,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "submarine-watch",
+      "label": "standard",
+      "height": 2574.34375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 12,
+      "motionPixels": 5136,
+      "pausePixels": 0,
+      "actionPixels": 61184,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "submarine-watch",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 12,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "submarine-watch",
+      "label": "long",
+      "height": 4798.28125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 12,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "submarine-watch",
+      "label": "rtl",
+      "height": 2053.5625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 12,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "seed-vault",
+      "label": "standard",
+      "height": 2230.203125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "motionPixels": 8670,
+      "pausePixels": 0,
+      "actionPixels": 59742,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "seed-vault",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "seed-vault",
+      "label": "long",
+      "height": 4139.6875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "seed-vault",
+      "label": "rtl",
+      "height": 1893.765625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 8,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pottery-kiln",
+      "label": "standard",
+      "height": 2340.5,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "motionPixels": 45326,
+      "pausePixels": 0,
+      "actionPixels": 98264,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pottery-kiln",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pottery-kiln",
+      "label": "long",
+      "height": 4081.78125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "pottery-kiln",
+      "label": "rtl",
+      "height": 2063.15625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "letterpress-specimen",
+      "label": "standard",
+      "height": 2417.71875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "motionPixels": 1477,
+      "pausePixels": 0,
+      "actionPixels": 97652,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "letterpress-specimen",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "letterpress-specimen",
+      "label": "long",
+      "height": 4830.328125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "letterpress-specimen",
+      "label": "rtl",
+      "height": 1841.40625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 1,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "paper-lantern-festival",
+      "label": "standard",
+      "height": 2232.546875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "motionPixels": 52014,
+      "pausePixels": 0,
+      "actionPixels": 300963,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "paper-lantern-festival",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "paper-lantern-festival",
+      "label": "long",
+      "height": 3954.03125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "paper-lantern-festival",
+      "label": "rtl",
+      "height": 1930.984375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "soap-bubble-laboratory",
+      "label": "standard",
+      "height": 1963.265625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "motionPixels": 6927,
+      "pausePixels": 0,
+      "actionPixels": 153986,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "soap-bubble-laboratory",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "soap-bubble-laboratory",
+      "label": "long",
+      "height": 3679.265625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "soap-bubble-laboratory",
+      "label": "rtl",
+      "height": 1664.375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 6,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "weather-balloon-notebook",
+      "label": "standard",
+      "height": 2404.84375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "motionPixels": 4144,
+      "pausePixels": 0,
+      "actionPixels": 180902,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "weather-balloon-notebook",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "weather-balloon-notebook",
+      "label": "long",
+      "height": 4667.09375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "weather-balloon-notebook",
+      "label": "rtl",
+      "height": 1845.671875,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 3,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "requests": [],
+  "checks": [
+    {
+      "name": "cat-library/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library: visible live motion",
+      "passed": true,
+      "detail": 2156
+    },
+    {
+      "name": "cat-library: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "cat-library: meaningful action changes scene",
+      "passed": true,
+      "detail": 3142
+    },
+    {
+      "name": "cat-library: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "cat-library: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cat-library: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "cat-library: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "cat-library: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cat-library/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cat-library/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail: visible live motion",
+      "passed": true,
+      "detail": 13202
+    },
+    {
+      "name": "steam-night-mail: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "steam-night-mail: meaningful action changes scene",
+      "passed": true,
+      "detail": 58943
+    },
+    {
+      "name": "steam-night-mail: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "steam-night-mail: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "steam-night-mail: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "steam-night-mail: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "steam-night-mail: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "steam-night-mail/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "steam-night-mail/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery: visible live motion",
+      "passed": true,
+      "detail": 6258
+    },
+    {
+      "name": "von-neumann-nursery: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "von-neumann-nursery: meaningful action changes scene",
+      "passed": true,
+      "detail": 13321
+    },
+    {
+      "name": "von-neumann-nursery: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "von-neumann-nursery: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "von-neumann-nursery: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "von-neumann-nursery: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "von-neumann-nursery: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "von-neumann-nursery/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "von-neumann-nursery/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record: visible live motion",
+      "passed": true,
+      "detail": 1578
+    },
+    {
+      "name": "voyager-golden-record: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "voyager-golden-record: meaningful action changes scene",
+      "passed": true,
+      "detail": 6223
+    },
+    {
+      "name": "voyager-golden-record: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "voyager-golden-record: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "voyager-golden-record: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "voyager-golden-record: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "voyager-golden-record: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "voyager-golden-record/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "voyager-golden-record/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine: visible live motion",
+      "passed": true,
+      "detail": 14807
+    },
+    {
+      "name": "difference-engine: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "difference-engine: meaningful action changes scene",
+      "passed": true,
+      "detail": 20135
+    },
+    {
+      "name": "difference-engine: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "difference-engine: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "difference-engine: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "difference-engine: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "difference-engine: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "difference-engine/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "difference-engine/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay: visible live motion",
+      "passed": true,
+      "detail": 13007
+    },
+    {
+      "name": "eniac-patchbay: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "eniac-patchbay: meaningful action changes scene",
+      "passed": true,
+      "detail": 18074
+    },
+    {
+      "name": "eniac-patchbay: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "eniac-patchbay: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eniac-patchbay: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "eniac-patchbay: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "eniac-patchbay: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eniac-patchbay/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "eniac-patchbay/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila: visible live motion",
+      "passed": true,
+      "detail": 71063
+    },
+    {
+      "name": "berry-sisters-hava-nagila: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "berry-sisters-hava-nagila: meaningful action changes scene",
+      "passed": true,
+      "detail": 29525
+    },
+    {
+      "name": "berry-sisters-hava-nagila: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "berry-sisters-hava-nagila: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "berry-sisters-hava-nagila: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "berry-sisters-hava-nagila: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "berry-sisters-hava-nagila: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "berry-sisters-hava-nagila/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "berry-sisters-hava-nagila/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom: visible live motion",
+      "passed": true,
+      "detail": 3794
+    },
+    {
+      "name": "jacquard-loom: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "jacquard-loom: meaningful action changes scene",
+      "passed": true,
+      "detail": 145867
+    },
+    {
+      "name": "jacquard-loom: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "jacquard-loom: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "jacquard-loom: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "jacquard-loom: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "jacquard-loom: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "jacquard-loom/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "jacquard-loom/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census: visible live motion",
+      "passed": true,
+      "detail": 9654
+    },
+    {
+      "name": "tide-pool-census: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tide-pool-census: meaningful action changes scene",
+      "passed": true,
+      "detail": 11249
+    },
+    {
+      "name": "tide-pool-census: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "tide-pool-census: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tide-pool-census: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tide-pool-census: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "tide-pool-census: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tide-pool-census/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tide-pool-census/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange: visible live motion",
+      "passed": true,
+      "detail": 372
+    },
+    {
+      "name": "mycelium-exchange: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "mycelium-exchange: meaningful action changes scene",
+      "passed": true,
+      "detail": 475699
+    },
+    {
+      "name": "mycelium-exchange: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "mycelium-exchange: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mycelium-exchange: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "mycelium-exchange: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "mycelium-exchange: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mycelium-exchange/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook: visible live motion",
+      "passed": true,
+      "detail": 4651
+    },
+    {
+      "name": "bee-dance-fieldbook: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "bee-dance-fieldbook: meaningful action changes scene",
+      "passed": true,
+      "detail": 7764
+    },
+    {
+      "name": "bee-dance-fieldbook: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "bee-dance-fieldbook: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bee-dance-fieldbook: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "bee-dance-fieldbook: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "bee-dance-fieldbook: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bee-dance-fieldbook/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "bee-dance-fieldbook/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card: visible live motion",
+      "passed": true,
+      "detail": 2493
+    },
+    {
+      "name": "glider-flight-card: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "glider-flight-card: meaningful action changes scene",
+      "passed": true,
+      "detail": 13445
+    },
+    {
+      "name": "glider-flight-card: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "glider-flight-card: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "glider-flight-card: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "glider-flight-card: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "glider-flight-card: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "glider-flight-card/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glider-flight-card/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post: visible live motion",
+      "passed": true,
+      "detail": 412
+    },
+    {
+      "name": "pneumatic-post: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "pneumatic-post: meaningful action changes scene",
+      "passed": true,
+      "detail": 8626
+    },
+    {
+      "name": "pneumatic-post: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "pneumatic-post: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pneumatic-post: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "pneumatic-post: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "pneumatic-post: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pneumatic-post/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pneumatic-post/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony: visible live motion",
+      "passed": true,
+      "detail": 14977
+    },
+    {
+      "name": "tea-ceremony: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tea-ceremony: meaningful action changes scene",
+      "passed": true,
+      "detail": 78830
+    },
+    {
+      "name": "tea-ceremony: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "tea-ceremony: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tea-ceremony: reduced motion stays still",
+      "passed": false,
+      "detail": 21
+    },
+    {
+      "name": "tea-ceremony: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "tea-ceremony: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tea-ceremony/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "tea-ceremony/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger: visible live motion",
+      "passed": true,
+      "detail": 15436
+    },
+    {
+      "name": "glassblower-ledger: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "glassblower-ledger: meaningful action changes scene",
+      "passed": true,
+      "detail": 30859
+    },
+    {
+      "name": "glassblower-ledger: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "glassblower-ledger: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "glassblower-ledger: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "glassblower-ledger: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "glassblower-ledger: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "glassblower-ledger/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "glassblower-ledger/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet: visible live motion",
+      "passed": true,
+      "detail": 5068
+    },
+    {
+      "name": "apothecary-cabinet: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "apothecary-cabinet: meaningful action changes scene",
+      "passed": true,
+      "detail": 50500
+    },
+    {
+      "name": "apothecary-cabinet: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "apothecary-cabinet: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apothecary-cabinet: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "apothecary-cabinet: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "apothecary-cabinet: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apothecary-cabinet/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "apothecary-cabinet/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city: visible live motion",
+      "passed": true,
+      "detail": 18175
+    },
+    {
+      "name": "coral-city: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "coral-city: meaningful action changes scene",
+      "passed": true,
+      "detail": 225042
+    },
+    {
+      "name": "coral-city: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "coral-city: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "coral-city: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "coral-city: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "coral-city: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "coral-city/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "coral-city/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist: visible live motion",
+      "passed": true,
+      "detail": 3250
+    },
+    {
+      "name": "lunar-lander-checklist: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "lunar-lander-checklist: meaningful action changes scene",
+      "passed": true,
+      "detail": 6536
+    },
+    {
+      "name": "lunar-lander-checklist: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "lunar-lander-checklist: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lunar-lander-checklist: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "lunar-lander-checklist: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "lunar-lander-checklist: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lunar-lander-checklist/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lunar-lander-checklist/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport: visible live motion",
+      "passed": true,
+      "detail": 3220
+    },
+    {
+      "name": "migration-passport: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "migration-passport: meaningful action changes scene",
+      "passed": true,
+      "detail": 181097
+    },
+    {
+      "name": "migration-passport: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "migration-passport: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "migration-passport: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "migration-passport: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "migration-passport: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "migration-passport/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "migration-passport/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau: visible live motion",
+      "passed": true,
+      "detail": 3704
+    },
+    {
+      "name": "cipher-bureau: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "cipher-bureau: meaningful action changes scene",
+      "passed": true,
+      "detail": 14578
+    },
+    {
+      "name": "cipher-bureau: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "cipher-bureau: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cipher-bureau: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "cipher-bureau: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "cipher-bureau: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cipher-bureau/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "cipher-bureau/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival: visible live motion",
+      "passed": true,
+      "detail": 23388
+    },
+    {
+      "name": "kite-festival: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "kite-festival: meaningful action changes scene",
+      "passed": true,
+      "detail": 177977
+    },
+    {
+      "name": "kite-festival: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "kite-festival: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kite-festival: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "kite-festival: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "kite-festival: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kite-festival/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "kite-festival/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench: visible live motion",
+      "passed": true,
+      "detail": 47847
+    },
+    {
+      "name": "clockmakers-bench: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "clockmakers-bench: meaningful action changes scene",
+      "passed": true,
+      "detail": 98498
+    },
+    {
+      "name": "clockmakers-bench: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "clockmakers-bench: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clockmakers-bench: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "clockmakers-bench: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "clockmakers-bench: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clockmakers-bench/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "clockmakers-bench/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory: visible live motion",
+      "passed": true,
+      "detail": 27469
+    },
+    {
+      "name": "monsoon-observatory: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "monsoon-observatory: meaningful action changes scene",
+      "passed": true,
+      "detail": 107127
+    },
+    {
+      "name": "monsoon-observatory: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "monsoon-observatory: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "monsoon-observatory: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "monsoon-observatory: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "monsoon-observatory: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "monsoon-observatory/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "monsoon-observatory/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch: visible live motion",
+      "passed": true,
+      "detail": 5136
+    },
+    {
+      "name": "submarine-watch: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "submarine-watch: meaningful action changes scene",
+      "passed": true,
+      "detail": 61184
+    },
+    {
+      "name": "submarine-watch: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "submarine-watch: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "submarine-watch: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "submarine-watch: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "submarine-watch: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "submarine-watch/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "submarine-watch/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault: visible live motion",
+      "passed": true,
+      "detail": 8670
+    },
+    {
+      "name": "seed-vault: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "seed-vault: meaningful action changes scene",
+      "passed": true,
+      "detail": 59742
+    },
+    {
+      "name": "seed-vault: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "seed-vault: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed-vault: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "seed-vault: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "seed-vault: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed-vault/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "seed-vault/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln: visible live motion",
+      "passed": true,
+      "detail": 45326
+    },
+    {
+      "name": "pottery-kiln: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "pottery-kiln: meaningful action changes scene",
+      "passed": true,
+      "detail": 98264
+    },
+    {
+      "name": "pottery-kiln: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "pottery-kiln: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pottery-kiln: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "pottery-kiln: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "pottery-kiln: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pottery-kiln/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "pottery-kiln/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen: visible live motion",
+      "passed": true,
+      "detail": 1477
+    },
+    {
+      "name": "letterpress-specimen: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "letterpress-specimen: meaningful action changes scene",
+      "passed": true,
+      "detail": 97652
+    },
+    {
+      "name": "letterpress-specimen: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "letterpress-specimen: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "letterpress-specimen: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "letterpress-specimen: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "letterpress-specimen: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "letterpress-specimen/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "letterpress-specimen/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival: visible live motion",
+      "passed": true,
+      "detail": 52014
+    },
+    {
+      "name": "paper-lantern-festival: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "paper-lantern-festival: meaningful action changes scene",
+      "passed": true,
+      "detail": 300963
+    },
+    {
+      "name": "paper-lantern-festival: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "paper-lantern-festival: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "paper-lantern-festival: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "paper-lantern-festival: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "paper-lantern-festival: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "paper-lantern-festival/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "paper-lantern-festival/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory: visible live motion",
+      "passed": true,
+      "detail": 6927
+    },
+    {
+      "name": "soap-bubble-laboratory: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "soap-bubble-laboratory: meaningful action changes scene",
+      "passed": true,
+      "detail": 153986
+    },
+    {
+      "name": "soap-bubble-laboratory: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion stays still",
+      "passed": false,
+      "detail": 2
+    },
+    {
+      "name": "soap-bubble-laboratory: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "soap-bubble-laboratory: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "soap-bubble-laboratory/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "soap-bubble-laboratory/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook: visible live motion",
+      "passed": true,
+      "detail": 4144
+    },
+    {
+      "name": "weather-balloon-notebook: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "weather-balloon-notebook: meaningful action changes scene",
+      "passed": true,
+      "detail": 180902
+    },
+    {
+      "name": "weather-balloon-notebook: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "weather-balloon-notebook: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "weather-balloon-notebook: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "weather-balloon-notebook: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "weather-balloon-notebook: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "weather-balloon-notebook/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "weather-balloon-notebook/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "No external requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "finished": "2026-12-09T15:36:03.659947+00:00",
+  "failed": [
+    {
+      "name": "tea-ceremony: reduced motion stays still",
+      "passed": false,
+      "detail": 21
+    },
+    {
+      "name": "soap-bubble-laboratory: reduced motion stays still",
+      "passed": false,
+      "detail": 2
+    }
+  ],
+  "passed": 629
+}

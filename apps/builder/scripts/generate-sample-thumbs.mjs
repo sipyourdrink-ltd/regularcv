@@ -64,6 +64,7 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;backg
 </style>`;
 
 function groupForTemplate(tpl) {
+  if (tpl.vol === 5) return "Vol. 5";
   if (tpl.vol === 4 || String(tpl.id).startsWith("vol4-")) return "Vol. 4";
   if (tpl.vol === 3 || String(tpl.id).startsWith("vol3-")) return "Vol. 3";
   return "Static";
@@ -160,7 +161,7 @@ async function main() {
       `export interface SampleCarouselItem {\n` +
       `  id: string;\n` +
       `  name: string;\n` +
-      `  group: "Static" | "Vol. 3" | "Vol. 4";\n` +
+      `  group: "Static" | "Vol. 3" | "Vol. 4" | "Vol. 5";\n` +
       `  thumb: string;\n` +
       `  alt: string;\n` +
       `}\n\n` +

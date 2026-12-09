@@ -1,0 +1,188 @@
+{
+  "started": "2026-12-09T15:37:28.991304+00:00",
+  "identity": {
+    "baseSha": "c08aa2de7f58bce63db209d8692a811312a6c1de",
+    "dirty": "M README.md\n M apps/builder/scripts/generate-sample-thumbs.mjs\n M apps/builder/src/__tests__/sample-carousel.test.ts\n M apps/builder/src/sample-carousel-data.ts\n M docs/design/thirty-worlds.md\n M packages/templates/src/__tests__/static-layouts.test.ts\n M packages/templates/src/__tests__/templates.test.ts\n M packages/templates/src/__tests__/thirty-worlds.test.ts\n M packages/templates/src/document-renderer.ts\n M packages/templates/src/static/index.ts\n M packages/templates/src/static/layouts/thirty-worlds.ts\n?? packages/templates/src/static/layouts/worlds-a.ts\n?? packages/templates/src/static/layouts/worlds-b.ts\n?? packages/templates/src/static/layouts/worlds-c.ts\n?? packages/templates/src/static/layouts/worlds-core.ts",
+    "newCount": 30,
+    "catalogCount": 104
+  },
+  "cases": [
+    {
+      "id": "mycelium-exchange",
+      "label": "standard",
+      "height": 2068.3125,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "motionPixels": 378,
+      "pausePixels": 0,
+      "actionPixels": 436027,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "minimal",
+      "height": 1123,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "long",
+      "height": 4274.234375,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "id": "mycelium-exchange",
+      "label": "rtl",
+      "height": 1499.140625,
+      "scrollWidth": 1100,
+      "width": 1100,
+      "clippedTexts": [],
+      "state": "0",
+      "paused": "false",
+      "animations": 15,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "requests": [],
+  "checks": [
+    {
+      "name": "mycelium-exchange/standard: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/standard: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange: visible live motion",
+      "passed": true,
+      "detail": 378
+    },
+    {
+      "name": "mycelium-exchange: pause freezes motion",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "mycelium-exchange: meaningful action changes scene",
+      "passed": true,
+      "detail": 436027
+    },
+    {
+      "name": "mycelium-exchange: action cycle",
+      "passed": true,
+      "detail": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "mycelium-exchange: reduced motion starts paused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mycelium-exchange: reduced motion stays still",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "mycelium-exchange: mobile no horizontal scroll",
+      "passed": true,
+      "detail": {
+        "w": 390,
+        "s": 390
+      }
+    },
+    {
+      "name": "mycelium-exchange: print facts retained",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/standard: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/minimal: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/long: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/long: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange: long print final fact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mycelium-exchange/long: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: facts visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: no clipped factual text",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mycelium-exchange/rtl: no script errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "No external requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "finished": "2026-12-09T15:37:37.780321+00:00",
+  "failed": [],
+  "passed": 22
+}

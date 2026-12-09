@@ -1,0 +1,945 @@
+{
+  "baseline_sha": "b4c6093f583ce360fdc4a57404d1764e264574fe",
+  "source_sha256": {
+    "packages/templates/src/static/layouts/worlds-core.ts": "000ced15a7264da8f8c369b14871881996757583b96aa18121e2d7848f6aca88",
+    "packages/templates/src/static/layouts/worlds-a.ts": "87c35f9749d27aa8e06894a016c2a3623bcd6406add1e935d7ce884bb289af39",
+    "packages/templates/src/static/layouts/worlds-b.ts": "22669f1714e59f448c8d0fe831f47067127076556171688e4b4e056df2a0b6bd",
+    "packages/templates/src/static/layouts/worlds-c.ts": "94127532244ef966685f627a62471695fc02031f4328249e9a03317aedd531eb",
+    "packages/templates/src/static/layouts/thirty-worlds.ts": "e628dab1a3122899492a328129f09cf34ddd1856e2cc06ce8ae91347607ca0aa",
+    "packages/templates/src/document-renderer.ts": "371a02d73fb072f5f724886d1c91c22739a90b538d8a1ec1aca3a50d6d3c8bef",
+    "packages/templates/src/static/index.ts": "7b56cb64165fb580eaa52de0cf3a6d76abdc95458bfaa96f90b05c1f724bd836",
+    "packages/templates/src/index.ts": "e892b6d720047aa0856a13c3e77cd5a7096ae05dd36b2ba1ac4a47872664cc75",
+    "packages/templates/src/catalog.ts": "8bc703df0132a14afd3094e3702317194ef2667a13223e6e880e958d24dde168"
+  },
+  "legacy_checks": [
+    {
+      "id": "plain",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "6920e8bb3b234f3842ebebbd2edeba3b272fcb9a3e7e71f1e0429df89a9a259a"
+    },
+    {
+      "id": "plain",
+      "mode": "export",
+      "passed": true,
+      "sha256": "c6fc51898ca9d90cfa4fa2f6306ef5c4ef990d9002c95c149f80f117993b7c32"
+    },
+    {
+      "id": "vol3-d01-castle-3d",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "ad3386230f38e8bdadc2c0a7a652d2c5a94ed8d5c145db83a26c819d0fe527c3"
+    },
+    {
+      "id": "vol3-d01-castle-3d",
+      "mode": "export",
+      "passed": true,
+      "sha256": "ba547265fece9460d4a9afb4131aa14ab730d847a4e63e2bbba72e374da7fd40"
+    },
+    {
+      "id": "vol3-d02-acid-line",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "645f3416772d46f3520729aea3ce6090d168ab15616d02d7b461c75f14b79e18"
+    },
+    {
+      "id": "vol3-d02-acid-line",
+      "mode": "export",
+      "passed": true,
+      "sha256": "c56b81e6d2561eabe504bbe004830e0a839f6df796698345ae820ed3d2f3759e"
+    },
+    {
+      "id": "vol3-d03-suitcase",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "4a248516f5ef57baf8077491e1eaaee4804d790a67408e2ed5ffcdb59474cc04"
+    },
+    {
+      "id": "vol3-d03-suitcase",
+      "mode": "export",
+      "passed": true,
+      "sha256": "6a97a31c8531a241527f1c2b9259818de8c0c36cd3304d007c92cf036cb84e2a"
+    },
+    {
+      "id": "vol3-d04-sixty-minutes",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "3c988d28c12fac6433a4771759d53f6f0f7322f83fc871ea94701346ccb890d0"
+    },
+    {
+      "id": "vol3-d04-sixty-minutes",
+      "mode": "export",
+      "passed": true,
+      "sha256": "4bdb54885c4d953ef6aaea5966f40fb4828af96d0771f2df421695c53fcc9c80"
+    },
+    {
+      "id": "vol3-d05-cr717-receipt",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "23c4b06a42296b87e71192d80ff692c610652deb67b252268398ea69b69bd895"
+    },
+    {
+      "id": "vol3-d05-cr717-receipt",
+      "mode": "export",
+      "passed": true,
+      "sha256": "a91ad39441eafeca81a6bad6a77fb14fc170b277c196c68268e16b012fc95109"
+    },
+    {
+      "id": "vol3-d06-amber",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "50abb29c8e7f157218b77a23e536c3893d56d3231aae2a6a3169bec8d4a2b6cd"
+    },
+    {
+      "id": "vol3-d06-amber",
+      "mode": "export",
+      "passed": true,
+      "sha256": "ed39ca00b5b6fa30e184364ff0256af3be5acc8dbd00e4abc24f5c11728456e4"
+    },
+    {
+      "id": "vol3-d07-realms-of-replay",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8becd6cbabb64798ca414b4047d3f5d7f28ca38985a316f69648dfadc0907afc"
+    },
+    {
+      "id": "vol3-d07-realms-of-replay",
+      "mode": "export",
+      "passed": true,
+      "sha256": "282fe44fc6b4640f23cebab00b43c3927e95016784d7aa79a6f9314ee02b4dd6"
+    },
+    {
+      "id": "vol3-d08-governance-flyer",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "4e42ccd9741eb24193b6ee48f7d508498639ca6e64ae53fe2a792214a27ad018"
+    },
+    {
+      "id": "vol3-d08-governance-flyer",
+      "mode": "export",
+      "passed": true,
+      "sha256": "3fb9164c85e9ebc23868746aff82aa1a7b368eb4017b4a4bbb7bf1a50e766923"
+    },
+    {
+      "id": "vol3-d09-physarum",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "0f304fe85bf61ef727073ef48c6ff80e8a1b72f6620e657fd938dd4347c225bd"
+    },
+    {
+      "id": "vol3-d09-physarum",
+      "mode": "export",
+      "passed": true,
+      "sha256": "7065f3ae9ae401c5a6afcd296bc17033031331434cc8e7980961924e4b96353d"
+    },
+    {
+      "id": "vol3-d10-haunted-house",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8b7f547ebe88382297952e0679290cc8c79ff9c5ff9fdfe9faea448e2417c495"
+    },
+    {
+      "id": "vol3-d10-haunted-house",
+      "mode": "export",
+      "passed": true,
+      "sha256": "5a2f7328d26e4f7f5f9a8c4fa63ae11c60df19f27db09ceab00ee54b1b646d2e"
+    },
+    {
+      "id": "vol3-d11-karaoke-replay",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "d8e6d1aeaa1c875e39fff4f6962828284feaade8178497e7e3bc17469d676761"
+    },
+    {
+      "id": "vol3-d11-karaoke-replay",
+      "mode": "export",
+      "passed": true,
+      "sha256": "dad256b14e3525574d3a5879ba437208ba43eb1201c7b3c0a5b75cdf2c93f683"
+    },
+    {
+      "id": "vol3-d12-darkroom",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "f3162bc3f1da7487317c3418d830e903e55bdd70f488ab96b56b564b6497586d"
+    },
+    {
+      "id": "vol3-d12-darkroom",
+      "mode": "export",
+      "passed": true,
+      "sha256": "73de930fa309bc1f7fafe813874a40e20d9e59786b888505993454ec785b1553"
+    },
+    {
+      "id": "vol3-d13-last-merge",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c386323430445f00667e301b8077330a4dd7939dd6ae2ca7b3c20dc85e23177b"
+    },
+    {
+      "id": "vol3-d13-last-merge",
+      "mode": "export",
+      "passed": true,
+      "sha256": "1d8fb8fbc517273015e603f14a6d99454f296e98d7c76d9c758c674dc52124a3"
+    },
+    {
+      "id": "vol3-d14-tape-vhs",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8b8697bf69e1b9a5f4b961f7d168e5a39410df2ab1d47879b4a20448093baf09"
+    },
+    {
+      "id": "vol3-d14-tape-vhs",
+      "mode": "export",
+      "passed": true,
+      "sha256": "21f6e5c772183e1a67a9668c26b0c2489efdba86864d2695a96eb0cebb4827c4"
+    },
+    {
+      "id": "suprematism",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "26234511a833eb91f41b13634f8caad423ebcdc09f25c265a1587acf83dcdf19"
+    },
+    {
+      "id": "suprematism",
+      "mode": "export",
+      "passed": true,
+      "sha256": "6507391ba16234dd61ea5958ddbdc87bc122db3b0d680f9d45741702611ffe50"
+    },
+    {
+      "id": "magritte",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8e8369261cc24a507824169f239e5a2846cb6fc6fb80e700af8a135b353c5631"
+    },
+    {
+      "id": "magritte",
+      "mode": "export",
+      "passed": true,
+      "sha256": "55de6fe3666de90cd164207e164669cbd11baee5172f89cc29b708deb1c3650e"
+    },
+    {
+      "id": "kintsugi",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "62ab81ac4911afe9a2fc67a5acc5de14a8d7ac10bd1163d54d67bd2577dfc258"
+    },
+    {
+      "id": "kintsugi",
+      "mode": "export",
+      "passed": true,
+      "sha256": "790cd28dd056fec4b7e9f7d6b87a66d7922383d0a5f0631fddcf3678820297c3"
+    },
+    {
+      "id": "fm-rundown",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "1a39dfae6e2e41e614b23860468170935bb1f1149f6084e43fb824cdd864fef6"
+    },
+    {
+      "id": "fm-rundown",
+      "mode": "export",
+      "passed": true,
+      "sha256": "74b25eb1a0c738eca9bf1a8524a825e5158a2c5c64402513b0896785527327d1"
+    },
+    {
+      "id": "audit-chain",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "2f99670ab0e89fa0656344e04f3c6c0375c017c0c336792a0f4142b27fb20db5"
+    },
+    {
+      "id": "audit-chain",
+      "mode": "export",
+      "passed": true,
+      "sha256": "5e545167ed66a57ffe7cb901d31cee53ec6938228e0442fb322b7a3c27781b69"
+    },
+    {
+      "id": "metro-map",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "bfabc099bfc5825afa1e8de6c3eaff515930f87bcf0d1484677003c3714a0784"
+    },
+    {
+      "id": "metro-map",
+      "mode": "export",
+      "passed": true,
+      "sha256": "57c2b5770ba59b049bc28a5b94b31c209634e817e105f425375cfda10fcb92cf"
+    },
+    {
+      "id": "strata",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c30c8668c4470f01bc1c2538dc8e908efcd66992a333c8ce0a11892a2a2c4b59"
+    },
+    {
+      "id": "strata",
+      "mode": "export",
+      "passed": true,
+      "sha256": "522768f61041a5b26c4e6ff49c01a2c210ef91388ec5fba91a58a23c8c463dea"
+    },
+    {
+      "id": "winter-over",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "e88fe5835d67575f672a0f96239a3ca84cf61676bde4b1805af390aebe8902ff"
+    },
+    {
+      "id": "winter-over",
+      "mode": "export",
+      "passed": true,
+      "sha256": "4c256b049f7d8a58170cbd192f8ccecc8d761df32928e072b5c68688f51963f7"
+    },
+    {
+      "id": "racing-form",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "ae8c8631a0960a53a9f6f301adfc31b8f033e489897b6e576cd6be291d08d688"
+    },
+    {
+      "id": "racing-form",
+      "mode": "export",
+      "passed": true,
+      "sha256": "9499b2d188c6933d2ad53d7efb1f7b6157d5ec4aea542c849c552c66675d6ad7"
+    },
+    {
+      "id": "octopus-plate",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "4d6e8d0680c474401857e97c8a757a696210d8628d62dd23b691f2c85d5ea1f3"
+    },
+    {
+      "id": "octopus-plate",
+      "mode": "export",
+      "passed": true,
+      "sha256": "649197b9d45895d0342187c5fc8b96ef06a8eca3137329a19b308413e5e64fdb"
+    },
+    {
+      "id": "score-opus",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "7a7022a2c553c00b3caae55c5126f471db4a171b907c54c7b5204cde8b18dfb0"
+    },
+    {
+      "id": "score-opus",
+      "mode": "export",
+      "passed": true,
+      "sha256": "0006e091ef79cf255df3c115a44b623602fd93a7a3c599223b2233e00c1bc8bd"
+    },
+    {
+      "id": "package-insert",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "a09bbd3e5d855a8d89def65e324e966c7038454ae2ce6761c98c6735dbeaf0c9"
+    },
+    {
+      "id": "package-insert",
+      "mode": "export",
+      "passed": true,
+      "sha256": "12489d0991149a05bfa237b87b4f76b0851ef6c601b34152c700f9fea85749a7"
+    },
+    {
+      "id": "tractate",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "9a73aa7b609681100d3472b9bd049ae392dc999ab24dbae196c48b060106d5be"
+    },
+    {
+      "id": "tractate",
+      "mode": "export",
+      "passed": true,
+      "sha256": "1c077ff3e3f910836aae6b246005880dfb81644fe2610777c6cd90c98971beb8"
+    },
+    {
+      "id": "replay-journal-lp",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "95357ba24d7852dc31f636744be010b4972f64d4fcb96347885bc5afed343085"
+    },
+    {
+      "id": "replay-journal-lp",
+      "mode": "export",
+      "passed": true,
+      "sha256": "f7e6c79b962f71dba687f8c45a1cc823cb1cc75965bb8207a4c8b4c55035a1b6"
+    },
+    {
+      "id": "assembly-drawing",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "9bd598468aeb04a90c761b97d762b937b74730991faf3e1ddb0ac77dfea526ae"
+    },
+    {
+      "id": "assembly-drawing",
+      "mode": "export",
+      "passed": true,
+      "sha256": "232d3fc0e214b8123f305b906d639b1b7ffc34e648c49d5b358ffbec18f602f0"
+    },
+    {
+      "id": "uranographia",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c8ea2c6261ac44143b888758fc5b0a49696684d48d2ca7520bebe142909df9a9"
+    },
+    {
+      "id": "uranographia",
+      "mode": "export",
+      "passed": true,
+      "sha256": "9e3966c9eea6ff5ed1de8c46576c358b8416636ece56a7e75f7900d2919b1c3e"
+    },
+    {
+      "id": "cuneiform-tablet",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "70125b302a2f1d3a839e7529371acd6f836bb6b40443ce7fa67b9c220455df4a"
+    },
+    {
+      "id": "cuneiform-tablet",
+      "mode": "export",
+      "passed": true,
+      "sha256": "634af45eed1c743f076a4af72c3ea2b7fb52118c7bc6dfa751f1e9ccd2de647c"
+    },
+    {
+      "id": "opera-game",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "7bbdef4227007570de9c3bf79596966e2a84108cb33de569ef9de297f3e0fb43"
+    },
+    {
+      "id": "opera-game",
+      "mode": "export",
+      "passed": true,
+      "sha256": "6255f3f492fdb892d0d067925e0f6e40753a35b99a6a462568641ed01e593e16"
+    },
+    {
+      "id": "fenestra-rosa",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "1ec54c36141c5607c0c6e7a4331097aeedacdbcb3b7defc89558652bee829ebd"
+    },
+    {
+      "id": "fenestra-rosa",
+      "mode": "export",
+      "passed": true,
+      "sha256": "1ef64fcc0b845cb99831896710f8da5d08d22e705d6c6df533e9542a1c6964cb"
+    },
+    {
+      "id": "bayeux-embroidery",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "995038967d32c16068a299eef1c13ef8c3c20710cb0fe3784811231df76ce7a2"
+    },
+    {
+      "id": "bayeux-embroidery",
+      "mode": "export",
+      "passed": true,
+      "sha256": "53dbef9696ebe280cb247b80f49d903ff403f0d41100ed8aa4f7b11e89a966c4"
+    },
+    {
+      "id": "scattering-amplitude",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "4407f4060fde71f88cde0c1cc1ce989b66553adf39fec4b62e0cea99fb007006"
+    },
+    {
+      "id": "scattering-amplitude",
+      "mode": "export",
+      "passed": true,
+      "sha256": "c647bab50773d7b58e1cc9da0adb43be79fc547a4f1d1d0376bc61461150fceb"
+    },
+    {
+      "id": "genome-browser",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "0c413cabb70f841dc86237380875b567ce2a2413e50a242f8308f3019849f312"
+    },
+    {
+      "id": "genome-browser",
+      "mode": "export",
+      "passed": true,
+      "sha256": "65fcfc3a98a1414df79407a316f1f59d54005962de7322b279676977a74f5c81"
+    },
+    {
+      "id": "magnum-opus",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "cce1a1c65ab68f497137562af3e383a686b6b9c7bdc1cd1ed589f3782835c9df"
+    },
+    {
+      "id": "magnum-opus",
+      "mode": "export",
+      "passed": true,
+      "sha256": "21e2d7dcec347f0185b64df5504289255441011758b209a0c774ced7dc67d35f"
+    },
+    {
+      "id": "career-criss-cross",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "4d9708c3718394b191a0d693634383ba5c1d7d88b5743d0280beddde06991d44"
+    },
+    {
+      "id": "career-criss-cross",
+      "mode": "export",
+      "passed": true,
+      "sha256": "7cea630ff94fdf9e7ddf515833f17b1b462b826e9385dd8c5dbd2cbe7089a296"
+    },
+    {
+      "id": "holiday-poo",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "dad0463a755df402b9f7919df22f705592d658c1f1c5e5580ccf91378c3ddb88"
+    },
+    {
+      "id": "holiday-poo",
+      "mode": "export",
+      "passed": true,
+      "sha256": "2ddee716532f81b91252792f6f0b1ef478c1dd8194f30dd72f2544a389893b2d"
+    },
+    {
+      "id": "bolero-march",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c572cab6fd6a00f7fbf77aaf48a4e37d62b502e049599dbc2d8b670ce914fe90"
+    },
+    {
+      "id": "bolero-march",
+      "mode": "export",
+      "passed": true,
+      "sha256": "f1c6641cbdd5cdd1b4d3e0ad4a0276db5ac0b025b071b555475c96a0b419deb0"
+    },
+    {
+      "id": "desktop-128k",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "ef27309fb6cdc43002854a9a2655ff532c62d90dbd38517de1ed37b94ddd8bdc"
+    },
+    {
+      "id": "desktop-128k",
+      "mode": "export",
+      "passed": true,
+      "sha256": "af0aedc85d635376e5e5cd9c7e67d3bc529d317da1ddddfe674dfe9fd91543ba"
+    },
+    {
+      "id": "metamorphosis",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "cc2ce3bd72196986522aa405cfd461a1aba2094f3b88d50ea76ad972aee0cf25"
+    },
+    {
+      "id": "metamorphosis",
+      "mode": "export",
+      "passed": true,
+      "sha256": "ea5570683684c11b3afb86613fe05eb04fffe5dd650e3e80820179cf2681c9b8"
+    },
+    {
+      "id": "how-to-hire",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "7d1145fe12773e59d50e92ab0f3a61d3d26d5f3a5377f485748242a27b37c7e8"
+    },
+    {
+      "id": "how-to-hire",
+      "mode": "export",
+      "passed": true,
+      "sha256": "1c9b361f8095e77261bccc77a0ee4d4eabf94264c58f27806bbf55e76a2d47d8"
+    },
+    {
+      "id": "vol4-d15-numbers-station",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c8d81f948b9fb56d3649bb5b18c0898c17ddfc58b52e2066b1d0e7bcfeb90b80"
+    },
+    {
+      "id": "vol4-d15-numbers-station",
+      "mode": "export",
+      "passed": true,
+      "sha256": "5c759242a87bf04894df1c2cf813806fa6cc8abcaf4ba8a72fa869ef1c1374bc"
+    },
+    {
+      "id": "vol4-d16-red-string",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "fef8f9d40290ebae4c259ef88e736a2b431ecf61e2b927e05f8e842204b819c4"
+    },
+    {
+      "id": "vol4-d16-red-string",
+      "mode": "export",
+      "passed": true,
+      "sha256": "967ff93f03d5998250075654419350d385003a2459a43bce045cdaf802414b82"
+    },
+    {
+      "id": "vol4-d17-off-beat-45",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8299cd239fb82420e1bee5b1a093f7b104788112c60a21fb9f8ff04df4aac315"
+    },
+    {
+      "id": "vol4-d17-off-beat-45",
+      "mode": "export",
+      "passed": true,
+      "sha256": "4e778e6b73634106c6c8e18c0a03a2933ce7b603e2c680d98dccf0d0448469a6"
+    },
+    {
+      "id": "vol4-d18-eight-slices",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "e81d515b332b4d4ad3912c5bb92655337bb7f572cf98a1a3ff4962916e445252"
+    },
+    {
+      "id": "vol4-d18-eight-slices",
+      "mode": "export",
+      "passed": true,
+      "sha256": "56aae203296fdcb666dad0e506ad64a6953dd6be4cb5d3d23e5e5e5c17f4e246"
+    },
+    {
+      "id": "vol4-d19-correctly-phrased",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "a74d77a17a4257229ed882695e5ae68b1fdc92238e8016be75082c4121de7fe0"
+    },
+    {
+      "id": "vol4-d19-correctly-phrased",
+      "mode": "export",
+      "passed": true,
+      "sha256": "1690e47974dfc95adb4eaf8b3a87eb88b53fd9fff8fd764fa4b4caff6fd5c294"
+    },
+    {
+      "id": "vol4-d20-ransom-note",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "ea82179e53b2b812b5aef048e8c67630785c73baf2afe3262c0a5ab32e3fd898"
+    },
+    {
+      "id": "vol4-d20-ransom-note",
+      "mode": "export",
+      "passed": true,
+      "sha256": "d2b22c1cb5de5275da5b7423bea70c2c161b57cddadff914e39844e35329ecba"
+    },
+    {
+      "id": "vol4-d21-examine-candidate",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "968b6c877a012b6a41bcd8a9eeae4e77e99f39539800c5b07e54e780a66b0905"
+    },
+    {
+      "id": "vol4-d21-examine-candidate",
+      "mode": "export",
+      "passed": true,
+      "sha256": "4233979a82e506d0636830d40b81fb0a9dd2c640493d459ea2b32cb9f4ff8863"
+    },
+    {
+      "id": "vol4-d22-the-plan",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "db574ea95ff428b6b09da3ffa1d5bfa727577e062be3cfcf22fe74f980b4eff0"
+    },
+    {
+      "id": "vol4-d22-the-plan",
+      "mode": "export",
+      "passed": true,
+      "sha256": "d648f53fcbd161242a1e594a8232916b333bc7bb6676252f268e3fea3d4724c8"
+    },
+    {
+      "id": "vol4-d23-do-not-look-away",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "0f4036c0ddf0a7ca9ea3c7cb9132a47eee10ec96df27498e8439458b327440dd"
+    },
+    {
+      "id": "vol4-d23-do-not-look-away",
+      "mode": "export",
+      "passed": true,
+      "sha256": "aeb9f28fb33d08e0e842623b95af283d0448e2d7b330e248e6eb11d2f86421ff"
+    },
+    {
+      "id": "vol4-d24-late-final",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "3efe4fd9b2f098280c02399c240c3542860ee929692ddefd32e64129e6265e64"
+    },
+    {
+      "id": "vol4-d24-late-final",
+      "mode": "export",
+      "passed": true,
+      "sha256": "0bde828de0e60c208fc6b351beac966548c005b2fc18d82e97a9529fca1d0780"
+    },
+    {
+      "id": "vol4-d25-page-100",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "fbfa89cda181ca3f2719395cb092ddec3f7e12a23e8bcfb51a6b13c8279f3bc8"
+    },
+    {
+      "id": "vol4-d25-page-100",
+      "mode": "export",
+      "passed": true,
+      "sha256": "55869c8d1ea6cc9cd1323cbbe3aae4cedf79019dff0acad57073ab67defe7fe1"
+    },
+    {
+      "id": "vol4-d26-ship-of-specialists",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "c52e2a396cb3e7851ab885208574b4b289d281c3f8d24ed78c0b5bcbb4ec6e4e"
+    },
+    {
+      "id": "vol4-d26-ship-of-specialists",
+      "mode": "export",
+      "passed": true,
+      "sha256": "b7a669fa2c1315fabfdcee68cf837dd123efe846fe101003cc3124ca9e5a88f8"
+    },
+    {
+      "id": "vol4-d27-anything-starting-with",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "75447be847c08789c7405984f8a86b23ce970e41d435cb4f780312780bbf40c3"
+    },
+    {
+      "id": "vol4-d27-anything-starting-with",
+      "mode": "export",
+      "passed": true,
+      "sha256": "d11ad6ad498d69a44ea1ea7433b625e823ca5fe0ed7d5501c9e9ba5cdd5ff83c"
+    },
+    {
+      "id": "vol4-d28-version-clash",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "858792cb0f4e76b9d0ddee6d6eec9679cdf5055aad86209f93b747ce6d8d31bf"
+    },
+    {
+      "id": "vol4-d28-version-clash",
+      "mode": "export",
+      "passed": true,
+      "sha256": "8d607925e5259d43b470c6339ad231b7d3912ca760517067522aa4b12888e085"
+    },
+    {
+      "id": "vol4-d29-bracket-160",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "af8a46c8f51028f0f66f671b5ddd7e2ad687bd687a6c39222d571c10d6b8188f"
+    },
+    {
+      "id": "vol4-d29-bracket-160",
+      "mode": "export",
+      "passed": true,
+      "sha256": "e7b74df9fb3ca287d1c13cbce3816982e77c2cbed5166894289c496d427ec39d"
+    },
+    {
+      "id": "vol4-d30-battle-menu",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "d60b99448171c7f33878d88729ca34bfe80ef3ab08935d866b941fc732f0b4fb"
+    },
+    {
+      "id": "vol4-d30-battle-menu",
+      "mode": "export",
+      "passed": true,
+      "sha256": "d3e7913c03488818081fd38e05d21cf6ff2b9215ce499bd697e3778aff9a53f6"
+    },
+    {
+      "id": "vol4-d31-court-doors",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "68f863c3de1599b39be654f6bc70f56607a218a5540d484504492ff0716690ed"
+    },
+    {
+      "id": "vol4-d31-court-doors",
+      "mode": "export",
+      "passed": true,
+      "sha256": "8ee31b83c10585aed53d40a08edc4450e5af2be2e5a6c9e41ed130f311384d29"
+    },
+    {
+      "id": "vol4-d32-sample-names",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "1f014a4bfa2e8c05bdd44ec6afd8312251d9d8e567df3617a677c79520a50906"
+    },
+    {
+      "id": "vol4-d32-sample-names",
+      "mode": "export",
+      "passed": true,
+      "sha256": "52269328b84d615ce4422fd9b1a6441bb7a504d00c78733385bcfd05c6995419"
+    },
+    {
+      "id": "vol4-d33-event-scores",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "30daf35b9c72fadf7144ce6dfbd3cc19186ea54fa63f2c7f67bde0b21e33c9bf"
+    },
+    {
+      "id": "vol4-d33-event-scores",
+      "mode": "export",
+      "passed": true,
+      "sha256": "21d0365922a9004529d52ded83be27ae9aa65845b330be340b5bf272612a560e"
+    },
+    {
+      "id": "vol4-d34-rectified-edition",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "482c4753b607c296f525f84aa55f585a2375175cd5e24019985b11b3ff594946"
+    },
+    {
+      "id": "vol4-d34-rectified-edition",
+      "mode": "export",
+      "passed": true,
+      "sha256": "329504f5558ac261d070961681971fe8607b1f7a90ab1ff4c8d4e876ccebe9af"
+    },
+    {
+      "id": "vol4-d35-mirror-ocean",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "8f9cc86c2d22c10c812f80b17c0a9953e9a7861d0f4c149a3aee0504bc395c0a"
+    },
+    {
+      "id": "vol4-d35-mirror-ocean",
+      "mode": "export",
+      "passed": true,
+      "sha256": "5eb7f1a381e2a458fcad840696ac5c616da11104ebf66b28421984160edb2faf"
+    },
+    {
+      "id": "vol4-d36-milk-bar-menu",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "095b3ac498049bb487f62d31669a48a3255334e5606609a40823f2bc7fb3c4e4"
+    },
+    {
+      "id": "vol4-d36-milk-bar-menu",
+      "mode": "export",
+      "passed": true,
+      "sha256": "b371b0adc6a102a64e7bcf59fad465130d631c62e131f6eb278b055a63a6ccd1"
+    },
+    {
+      "id": "vol4-d37-footwork-circle",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "e09ed51df78e6101207dcf68622590a4faab0dbdbe42bbc7e5658bc5ac8fd56e"
+    },
+    {
+      "id": "vol4-d37-footwork-circle",
+      "mode": "export",
+      "passed": true,
+      "sha256": "2147fb7d58a2a4e1232eaafda7514340f13a1a4d62cef3b886012c588875b486"
+    },
+    {
+      "id": "vol4-d38-j-card",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "06df526d4272779ccebb54d284e832b2bfd226d326f1a1b7dc3a86bec9f4f5c6"
+    },
+    {
+      "id": "vol4-d38-j-card",
+      "mode": "export",
+      "passed": true,
+      "sha256": "99fe5289b0a15c5c3527f4983a63d99e7929368d7da42fe85119cee300e1fdeb"
+    },
+    {
+      "id": "vol4-d39-call-now",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "33466e400850539887a999ca25a3a1509d0368ed15d37afbe7ac47368508ef27"
+    },
+    {
+      "id": "vol4-d39-call-now",
+      "mode": "export",
+      "passed": true,
+      "sha256": "cc660d1b63393436065c19fd8e0d9dd9f925e92ddef7a6e26849bda4f2e5599c"
+    },
+    {
+      "id": "vol4-d40-released-in-part",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "dbe37a73d3f2fcdc95051ca79436858f59e8e377d10d582e7eda7c5d328e68dd"
+    },
+    {
+      "id": "vol4-d40-released-in-part",
+      "mode": "export",
+      "passed": true,
+      "sha256": "371c7aa16d38070b6882d53ea0175c536459bb44f120e05af9381147cc0dafa5"
+    },
+    {
+      "id": "vol4-d41-nuts-and-ribbons",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "2dbc0b7441ad40645d78057b186280c15b9b8ac78aa05a423899620b86ead7c6"
+    },
+    {
+      "id": "vol4-d41-nuts-and-ribbons",
+      "mode": "export",
+      "passed": true,
+      "sha256": "e90b0b9fb49ac3f5817bdb6fbd7f796fc92195b16ca917dd306c675c0de55bbf"
+    },
+    {
+      "id": "vol4-d42-crowded-cabin",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "588294fbaff72c4c031b8982432dc7a804d56e863a87d4f1ea950edd637248d0"
+    },
+    {
+      "id": "vol4-d42-crowded-cabin",
+      "mode": "export",
+      "passed": true,
+      "sha256": "06e12c38288043ccc6c8dbc7d3b59411971e3cced6d3775fd4a26584ffa796ec"
+    },
+    {
+      "id": "vol4-d43-concrete-tape",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "0e9b03fb94142e79ac5e6332f028b9eb067a20c90d514f8783da3235f029a910"
+    },
+    {
+      "id": "vol4-d43-concrete-tape",
+      "mode": "export",
+      "passed": true,
+      "sha256": "7b5a29c89b29ad90a22dbbd740bd02137d82498c8805118aa6f1681fcc8ee068"
+    },
+    {
+      "id": "vol4-d44-move-list",
+      "mode": "preview",
+      "passed": true,
+      "sha256": "a4144d2acbf7b0f5588b5df98c92c36793974ab4eb90867527632c3c636ea5ba"
+    },
+    {
+      "id": "vol4-d44-move-list",
+      "mode": "export",
+      "passed": true,
+      "sha256": "48d06915e425ff9c2b63e70d784d63e0223ff6c45b0bc77c249114294aa8e50c"
+    }
+  ],
+  "legacy_passed": 148,
+  "fixture": "SAMPLE_SYNTHETIC_CV",
+  "seed": 35830,
+  "html_binding": "current.json: html_sha256 contains 120 output hashes matched against the current source",
+  "execution_host_clock": "2026-12-09T15:45:38.813Z",
+  "assets": {
+    "docs/demos/thirty-worlds.html": {
+      "bytes": 993351,
+      "sha256": "b3d9d49731f43a7ce33a4c52c536b0b2ce6cd713ed52968f58be6dcc26984208"
+    },
+    "docs/assets/thirty-worlds-motion.gif": {
+      "bytes": 506416,
+      "sha256": "99387ae4287b8b9f51814ac3345a07d7c8157d05af32f12591750007a57de745"
+    },
+    "docs/assets/thirty-worlds-contact-sheet.webp": {
+      "bytes": 956262,
+      "sha256": "83afc388600786aef8bfb791e9d3cadccd2bf29c124abc6abddb22bd6c13b3f7"
+    }
+  },
+  "thumbnail_budget": {
+    "count": 104,
+    "total_bytes": 2865688,
+    "limit_bytes": 2867200,
+    "new_quality": 72,
+    "dimensions": [
+      420,
+      594
+    ]
+  },
+  "local_validation": {
+    "unit_tests": {
+      "passed": 166,
+      "failed": 0,
+      "files": 8
+    },
+    "typecheck": "PASS",
+    "build": "PASS",
+    "design_lock": "PASS:5 pinned artifacts,0 emoji",
+    "git_diff_check": "PASS",
+    "known_build_advisory": "Existing PDF chunk exceeds500kB; no new dependency or code-splitting change."
+  }
+}

@@ -57,7 +57,8 @@ export function renderDocumentHtml(
     ? `<div id="aj-wm" aria-hidden="true"></div><div id="aj-wm-tag" aria-hidden="true">PREVIEW &middot; regularcv.com</div>`
     : "";
 
-  if (template.kind === "animated") {
+  // Vol. 5 scenes own their scoped HTML/CSS controller; Vol. 3 needs the legacy canvas harness.
+  if (template.kind === "animated" && template.vol !== 5) {
     const vol3CV = cvViewToVol3CV(effectiveView);
     // Patch vol3 harness: strip external Google Fonts completely (SEC-7) & author comment, single-page mode, deterministic seed
     let headBefore = VOL3_HEAD_BEFORE_CV
