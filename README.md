@@ -187,3 +187,7 @@ Test secret keys report `example.com` as the hostname and no action. The Worker 
 [Apache-2.0](LICENSE)
 
 Author: [Alex Chernysh](https://github.com/chernistry)
+
+## Page metadata
+
+[Refresh and verify the committed page metadata snapshot](docs/seo-snapshot.md).

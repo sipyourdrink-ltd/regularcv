@@ -17,8 +17,9 @@
     "build": "npm run build:ui",
     "sync:seo": "SYNC_SEO=1 node scripts/sync-seo.mjs",
     "dev": "wrangler dev",
-    "test": "vitest run",
-    "typecheck": "tsc -p packages/schema/tsconfig.json && tsc -p packages/importers/tsconfig.json && tsc -p packages/templates/tsconfig.json && tsc -p worker/tsconfig.json && tsc -p apps/builder/tsconfig.json"
+    "test": "node --test scripts/sync-seo.test.mjs && vitest run",
+    "typecheck": "tsc -p packages/schema/tsconfig.json && tsc -p packages/importers/tsconfig.json && tsc -p packages/templates/tsconfig.json && tsc -p worker/tsconfig.json && tsc -p apps/builder/tsconfig.json",
+    "check:seo": "node scripts/sync-seo.mjs --check"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261203.1",
