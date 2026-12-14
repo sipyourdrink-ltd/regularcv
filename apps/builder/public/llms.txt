@@ -2,12 +2,12 @@
 
 > A builder for even more boring CVs.
 
-regularcv.com is a free, Apache-2.0 browser-first CV builder focused on clean typography, strict ATS readability, and local privacy. Drafts remain in local browser storage with deterministic PDF export, structured layout presets, and zero account registration.
+RegularCV is an Apache-2.0 browser-first CV builder. Editing remains in the browser. Requested previews are rendered in memory; requesting a download link stores the draft temporarily for up to 24 hours. Downloaded HTML can be printed to PDF locally.
 
 ## Key Capabilities & Surfaces
 
-- 100% browser-local editing with zero server-side resume storage and zero tracking scripts
-- Curated editorial and classic single-column/two-column print-accurate templates
+- Browser-local editing without tracking scripts; requesting a preview or download link sends the draft to the service
+- Editorial, classic and creative layout presets; Plain CV is recommended for job applications
 - Public template metadata endpoint at https://regularcv.com/api/templates
 - Open-source Apache-2.0 repository at https://github.com/sipyourdrink-ltd/regularcv
 
