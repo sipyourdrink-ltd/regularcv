@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   node:
-    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
+    uses: sipyourdrink-ltd/ci/.github/workflows/node-ci.yml@3ec8568a48f15cb45339cd373da500fdc8b2e6d6 # v1.5
     with:
       scripts: "typecheck test build"
 
