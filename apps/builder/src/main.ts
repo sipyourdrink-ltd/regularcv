@@ -18,6 +18,8 @@ const PATEFONA_STREAMS = {
 } as const;
 let patefonaAudio: HTMLAudioElement | null = null;
 let patefonaPlaying = false;
+let patefonaPending = false;
+let patefonaPlaybackGeneration = 0;
 let patefonaMount: "valve" | "clean" = "valve";
 
 function patefonaLabelHtml(): string {
@@ -43,12 +45,17 @@ function ensurePatefonaAudio(): HTMLAudioElement {
     patefonaAudio = new Audio();
     patefonaAudio.preload = "none";
     patefonaAudio.addEventListener("pause", () => {
-      if (patefonaPlaying) {
+      if (patefonaAudio?.paused && (patefonaPlaying || patefonaPending)) {
+        patefonaPlaybackGeneration++;
+        patefonaPending = false;
         patefonaPlaying = false;
         syncPatefonaStripUi();
       }
     });
     patefonaAudio.addEventListener("error", () => {
+      if (!patefonaAudio?.error) return;
+      patefonaPlaybackGeneration++;
+      patefonaPending = false;
       patefonaPlaying = false;
       syncPatefonaStripUi();
     });
@@ -57,6 +64,8 @@ function ensurePatefonaAudio(): HTMLAudioElement {
 }
 
 function stopPatefona(): void {
+  patefonaPlaybackGeneration++;
+  patefonaPending = false;
   patefonaPlaying = false;
   if (patefonaAudio) {
     patefonaAudio.pause();
@@ -68,13 +77,19 @@ function stopPatefona(): void {
 
 async function startPatefona(mount: "valve" | "clean"): Promise<void> {
   const el = ensurePatefonaAudio();
+  const generation = ++patefonaPlaybackGeneration;
+  patefonaPending = true;
   el.src = `${PATEFONA_STREAMS[mount]}?t=${Date.now()}`;
+  syncPatefonaStripUi();
   try {
     await el.play();
+    if (generation !== patefonaPlaybackGeneration) return;
     patefonaPlaying = true;
   } catch {
+    if (generation !== patefonaPlaybackGeneration) return;
     patefonaPlaying = false;
   }
+  patefonaPending = false;
   syncPatefonaStripUi();
 }
 
@@ -260,7 +275,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
       const next = b.dataset.patefonaMount as "valve" | "clean";
       if (next === patefonaMount) return;
       patefonaMount = next;
-      if (patefonaPlaying) {
+      if (patefonaPlaying || patefonaPending) {
         void startPatefona(next);
       } else {
         syncPatefonaStripUi();
