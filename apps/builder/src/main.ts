@@ -167,7 +167,7 @@ function navigate(route: AppState["route"], step?: Step): void {
   void render();
 }
 
-async function render(): Promise<void> {
+async function render(focus?: "step" | "save"): Promise<void> {
   if (cleanupView) {
     cleanupView();
     cleanupView = null;
@@ -243,7 +243,7 @@ async function render(): Promise<void> {
     b.addEventListener("click", () => {
       state.flash = null;
       state.step = b.dataset.step as Step;
-      void render();
+      void render("step");
     });
   });
 
@@ -338,7 +338,7 @@ async function render(): Promise<void> {
         state.hasImported = true;
         state.flash = { kind: "ok", text: `Imported from ${label}. Review facts below or jump straight to layouts.` };
         state.step = "edit";
-        void render();
+        void render("step");
       },
     });
   } else if (state.step === "edit") {
@@ -350,10 +350,10 @@ async function render(): Promise<void> {
         try {
           localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.view));
           state.flash = { kind: "ok", text: "Draft saved in your browser's localStorage (stays on this device)." };
-          void render();
+          void render("save");
         } catch {
           state.flash = { kind: "err", text: "Could not write to localStorage." };
-          void render();
+          void render("save");
         }
       },
       async onForgetAll() {
@@ -368,7 +368,7 @@ async function render(): Promise<void> {
       onNext() {
         state.flash = null;
         state.step = "gallery";
-        void render();
+        void render("step");
       },
     });
   } else if (state.step === "gallery") {
@@ -404,7 +404,7 @@ async function render(): Promise<void> {
         onRequestDownload() {
           state.flash = null;
           state.step = "export";
-          void render();
+          void render("step");
         },
       },
     );
@@ -426,7 +426,7 @@ async function render(): Promise<void> {
       onBackToGallery() {
         state.flash = null;
         state.step = "gallery";
-        void render();
+        void render("step");
       },
       onForgotten() {
         state.flash = { kind: "ok", text: "Draft and session forgotten." };
@@ -435,6 +435,13 @@ async function render(): Promise<void> {
       },
     });
   }
+
+  // Only explicit actions request focus. A late render must not take it from
+  // a control the user reached, or from the gallery's own focus restoration.
+  if (!focus || !bodyHost.isConnected || document.activeElement !== document.body) return;
+  const target = bodyHost.querySelector<HTMLElement>(focus === "save" ? "#aj-save-local" : "h1, h2");
+  if (focus === "step") target?.setAttribute("tabindex", "-1");
+  target?.focus();
 }
 
 window.addEventListener("popstate", () => {
