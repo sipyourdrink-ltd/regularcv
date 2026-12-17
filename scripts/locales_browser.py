@@ -72,6 +72,13 @@ try:
      audit(page,engine,width,locale,'import')
      assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://regularcv.com'+path
      assert page.locator('link[rel="alternate"][hreflang]').count()==5
+     labels=json.loads((ROOT/('apps/builder/src/locales/'+locale+'.json')).read_text())
+     valve=page.locator('[data-patefona-mount="valve"]');clean=page.locator('[data-patefona-mount="clean"]')
+     assert valve.inner_text()==labels['Valve'] and clean.inner_text()==labels['Clean']
+     assert labels['1926 Valve'] in page.locator('#aj-patefona-play').inner_text()
+     clean.click();assert clean.get_attribute('aria-pressed')=='true'
+     assert labels['Clean'] in page.locator('#aj-patefona-play').inner_text()
+     valve.click();assert valve.get_attribute('aria-pressed')=='true'
      if locale!='en':assert page.locator('.language-notice').is_visible()
      page.locator('#aj-parse-text').click();assert page.locator('[role="alert"]').is_visible()
      sentinel='Choose layout {0} & 私密 / अपूर्ण черновик'
@@ -111,7 +118,9 @@ try:
      page.locator('.top-nav [data-route="/privacy"]').click()
      page.wait_for_function('document.documentElement.lang==="en"')
      assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://regularcv.com/privacy'
+     assert page.locator('link[rel="alternate"][hreflang]').count()==0
      page.go_back();ready(page,locale);page.locator('#aj-link-form').wait_for()
+     assert page.locator('link[rel="alternate"][hreflang]').count()==5
      assert not errors,errors
      if width==360:page.screenshot(path=str(OUT/(engine+'-'+locale+'-export.png')),full_page=True)
      results.append(dict(engine=engine,width=width,locale=locale,status='PASS'));print(engine,width,locale,'PASS',flush=True);context.close()

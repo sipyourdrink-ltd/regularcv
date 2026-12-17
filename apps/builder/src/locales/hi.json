@@ -202,5 +202,8 @@
   "Avoid self-assigned star ratings (\"{0}\").": "खुद को स्टार रेटिंग देने से बचें (“{0}”)।",
   "Protected or private attribute detected (\"{0}\") — omit age, DOB, family, nationality, or home address.": "संरक्षित या निजी जानकारी मिली (“{0}”) — उम्र, जन्मतिथि, परिवार, राष्ट्रीयता या घर का पता हटाएँ।",
   "Leave employer blank (org: null) rather than filling \"{0}\".": "“{0}” भरने के बजाय नियोक्ता खाली रखें (org: null)।",
-  "Could not import. Technical details (EN): {0}": "आयात नहीं हो सका। तकनीकी विवरण (अंग्रेज़ी): {0}"
+  "Could not import. Technical details (EN): {0}": "आयात नहीं हो सका। तकनीकी विवरण (अंग्रेज़ी): {0}",
+  "Valve": "वाल्व",
+  "Clean": "साफ़ ध्वनि",
+  "1926 Valve": "1926 वाल्व"
 }

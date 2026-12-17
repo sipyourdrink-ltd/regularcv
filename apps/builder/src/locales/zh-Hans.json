@@ -202,5 +202,8 @@
   "Avoid self-assigned star ratings (\"{0}\").": "请避免自行给出星级评分（“{0}”）。",
   "Protected or private attribute detected (\"{0}\") — omit age, DOB, family, nationality, or home address.": "发现受保护或私人信息（“{0}”），请删除年龄、出生日期、家庭情况、国籍或家庭住址。",
   "Leave employer blank (org: null) rather than filling \"{0}\".": "请将雇主留空（org: null），不要填入“{0}”。",
-  "Could not import. Technical details (EN): {0}": "无法导入。技术详情（英文）：{0}"
+  "Could not import. Technical details (EN): {0}": "无法导入。技术详情（英文）：{0}",
+  "Valve": "电子管",
+  "Clean": "原声",
+  "1926 Valve": "1926 电子管"
 }

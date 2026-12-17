@@ -26,7 +26,7 @@ let patefonaMount: "valve" | "clean" = "valve";
 function patefonaLabelHtml(): string {
   return patefonaPlaying
     ? ui`[ ${sydIconSvg("pause-fill", 11)} Pause · Patefona ]`
-    : ui`[ ${sydIconSvg("play-fill", 11)} Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`;
+    : ui`[ ${sydIconSvg("play-fill", 11)} Patefona · ${patefonaMount === "valve" ? translate("1926 Valve") : translate("Clean")} ]`;
 }
 
 function syncPatefonaStripUi(): void {

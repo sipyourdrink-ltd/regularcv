@@ -4,7 +4,7 @@ export const normalizeMessage = (value: string): string => value.replace(/&(?:am
 export const escapeUi = (value: string): string => value.replace(/[&<>"']/g,
   token => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[token]!);
 const hasWords = (value: string): boolean => /[A-Za-z]{2}/.test(value.replace(/\{(?:\d+|code\d+)\}/g,""));
-const stable = new Set(["regularcv.com","regularcv","Patefona","Valve","Clean","1926 Valve","PREVIEW · regularcv.com"]);
+const stable = new Set(["regularcv.com","regularcv","Patefona","PREVIEW · regularcv.com"]);
 
 export function templatePattern(parts: readonly string[]): string {
   return parts.map((part,index)=>index ? "{"+(index-1)+"}"+part : part).join("");

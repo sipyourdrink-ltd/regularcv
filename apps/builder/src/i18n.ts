@@ -30,6 +30,17 @@ export function syncLocaleMetadata(home: boolean): void {
   document.querySelector('link[rel="canonical"]')?.setAttribute("href","https://regularcv.com"+path);
   document.querySelector('meta[property="og:url"]')?.setAttribute("content","https://regularcv.com"+path);
   document.querySelector('meta[property="og:locale"]')?.setAttribute("content",languages[pageLocale].og);
+  if(document.head){
+    const expected=new Map([...localeCodes.map(code=>[code,"https://regularcv.com"+languages[code].path] as const),["x-default","https://regularcv.com/"]]);
+    document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach(link=>{
+      if(!home||!expected.has(link.hreflang))link.remove();
+    });
+    if(home)for(const [code,url] of expected){
+      let link=document.head.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="'+code+'"]');
+      if(!link){link=document.createElement('link');link.rel='alternate';link.hreflang=code;document.head.appendChild(link);}
+      link.href=url;
+    }
+  }
 }
 export function translate(source: string): string {
   return locale === "en" ? source : dictionaries[locale][normalizeMessage(source)] ?? source;

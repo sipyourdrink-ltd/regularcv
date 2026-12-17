@@ -202,5 +202,8 @@
   "Avoid self-assigned star ratings (\"{0}\").": "Не ставьте себе оценки в звёздах («{0}»).",
   "Protected or private attribute detected (\"{0}\") — omit age, DOB, family, nationality, or home address.": "Обнаружены защищённые или личные данные («{0}») — уберите возраст, дату рождения, сведения о семье, национальность и домашний адрес.",
   "Leave employer blank (org: null) rather than filling \"{0}\".": "Вместо «{0}» оставьте работодателя пустым (org: null).",
-  "Could not import. Technical details (EN): {0}": "Не удалось импортировать. Технические подробности (EN): {0}"
+  "Could not import. Technical details (EN): {0}": "Не удалось импортировать. Технические подробности (EN): {0}",
+  "Valve": "Ламповый",
+  "Clean": "Чистый",
+  "1926 Valve": "Ламповый 1926"
 }
