@@ -1,3 +1,4 @@
+import { translate, ui, message } from "../i18n.js";
 import { fit, type CVView, type TemplateKind, type TemplateMeta } from "@regularcv/schema";
 import { sydIconSvg } from "../icons.js";
 
@@ -67,7 +68,7 @@ export function renderGalleryStep(
 
   const topCard = document.createElement("div");
   topCard.className = "card";
-  topCard.innerHTML = `
+  topCard.innerHTML = ui`
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div>
         <h2>Choose a layout &amp; preview live</h2>
@@ -106,25 +107,25 @@ export function renderGalleryStep(
   };
 
   const kindPills: { key: GalleryFilter; label: string; count: number }[] = [
-    { key: "all", label: "All", count: areaBase.length },
-    { key: "animated", label: "Animated", count: kindCounts.animated },
-    { key: "still", label: "Still", count: kindCounts.still },
-    { key: "game", label: "Game", count: kindCounts.game },
-    { key: "static", label: "Static", count: kindCounts.static },
+    { key: "all", label: translate("All"), count: areaBase.length },
+    { key: "animated", label: translate("Animated"), count: kindCounts.animated },
+    { key: "still", label: translate("Still"), count: kindCounts.still },
+    { key: "game", label: translate("Game"), count: kindCounts.game },
+    { key: "static", label: translate("Static"), count: kindCounts.static },
   ];
 
-  sidebar.innerHTML = `
-    <div class="pill-row" role="tablist" aria-label="Filter templates by kind">
+  sidebar.innerHTML = ui`
+    <div class="pill-row" role="group" aria-label="Filter templates by kind">
       ${kindPills
         .map(
           (p) =>
-            `<button type="button" class="pill ${state.filter === p.key ? "on" : ""}" data-f="${p.key}">${p.label} (${p.count})</button>`,
+            `<button type="button" class="pill ${state.filter === p.key ? "on" : ""}" aria-pressed="${state.filter === p.key}" data-f="${p.key}">${p.label} (${p.count})</button>`,
         )
         .join("")}
     </div>
     ${
       areas.length > 0
-        ? `<div class="area-filter-row">
+        ? ui`<div class="area-filter-row">
              <label for="aj-area-filter" class="area-filter-label">Area</label>
              <select id="aj-area-filter" class="area-select" aria-label="Filter templates by area"></select>
            </div>`
@@ -137,14 +138,14 @@ export function renderGalleryStep(
     const areaSel = sidebar.querySelector("#aj-area-filter") as HTMLSelectElement;
     const allOpt = document.createElement("option");
     allOpt.value = "all";
-    allOpt.textContent = `All areas (${state.templates.length})`;
+    allOpt.textContent = message`All areas (${state.templates.length})`;
     if (activeArea === "all") allOpt.selected = true;
     areaSel.appendChild(allOpt);
     for (const a of areas) {
       const opt = document.createElement("option");
       opt.value = a;
       const n = state.templates.filter((t) => t.area === a).length;
-      opt.textContent = `${a} (${n})`;
+      opt.textContent = message`${a} (${n})`;
       if (activeArea === a) opt.selected = true;
       areaSel.appendChild(opt);
     }
@@ -156,7 +157,7 @@ export function renderGalleryStep(
     const empty = document.createElement("div");
     empty.className = "muted";
     empty.style.padding = "10px 4px";
-    empty.textContent = "No layouts match this kind + area filter.";
+    empty.textContent = translate("No layouts match this kind + area filter.");
     listEl.appendChild(empty);
   }
   for (const t of filtered) {
@@ -164,7 +165,7 @@ export function renderGalleryStep(
     b.type = "button";
     b.className = `tpl-card${selected && t.id === selected.id ? " on" : ""}`;
     b.dataset.tplId = t.id;
-    b.innerHTML = `
+    b.innerHTML = ui`
       <div class="tpl-card-top">
         <span class="tpl-name"></span>
         <span class="tpl-badges">
@@ -191,7 +192,7 @@ export function renderGalleryStep(
 
   const stage = document.createElement("div");
   stage.className = "preview-stage";
-  stage.innerHTML = `
+  stage.innerHTML = ui`
     <div class="preview-bar">
       <span id="aj-prev-title"></span>
       <div class="preview-bar-nav">
@@ -216,9 +217,9 @@ export function renderGalleryStep(
       prevTitle.appendChild(document.createTextNode(` · ${metaSuffix}`));
     }
     prevCount.textContent =
-      selectedFilteredIdx >= 0 ? `${selectedFilteredIdx + 1} / ${filtered.length}` : "";
+      selectedFilteredIdx >= 0 ? message`${selectedFilteredIdx + 1} / ${filtered.length}` : "";
   } else {
-    prevTitle.textContent = "No template";
+    prevTitle.textContent = translate("No template");
     prevCount.textContent = "";
   }
   iframeHost = stage.querySelector("#aj-iframe-host");
@@ -229,7 +230,7 @@ export function renderGalleryStep(
   fitCard.className = "card";
   fitCard.style.marginTop = "14px";
   const overflows = selected ? fit(view, selected) : [];
-  fitCard.innerHTML = `
+  fitCard.innerHTML = ui`
     <h3>Fit &amp; Rewrite</h3>
     <div id="aj-fit-status"></div>
     <div class="row-actions" style="margin-top:8px">
@@ -242,13 +243,13 @@ export function renderGalleryStep(
   `;
   const fitStatus = fitCard.querySelector("#aj-fit-status")!;
   if (overflows.length === 0) {
-    fitStatus.innerHTML = `<div class="banner ok" style="margin:0">All ${selected?.slots.length ?? 0} layout slots fit within character budgets.</div>`;
+    fitStatus.innerHTML = ui`<div class="banner ok" style="margin:0">All ${selected?.slots.length ?? 0} layout slots fit within character budgets.</div>`;
   } else {
     const ul = document.createElement("ul");
     ul.className = "fit-list";
     for (const o of overflows) {
       const li = document.createElement("li");
-      li.textContent = `${o.slot}: ${o.used} / ${o.max} chars (+${o.used - o.max} over)`;
+      li.textContent = message`${o.slot}: ${o.used} / ${o.max} chars (+${o.used - o.max} over)`;
       ul.appendChild(li);
     }
     fitStatus.appendChild(ul);
@@ -359,7 +360,7 @@ export function renderGalleryStep(
     frame.name = frameName;
     frame.setAttribute("sandbox", "allow-scripts");
     frame.setAttribute("referrerpolicy", "no-referrer");
-    frame.title = `Watermarked preview of ${selected.name}`;
+    frame.title = message`Watermarked preview of ${selected.name}`;
     iframeHost.appendChild(frame);
 
     const form = document.createElement("form");

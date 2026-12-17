@@ -6,3 +6,8 @@ dist/
 .DS_Store
 coverage/
 *.log
+.checks/
+# Locale entry documents are generated from the checked English SEO source.
+apps/builder/ru/
+apps/builder/zh-hans/
+apps/builder/hi/

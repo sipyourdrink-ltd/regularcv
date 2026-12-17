@@ -1,3 +1,4 @@
+import { translate, ui, message, languages, localeCodes, currentLocale, localeFromPath, setLocale, syncLocaleMetadata, type Locale } from "./i18n.js";
 import "./styles.css";
 import { normalizeCVView, SAMPLE_SYNTHETIC_CV, type CVView, type TemplateMeta } from "@regularcv/schema";
 import { fetchTemplates, forgetSession } from "./api.js";
@@ -24,8 +25,8 @@ let patefonaMount: "valve" | "clean" = "valve";
 
 function patefonaLabelHtml(): string {
   return patefonaPlaying
-    ? `[ ${sydIconSvg("pause-fill", 11)} Pause · Patefona ]`
-    : `[ ${sydIconSvg("play-fill", 11)} Patefona · ${patefonaMount === "valve" ? "1926 Valve" : "Clean"} ]`;
+    ? ui`[ ${sydIconSvg("pause-fill", 11)} Pause · Patefona ]`
+    : ui`[ ${sydIconSvg("play-fill", 11)} Patefona · ${patefonaMount === "valve" ? translate("1926 Valve") : translate("Clean")} ]`;
 }
 
 function syncPatefonaStripUi(): void {
@@ -123,7 +124,7 @@ function loadSavedDraft(): CVView | null {
 
 function detectRoute(): AppState["route"] {
   const p = location.pathname.replace(/\/+$/, "") || "/";
-  if (p === "/" || p === "/index.html") return "/";
+  if (p === "/" || p === "/index.html" || localeCodes.some(code=>languages[code].path.replace(/\/$/,"")===p)) return "/";
   if (p === "/download") return "/download";
   if (p === "/privacy") return "/privacy";
   if (p === "/terms") return "/terms";
@@ -150,12 +151,12 @@ const state: AppState = {
 const urlErr = new URLSearchParams(location.search).get("error");
 if (urlErr) {
   const msgs: Record<string, string> = {
-    not_found: "That download link is invalid or was already used (links are single-use).",
-    expired: "That download link expired (links are valid for 15 minutes). Request a fresh one below.",
-    replayed: "That download link was already used.",
-    draft_expired: "Your draft expired (24-hour TTL). Re-import and request a new link.",
+    not_found: translate("That download link is invalid or was already used (links are single-use)."),
+    expired: translate("That download link expired (links are valid for 15 minutes). Request a fresh one below."),
+    replayed: translate("That download link was already used."),
+    draft_expired: translate("Your draft expired (24-hour TTL). Re-import and request a new link."),
   };
-  state.flash = { kind: "err", text: msgs[urlErr] ?? `Download link error: ${urlErr}` };
+  state.flash = { kind: "err", text: msgs[urlErr] ?? message`Download link error: ${urlErr}` };
 }
 
 let cleanupView: (() => void) | null = null;
@@ -169,13 +170,15 @@ async function ensureTemplatesLoaded(): Promise<void> {
       state.selectedId = state.templates[0]!.id;
     }
   } catch {
-    state.flash = { kind: "err", text: "Could not load template catalog from server." };
+    state.flash = { kind: "err", text: translate("Could not load template catalog from server.") };
   }
 }
 
 function navigate(route: AppState["route"], step?: Step): void {
-  if (location.pathname !== route) {
-    history.pushState(null, "", route);
+  if(route!=="/") setLocale("en");
+  const path=route==="/" ? languages[currentLocale()].path : route;
+  if (location.pathname !== path) {
+    history.pushState(null, "", path);
   }
   state.route = route;
   if (step) state.step = step;
@@ -189,24 +192,29 @@ async function render(focus?: "step" | "save"): Promise<void> {
   }
 
   const root = document.getElementById("app")!;
-  root.innerHTML = `
+  const locale=currentLocale();
+  const homePath=languages[locale].path;
+  syncLocaleMetadata(state.route==="/");
+  root.innerHTML = ui`
     <div class="shell">
       <header class="topbar">
         <div class="topbar-in">
-          <a class="brand" href="/" data-route="/">
+          <a class="brand" href="${homePath}" data-route="/">
             <span class="brand-mark">regularcv<span>.com</span></span>
           </a>
           <nav class="top-nav" aria-label="Main navigation">
-            <a class="nav-link ${state.route === "/" ? "on" : ""}" href="/" data-route="/">Builder</a>
+            <a class="nav-link ${state.route === "/" ? "on" : ""}" href="${homePath}" data-route="/">Builder</a>
             <a class="nav-link ${state.route === "/download" ? "on" : ""}" href="/download" data-route="/download">Downloads</a>
             <a class="nav-link ${state.route === "/privacy" ? "on" : ""}" href="/privacy" data-route="/privacy">Privacy</a>
             <a class="nav-link ${state.route === "/terms" ? "on" : ""}" href="/terms" data-route="/terms">Terms</a>
           </nav>
         </div>
+        ${state.route==="/"?ui`<nav class="topbar-in language-links" aria-label="Language">${localeCodes.map(code=>ui`<a href="${languages[code].path}" lang="${code}" hreflang="${code}" data-language="${code}" ${code===locale?'aria-current="page"':''}>${languages[code].name}</a>`).join("")}</nav>`:""}
       </header>
+      ${state.route==="/"&&locale!=="en"?ui`<p class="language-notice">Your CV content is never translated. Sample CVs, template descriptions, legal pages, server messages and download emails remain in English.</p>`:""}
       ${
         state.route === "/"
-          ? `<div class="stepper-wrap">
+          ? ui`<div class="stepper-wrap">
               <div class="stepper" role="navigation" aria-label="Builder steps">
                 <button type="button" class="step-btn ${state.step === "import" ? "on" : ""}" data-step="import"><span class="step-num">01</span> Import</button>
                 <button type="button" class="step-btn ${state.step === "edit" ? "on" : ""}" data-step="edit"><span class="step-num">02</span> Review &amp; edit</button>
@@ -243,6 +251,31 @@ async function render(focus?: "step" | "save"): Promise<void> {
       </footer>
     </div>
   `;
+
+  root.querySelectorAll<HTMLAnchorElement>("a[data-language]").forEach(link=>{
+    link.addEventListener("click",async event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      // Keep the active single-use-link request and optional bot check mounted.
+      if(root.querySelector<HTMLButtonElement>("#aj-send-link")?.disabled)return;
+      const next=link.dataset.language as Locale;
+      if(!Object.hasOwn(languages,next))return;
+      // Keep unsaved form text in memory; changing language must not save or send a CV.
+      const controls=Array.from(root.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input:not([type="file"]),textarea,select'));
+      const values=controls.map(control=>({value:control.value,checked:control instanceof HTMLInputElement?control.checked:false}));
+      setLocale(next);
+      history.pushState(null,"",languages[next].path);
+      state.flash=null;
+      await render();
+      root.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input:not([type="file"]),textarea,select').forEach((control,index)=>{
+        const prior=values[index];
+        if(!prior)return;
+        control.value=prior.value;
+        if(control instanceof HTMLInputElement)control.checked=prior.checked;
+      });
+      root.querySelector<HTMLAnchorElement>('a[data-language="'+next+'"]')?.focus();
+    });
+  });
 
   // Client-side route links
   root.querySelectorAll<HTMLAnchorElement>("a[data-route]").forEach((a) => {
@@ -307,7 +340,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
   main.appendChild(bodyHost);
 
   if (state.route === "/404") {
-    bodyHost.innerHTML = `
+    bodyHost.innerHTML = ui`
       <div class="card not-found" style="text-align:center;padding:2.5rem 1.5rem">
         <svg viewBox="${notFoundArt.viewBox}" width="152" height="152" fill="none" aria-hidden="true" focusable="false" style="display:block;margin:0 auto 1.25rem;color:currentColor">
           <path d="${notFoundArt.serpent}" fill="currentColor" fill-rule="evenodd" />
@@ -339,7 +372,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
     await ensureTemplatesLoaded();
     await renderDownloadPage(bodyHost, state.templates, () => {
       try { localStorage.removeItem(LOCAL_DRAFT_KEY); } catch {}
-      state.flash = { kind: "ok", text: "Your draft and download session have been permanently deleted." };
+      state.flash = { kind: "ok", text: translate("Your draft and download session have been permanently deleted.") };
       navigate("/", "import");
     });
     return;
@@ -351,7 +384,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
       onImported(view, label) {
         state.view = view;
         state.hasImported = true;
-        state.flash = { kind: "ok", text: `Imported from ${label}. Review facts below or jump straight to layouts.` };
+        state.flash = { kind: "ok", text: message`Imported from ${label}. Review facts below or jump straight to layouts.` };
         state.step = "edit";
         void render("step");
       },
@@ -364,10 +397,10 @@ async function render(focus?: "step" | "save"): Promise<void> {
       onSaveLocal() {
         try {
           localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.view));
-          state.flash = { kind: "ok", text: "Draft saved in your browser's localStorage (stays on this device)." };
+          state.flash = { kind: "ok", text: translate("Draft saved in your browser's localStorage (stays on this device).") };
           void render("save");
         } catch {
-          state.flash = { kind: "err", text: "Could not write to localStorage." };
+          state.flash = { kind: "err", text: translate("Could not write to localStorage.") };
           void render("save");
         }
       },
@@ -376,7 +409,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
         await forgetSession();
         state.view = JSON.parse(JSON.stringify(SAMPLE_SYNTHETIC_CV));
         state.hasImported = false;
-        state.flash = { kind: "ok", text: "Cleared local draft, browser memory, and any active server session." };
+        state.flash = { kind: "ok", text: translate("Cleared local draft, browser memory, and any active server session.") };
         state.step = "import";
         void render();
       },
@@ -444,7 +477,7 @@ async function render(focus?: "step" | "save"): Promise<void> {
         void render("step");
       },
       onForgotten() {
-        state.flash = { kind: "ok", text: "Draft and session forgotten." };
+        state.flash = { kind: "ok", text: translate("Draft and session forgotten.") };
         state.step = "import";
         void render();
       },
@@ -459,9 +492,19 @@ async function render(focus?: "step" | "save"): Promise<void> {
   target?.focus();
 }
 
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", async () => {
+  const controls=Array.from(document.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('#app input:not([type="file"]),#app textarea,#app select'));
+  const values=controls.map(control=>({value:control.value,checked:typeof HTMLInputElement!=="undefined"&&control instanceof HTMLInputElement?control.checked:false}));
+  const priorRoute=state.route;
+  setLocale(localeFromPath(location.pathname));
   state.route = detectRoute();
-  void render();
+  state.flash = null;
+  await render();
+  if(priorRoute==="/"&&state.route==="/")document.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('#app input:not([type="file"]),#app textarea,#app select').forEach((control,index)=>{
+    const prior=values[index];if(!prior)return;
+    control.value=prior.value;
+    if(typeof HTMLInputElement!=="undefined"&&control instanceof HTMLInputElement)control.checked=prior.checked;
+  });
 });
 
 void render();

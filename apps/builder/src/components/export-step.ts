@@ -1,3 +1,4 @@
+import { translate, ui, message } from "../i18n.js";
 import type { CVView, TemplateMeta } from "@regularcv/schema";
 import { fetchSession, forgetSession, requestMagicLink } from "../api.js";
 import { sydIconSvg } from "../icons.js";
@@ -18,8 +19,8 @@ export interface ExportStepProps {
 }
 
 /** Appended to the email hint only when this build has a Turnstile site key. */
-const TURNSTILE_HINT_HTML =
-  ' When you send it, Cloudflare Turnstile runs a bot check in your browser. It is usually invisible; if Cloudflare is unsure, it may ask you to tick a box (see <a href="/privacy" data-route="/privacy">Privacy</a>).';
+const turnstileHintHtml = () =>
+  ui(' When you send it, Cloudflare Turnstile runs a bot check in your browser. It is usually invisible; if Cloudflare is unsure, it may ask you to tick a box (see <a href="/privacy" data-route="/privacy">Privacy</a>).');
 
 /**
  * Step 4 (in-builder): Request a single-use download link to unlock clean downloads.
@@ -32,7 +33,7 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
 
   const card = document.createElement("div");
   card.className = "card";
-  card.innerHTML = `
+  card.innerHTML = ui`
     <h1>Send your download link</h1>
     <p class="muted">
       Previewing is free without an account. To download clean, unwatermarked files
@@ -55,7 +56,7 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
         />
         <div id="aj-email-err" class="field-err" role="alert" hidden></div>
         <p id="aj-email-hint" class="field-hint">
-          <strong>Why an email?</strong> It lets us limit abuse per address without an account: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.${siteKey ? TURNSTILE_HINT_HTML : ""}
+          <strong>Why an email?</strong> It lets us limit abuse per address without an account: one message with a one-time link (valid 15 minutes). Your draft is kept 24 hours so the link works, and <em>Forget me</em> deletes it at once.${siteKey ? turnstileHintHtml() : ""}
         </p>
       </div>
       <div id="aj-turnstile-host" aria-hidden="true"></div>
@@ -87,8 +88,8 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
     turnstileWidget = mountTurnstileWidget(turnstileHost, siteKey, {
       onInteractive(shown) {
         ack.innerHTML = shown
-          ? `<div class="banner" role="status">One more check: tick the box above to send your link.</div>`
-          : `<div class="banner">Sending single-use link…</div>`;
+          ? ui`<div class="banner" role="status">One more check: tick the box above to send your link.</div>`
+          : ui`<div class="banner">Sending single-use link…</div>`;
       },
     });
   }
@@ -116,26 +117,29 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
     const email = emailInput.value.trim();
     const chosenIds = selected ? [selected.id] : [];
     if (!email) {
-      setEmailError("Enter your email address to receive your download link.");
+      setEmailError(translate("Enter your email address to receive your download link."));
       emailInput.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError("Enter a valid email address (for example, name@example.com).");
+      setEmailError(translate("Enter a valid email address (for example, name@example.com)."));
       emailInput.focus();
       return;
     }
     setEmailError(null);
     btn.disabled = true;
-    ack.innerHTML = `<div class="banner">Sending single-use link…</div>`;
+    document.querySelectorAll('a[data-language]').forEach(link=>link.setAttribute('aria-disabled','true'));
+    ack.innerHTML = ui`<div class="banner">Sending single-use link…</div>`;
     try {
       let turnstileToken: string | undefined;
       if (turnstileWidget) {
         try {
           turnstileToken = await turnstileWidget.execute();
         } catch (err) {
-          ack.innerHTML = `<div class="banner err" role="alert"></div>`;
-          ack.firstElementChild!.textContent = turnstileErrorMessage(err);
+          ack.innerHTML = ui`<div class="banner err" role="alert"></div>`;
+          ack.firstElementChild!.textContent = turnstileErrorMessage(err).includes("timed out")
+            ? translate("The check timed out before the box was ticked. Try again.")
+            : translate("The bot check could not run. Try again or allow challenges.cloudflare.com.");
           return;
         }
       }
@@ -149,13 +153,14 @@ export function renderRequestLinkStep(container: HTMLElement, props: ExportStepP
         },
         turnstileToken,
       );
-      ack.innerHTML = `<div class="banner ${res.ok ? "ok" : "err"}" role="${res.ok ? "status" : "alert"}"></div>`;
+      ack.innerHTML = ui`<div class="banner ${res.ok ? "ok" : "err"}" role="${res.ok ? "status" : "alert"}"></div>`;
       ack.firstElementChild!.textContent = res.message;
     } catch {
-      ack.innerHTML = `<div class="banner err" role="alert">Network error while requesting link. Please try again.</div>`;
+      ack.innerHTML = ui`<div class="banner err" role="alert">Network error while requesting link. Please try again.</div>`;
     } finally {
       turnstileWidget?.reset();
       btn.disabled = false;
+      document.querySelectorAll('a[data-language]').forEach(link=>link.removeAttribute('aria-disabled'));
     }
   });
 
@@ -171,11 +176,11 @@ export async function renderDownloadPage(
   templates: TemplateMeta[],
   onForgotten: () => void,
 ): Promise<void> {
-  container.innerHTML = `<div class="card"><p class="muted" style="margin:0">Checking download session…</p></div>`;
+  container.innerHTML = ui`<div class="card"><p class="muted" style="margin:0">Checking download session…</p></div>`;
   const sess = await fetchSession();
 
   if (!sess.authenticated || !sess.draft) {
-    container.innerHTML = `
+    container.innerHTML = ui`
       <div class="card">
         <h1>Download session required</h1>
         <p class="muted">
@@ -195,7 +200,7 @@ export async function renderDownloadPage(
 
   const card = document.createElement("div");
   card.className = "card";
-  card.innerHTML = `
+  card.innerHTML = ui`
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
       <div>
         <h1>Clean exports unlocked</h1>
@@ -248,7 +253,7 @@ export async function renderDownloadPage(
   for (const t of templates) {
     const opt = document.createElement("option");
     opt.value = t.id;
-    opt.textContent = `${t.name} (${t.kind}${t.area ? ` · ${t.area}` : ""})`;
+    opt.textContent = message`${t.name} (${t.kind}${t.area ? ` · ${t.area}` : ""})`;
     if (t.id === activeTpl) opt.selected = true;
     sel.appendChild(opt);
   }
