@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "regularcv.com — A builder for even more boring CVs",
+    "description": "Free open-source CV builder. Edit locally in your browser, request a clean HTML download link, then use your browser to save as PDF.",
+    "heading": "A builder for even more boring CVs.",
+    "noscript": "regularcv.com is a free, open-source (Apache-2.0) CV builder by Sip Your Drink. Paste a JSON Resume, LinkedIn export, PDF, or plain text in your browser, choose from 104 structured single-column and editorial layouts, preview live without an account, and download clean self-contained HTML, then use your browser to save it as PDF.",
+    "source": "Source Code on GitHub", "privacy": "Privacy Policy", "terms": "Terms of Use"
+  },
+  "ru": {
+    "title": "regularcv.com — Конструктор ещё более скучных резюме",
+    "description": "Бесплатный конструктор резюме с открытым кодом. Редактируйте в браузере, запросите ссылку на HTML без водяного знака и сохраните PDF средствами браузера.",
+    "heading": "Конструктор ещё более скучных резюме.",
+    "noscript": "regularcv.com — бесплатный конструктор резюме с открытым кодом (Apache-2.0) от Sip Your Drink. Вставьте JSON Resume, экспорт LinkedIn, PDF или обычный текст в браузере, выберите один из 104 одноколоночных и редакционных макетов, просмотрите результат без учётной записи и скачайте автономный HTML без водяного знака. Затем сохраните PDF средствами браузера.",
+    "source": "Исходный код на GitHub", "privacy": "Конфиденциальность", "terms": "Условия использования"
+  },
+  "zh-Hans": {
+    "title": "regularcv.com — 制作更朴素简历的工具",
+    "description": "免费开源简历编辑器。在浏览器中本地编辑，申请无水印 HTML 下载链接，再通过浏览器另存为 PDF。",
+    "heading": "制作更朴素简历的工具。",
+    "noscript": "regularcv.com 是 Sip Your Drink 提供的免费开源简历编辑器，采用 Apache-2.0 许可证。在浏览器中导入 JSON Resume、LinkedIn 导出文件、PDF 或纯文本，从 104 种单栏和编辑式版面中选择，无需账户即可预览，并下载独立的无水印 HTML 文件，再用浏览器另存为 PDF。",
+    "source": "GitHub 源代码", "privacy": "隐私政策", "terms": "使用条款"
+  },
+  "hi": {
+    "title": "regularcv.com — और भी सादे CV बनाने का टूल",
+    "description": "मुफ़्त, ओपन-सोर्स CV बिल्डर। ब्राउज़र में स्थानीय रूप से संपादन करें, बिना वॉटरमार्क वाले HTML का डाउनलोड लिंक माँगें और ब्राउज़र से PDF सहेजें।",
+    "heading": "और भी सादे CV बनाने का टूल।",
+    "noscript": "regularcv.com, Sip Your Drink का मुफ़्त, ओपन-सोर्स (Apache-2.0) CV बिल्डर है। ब्राउज़र में JSON Resume, LinkedIn एक्सपोर्ट, PDF या सादा टेक्स्ट डालें। 104 एक-कॉलम और संपादकीय लेआउट में से चुनें, बिना खाते के प्रीव्यू देखें और बिना वॉटरमार्क का स्वतंत्र HTML डाउनलोड करें। फिर ब्राउज़र से उसे PDF में सहेजें।",
+    "source": "GitHub पर सोर्स कोड", "privacy": "निजता नीति", "terms": "इस्तेमाल की शर्तें"
+  }
+}

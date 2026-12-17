@@ -13,6 +13,10 @@
 
 Interactive CV builder behind [regularcv.com](https://regularcv.com): import your CV locally in the browser, preview 104 layouts with live watermarks, and download a clean self-contained HTML file via a single-use email link.
 
+The complete builder interface is available in English (`/`), Russian (`/ru/`), Simplified Chinese (`/zh-hans/`) and Hindi (`/hi/`). Language links work without JavaScript; with JavaScript they keep the current step and unsaved form values in memory. CV content is never translated or saved by switching language. Opening or remounting the gallery uses the existing same-origin preview flow. Sample CVs, template names/descriptions, legal and download pages, server responses and download emails remain English; the localized interface states this boundary before import or submission. Technical import failures retain their original diagnostic after a localized explanation marked EN.
+
+`npm run build` verifies the committed SEO snapshot and all four message catalogs, generates the three localized HTML entry documents, then builds all four homes. Generated entries are ignored; edit `apps/builder/src/locales/` and the English source instead. `npm test` checks catalogs, protected dynamic values and metadata in addition to the existing application tests. `scripts/locales_browser.py` checks all four languages at four widths in Chromium, Firefox and WebKit under the application's CSP; it serves the built UI with local synthetic API fixtures and never sends real emails. Set `AXE_PATH` to a local `axe-core/axe.min.js` to additionally scan all four builder states in each language for WCAG A/AA issues. Results and screenshots are written to the ignored `.checks/locales/` directory.
+
 ## What it does
 
 - **Local import in the browser:** paste plain text, drop a PDF (parsed client-side via `pdfjs-dist`), upload a [JSON Resume v1](https://jsonresume.org/schema/) file, or drop a LinkedIn data-export ZIP (parsed client-side via native `DecompressionStream`). Nothing is uploaded during editing.

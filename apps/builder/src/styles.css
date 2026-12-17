@@ -88,6 +88,14 @@ a:hover { color: var(--accent-hover); }
   gap: 12px;
   flex-wrap: wrap;
 }
+.language-links { justify-content: flex-end; gap: 8px 16px; margin-top: 10px; font-size: 14px; }
+.language-links a { padding: 4px 0; }
+.language-links [aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; }
+.language-notice { width: min(1180px, 100%); margin: 12px auto 0; padding: 0 16px; color: var(--ink-muted); font-size: 13px; }
+:lang(hi) { line-height: 1.65; }
+.stepper { flex-wrap: wrap; }
+.row-actions, .top-nav { max-width: 100%; }
+.btn, .step-btn { white-space: normal; }
 .brand {
   display: inline-flex;
   align-items: baseline;
@@ -285,6 +293,7 @@ a:hover { color: var(--accent-hover); }
 
 /* Cards & grids */
 .card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);

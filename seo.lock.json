@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "source": "sipyourdrink-ltd/seo",
-  "ref": "fe82ad1be2c3aa15060905c901e256dc7a8b249c",
+  "ref": "ab6dcc94cc087702840e9cb256cc4cf27c7471ae",
   "site": "regularcv.com",
   "files": {
-    "apps/builder/index.html": "814c430fe05b7facc874028affc8ce10092e6274c3c4062eadc5137b08a8bdd1",
+    "apps/builder/index.html": "ba178e8de1fda6aa7d4b0207d951d087228b06b2d536b18c89e025375f03e9e7",
     "apps/builder/public/_headers": "bce981c766ffcda046cbc2469987f02b3011395c05d3b7868d526c15f598455c",
     "apps/builder/public/ai.txt": "38a683ccf5885846edd7109adb294783876786a68f4fd386baf8177ed5c7e87c",
     "apps/builder/public/llms.txt": "dc27df9e0968dbbc14473b72ad1a4f2ce663454ff6b734614cf6f2de002ae1fe",
     "apps/builder/public/og.png": "fc0859c074745b3fa7d62f98e1f277ceac2a8a9a045df0edfe62e51b9c47af6a",
     "apps/builder/public/robots.txt": "d8e70b32a453db857c5f501ddcf598563b0fe46b526a22d6ae5f2c3042d1bb7f",
-    "apps/builder/public/sitemap.xml": "8b1799289cf7bc14a9ff794c4ad3b200f500d2c19d800e0a010eade4046c7c4c",
-    "apps/builder/src/shared-seo.json": "60e62f76d187e404b107ab50ecd0068cd0896b4c10cd7e6c48d5c23072ed5f28"
+    "apps/builder/public/sitemap.xml": "2d8d0f31278fa146d62f258c373e5513abdf013726584b0efa40161d27d95f4c",
+    "apps/builder/src/shared-seo.json": "ccebb340d310161bbfb8b841822e5434d7b1a04ca56ef3176adfe7046f296cd6"
   }
 }

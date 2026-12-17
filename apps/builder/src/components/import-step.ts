@@ -1,3 +1,4 @@
+import { translate, ui, message } from "../i18n.js";
 import { SAMPLE_SYNTHETIC_CV, type CVView } from "@regularcv/schema";
 import { parseJsonResume, parseLinkedInZip, parsePdfCV, parsePlainTextCV } from "@regularcv/importers";
 import { sydIconSvg } from "../icons.js";
@@ -35,7 +36,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
 
   const hero = document.createElement("section");
   hero.className = "hero";
-  hero.innerHTML = `
+  hero.innerHTML = ui`
     <h1>A builder for even more boring CVs.</h1>
     <p class="hero-sub">Paste your CV, pick a layout, download. Free.</p>
     <p class="hero-proofread">A site made <s class="red-pen-strike">by</s> <ins class="red-pen-insert"><span class="red-pen-caret" aria-hidden="true">^</span>for</ins> the unemployed.</p>
@@ -57,7 +58,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   // Left: Paste plain text (primary path)
   const pasteCard = document.createElement("div");
   pasteCard.className = "card";
-  pasteCard.innerHTML = `
+  pasteCard.innerHTML = ui`
     <h2>Paste your CV</h2>
     <p class="muted">Paste plain text or Markdown. Extracts dates, roles, stack, and languages locally in your browser — no invented facts.</p>
     <div class="field">
@@ -73,7 +74,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   // Right: File uploads (PDF, JSON Resume, LinkedIn ZIP)
   const fileCard = document.createElement("div");
   fileCard.className = "card";
-  fileCard.innerHTML = `
+  fileCard.innerHTML = ui`
     <h2>Or upload a PDF or file</h2>
     <p class="muted">Supported formats: <strong>PDF (.pdf)</strong>, <strong>JSON Resume (.json)</strong>, or official <strong>LinkedIn export (.zip)</strong> containing Profile.csv &amp; Positions.csv. Parsed locally — nothing leaves your device until you preview.</p>
     <div class="dropzone">
@@ -96,8 +97,8 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
 
   const carousel = document.createElement("section");
   carousel.className = "samples-section";
-  carousel.setAttribute("aria-label", "Sample CV layouts");
-  carousel.innerHTML = `
+  carousel.setAttribute("aria-label", translate("Sample CV layouts"));
+  carousel.innerHTML = ui`
     <div class="samples-head">
       <div>
         <h2>Sample layouts</h2>
@@ -116,7 +117,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   const dialog = document.createElement("dialog");
   dialog.className = "sample-dialog";
   dialog.setAttribute("aria-labelledby", "aj-sample-dlg-title");
-  dialog.innerHTML = `
+  dialog.innerHTML = ui`
     <div class="sample-dialog-inner">
       <div class="sample-dialog-head">
         <div>
@@ -191,10 +192,10 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
     const imgEl = dialog.querySelector("#aj-sample-dlg-img") as HTMLImageElement;
     const countEl = dialog.querySelector("#aj-sample-dlg-count") as HTMLElement;
     titleEl.textContent = item.name;
-    subEl.textContent = `${item.group} layout · rendered with fictional sample CV (Priya Nair)`;
+    subEl.textContent = message`${item.group} layout · rendered with fictional sample CV (Priya Nair)`;
     imgEl.src = item.thumb;
     imgEl.alt = item.alt;
-    countEl.textContent = `${activeDialogIndex + 1} / ${pool.length}`;
+    countEl.textContent = message`${activeDialogIndex + 1} / ${pool.length}`;
     preloadNeighbor(activeDialogIndex + 1);
     preloadNeighbor(activeDialogIndex - 1);
   };
@@ -236,7 +237,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
       tile.type = "button";
       tile.className = "sample-tile";
       tile.dataset.poolIndex = String(idx);
-      tile.innerHTML = `
+      tile.innerHTML = ui`
         <span class="sample-tile-frame">
           <img width="420" height="594" loading="lazy" decoding="async" />
         </span>
@@ -387,26 +388,26 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   });
 
   const showError = (msg: string) => {
-    statusBox.innerHTML = `<div class="banner err" role="alert"></div>`;
+    statusBox.innerHTML = ui`<div class="banner err" role="alert"></div>`;
     statusBox.firstElementChild!.textContent = msg;
   };
 
   pasteCard.querySelector("#aj-load-sample")!.addEventListener("click", () => {
     const clone = JSON.parse(JSON.stringify(SAMPLE_SYNTHETIC_CV)) as CVView;
-    cb.onImported(clone, "Synthetic sample CV (Priya Nair)");
+    cb.onImported(clone, translate("Synthetic sample CV (Priya Nair)"));
   });
 
   pasteCard.querySelector("#aj-parse-text")!.addEventListener("click", () => {
     const raw = (pasteCard.querySelector("#aj-paste") as HTMLTextAreaElement).value.trim();
     if (!raw) {
-      showError("Paste your CV text first, or load the synthetic sample CV.");
+      showError(translate("Paste your CV text first, or load the synthetic sample CV."));
       return;
     }
     try {
       const parsed = parsePlainTextCV(raw);
-      cb.onImported(parsed, "Pasted plain text");
+      cb.onImported(parsed, translate("Pasted plain text"));
     } catch (err) {
-      showError(err instanceof Error ? err.message : "Could not parse text.");
+      showError(err instanceof Error ? message`Could not import. Technical details (EN): ${err.message}` : translate("Could not parse text."));
     }
   });
 
@@ -414,7 +415,7 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
-    statusBox.innerHTML = `<div class="banner">Parsing ${file.name} locally…</div>`;
+    statusBox.innerHTML = ui`<div class="banner">Parsing ${file.name} locally…</div>`;
     const lower = file.name.toLowerCase();
     const source = lower.endsWith(".json")
       ? "json"
@@ -427,22 +428,22 @@ export function renderImportStep(container: HTMLElement, cb: ImportCallbacks): (
       if (source === "json") {
         const txt = await file.text();
         const parsed = parseJsonResume(txt);
-        cb.onImported(parsed, `JSON Resume (${file.name})`);
+        cb.onImported(parsed, message`JSON Resume (${file.name})`);
       } else if (source === "linkedin-zip") {
         const buf = new Uint8Array(await file.arrayBuffer());
         const parsed = await parseLinkedInZip(buf);
-        cb.onImported(parsed, `LinkedIn export ZIP (${file.name})`);
+        cb.onImported(parsed, message`LinkedIn export ZIP (${file.name})`);
       } else if (source === "pdf") {
         const buf = new Uint8Array(await file.arrayBuffer());
         const parsed = await parsePdfCV(buf);
-        cb.onImported(parsed, `PDF (${file.name})`);
+        cb.onImported(parsed, message`PDF (${file.name})`);
       } else {
         const txt = await file.text();
         const parsed = parsePlainTextCV(txt);
-        cb.onImported(parsed, `Text file (${file.name})`);
+        cb.onImported(parsed, message`Text file (${file.name})`);
       }
     } catch (err) {
-      showError(err instanceof Error ? err.message : "Failed to import file.");
+      showError(err instanceof Error ? message`Could not import. Technical details (EN): ${err.message}` : translate("Failed to import file."));
     } finally {
       fileInput.value = "";
     }
