@@ -59,6 +59,9 @@ function splitWhenToDates(when: string): { startDate?: string; endDate?: string 
   if (!cleaned) return {};
   const arrow = cleaned.match(/^(.+?)\s*(?:→|->|present|current)$/i);
   if (arrow) return { startDate: arrow[1]!.trim() };
+  // Match whole ISO dates before treating a hyphen as a range separator.
+  const iso = cleaned.match(/^(\d{4}(?:-\d{2}){0,2})(?:\s*[–—-]\s*(\d{4}(?:-\d{2}){0,2}))?$/);
+  if (iso) return { startDate: iso[1]!, ...(iso[2] ? { endDate: iso[2] } : {}) };
   const range = cleaned.match(/^(.+?)\s*[–—-]\s*(.+)$/);
   if (range) {
     const left = range[1]!.trim();

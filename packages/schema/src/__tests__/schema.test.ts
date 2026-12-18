@@ -21,6 +21,28 @@ describe("CVView round-trip (toView / fromView)", () => {
     expect(back).toEqual(SAMPLE_SYNTHETIC_CV);
   });
 
+  test("preserves cross-year ISO dates in standard JSON Resume fields", () => {
+    const job = { startDate: "2022-10", endDate: "2024-02" };
+    const school = { institution: "Example School", startDate: "2019-10-10", endDate: "2022-06-17" };
+    const exported = fromView(toView({ work: [job], education: [school] }));
+    expect(exported.work?.[0]).toMatchObject(job);
+    expect(exported.education?.[0]).toMatchObject(school);
+  });
+
+  test.each([
+    ["2021-05", "2021-05", undefined],
+    ["2021-05-31", "2021-05-31", undefined],
+    ["2021-05 →", "2021-05", undefined],
+    ["2021-05 - 2023-11", "2021-05", "2023-11"],
+    ["2018-2020", "2018", "2020"],
+    ["Feb–Aug 2026", "Feb 2026", "Aug 2026"],
+  ])("exports the date boundaries of %s", (when, startDate, endDate) => {
+    const view = normalizeCVView({ jobs: [{ when, org: null, title: "Engineer" }] });
+    const work = fromView(view).work?.[0];
+    expect(work?.startDate).toBe(startDate);
+    expect(work?.endDate).toBe(endDate);
+  });
+
   test("preserves org: null jobs without inventing an employer", () => {
     const jr = fromView(SAMPLE_SYNTHETIC_CV);
     const back = toView(jr);
