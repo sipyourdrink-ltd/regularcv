@@ -91,7 +91,6 @@
   "Links (comma separated labels, e.g. GitHub, LinkedIn)": "लिंक (लेबल कॉमा से अलग करें, जैसे GitHub, LinkedIn)",
   "Live previews are free without login and carry a baked-in": "प्रीव्यू मुफ़्त है और लॉगिन नहीं चाहिए। इसमें वॉटरमार्क है:",
   "Load synthetic sample CV (Priya Nair)": "काल्पनिक नमूना CV लोड करें (Priya Nair)",
-  "Loading watermarked preview…": "वॉटरमार्क वाला प्रीव्यू लोड हो रहा है…",
   "Made by one person": "एक व्यक्ति ने बनाया",
   "Main navigation": "मुख्य नेविगेशन",
   "Need a PDF?": "PDF चाहिए?",
@@ -205,5 +204,8 @@
   "Could not import. Technical details (EN): {0}": "आयात नहीं हो सका। तकनीकी विवरण (अंग्रेज़ी): {0}",
   "Valve": "वाल्व",
   "Clean": "साफ़ ध्वनि",
-  "1926 Valve": "1926 वाल्व"
+  "1926 Valve": "1926 वाल्व",
+  "Clear filters": "फ़िल्टर साफ़ करें",
+  "No preview is available because no layouts match these filters.": "इन फ़िल्टर से कोई लेआउट मेल नहीं खाता, इसलिए पूर्वावलोकन उपलब्ध नहीं है।",
+  "Select a layout to check whether the content fits.": "यह जाँचने के लिए कोई लेआउट चुनें कि सामग्री उसमें ठीक से आती है या नहीं।"
 }
