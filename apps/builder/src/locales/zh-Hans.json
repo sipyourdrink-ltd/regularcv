@@ -91,7 +91,6 @@
   "Links (comma separated labels, e.g. GitHub, LinkedIn)": "链接（标签以逗号分隔，如 GitHub、LinkedIn）",
   "Live previews are free without login and carry a baked-in": "无需登录即可免费预览，预览内含",
   "Load synthetic sample CV (Priya Nair)": "加载虚构示例简历（Priya Nair）",
-  "Loading watermarked preview…": "正在加载带水印预览…",
   "Made by one person": "一个人制作",
   "Main navigation": "主导航",
   "Need a PDF?": "需要 PDF？",
@@ -205,5 +204,8 @@
   "Could not import. Technical details (EN): {0}": "无法导入。技术详情（英文）：{0}",
   "Valve": "电子管",
   "Clean": "原声",
-  "1926 Valve": "1926 电子管"
+  "1926 Valve": "1926 电子管",
+  "Clear filters": "清除筛选条件",
+  "No preview is available because no layouts match these filters.": "没有版式符合这些筛选条件，无法显示预览。",
+  "Select a layout to check whether the content fits.": "选择一个版式以检查内容是否适合。"
 }

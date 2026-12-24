@@ -445,6 +445,11 @@ async function render(focus?: "step" | "save"): Promise<void> {
           state.areaFilter = area;
           void render();
         },
+        onClearFilters() {
+          state.filter = "all";
+          state.areaFilter = "all";
+          void render();
+        },
         onSeed(seed) {
           state.seed = seed;
           void render();

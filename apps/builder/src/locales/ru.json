@@ -91,7 +91,6 @@
   "Links (comma separated labels, e.g. GitHub, LinkedIn)": "Ссылки (названия через запятую, например GitHub, LinkedIn)",
   "Live previews are free without login and carry a baked-in": "Предпросмотр бесплатный и не требует входа. На нём есть встроенный водяной знак",
   "Load synthetic sample CV (Priya Nair)": "Загрузить искусственный пример резюме (Priya Nair)",
-  "Loading watermarked preview…": "Загружаем просмотр с водяным знаком…",
   "Made by one person": "Сделано одним человеком",
   "Main navigation": "Основная навигация",
   "Need a PDF?": "Нужен PDF?",
@@ -205,5 +204,8 @@
   "Could not import. Technical details (EN): {0}": "Не удалось импортировать. Технические подробности (EN): {0}",
   "Valve": "Ламповый",
   "Clean": "Чистый",
-  "1926 Valve": "Ламповый 1926"
+  "1926 Valve": "Ламповый 1926",
+  "Clear filters": "Сбросить фильтры",
+  "No preview is available because no layouts match these filters.": "Предпросмотр недоступен: ни один макет не соответствует этим фильтрам.",
+  "Select a layout to check whether the content fits.": "Выберите макет, чтобы проверить, помещается ли в него содержимое."
 }

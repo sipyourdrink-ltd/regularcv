@@ -20,8 +20,20 @@ export interface GalleryCallbacks {
   onSelect(id: string): void;
   onFilter(filter: GalleryFilter): void;
   onAreaFilter(area: string): void;
+  onClearFilters(): void;
   onSeed(seed: number): void;
   onRequestDownload(): void;
+}
+
+export function resolveGallerySelection(
+  filtered: TemplateMeta[],
+  selectedId: string,
+): { selected: TemplateMeta | null; filteredIndex: number } {
+  const selected = filtered.find((t) => t.id === selectedId) ?? filtered[0] ?? null;
+  return {
+    selected,
+    filteredIndex: selected ? filtered.findIndex((t) => t.id === selected.id) : -1,
+  };
 }
 
 /**
@@ -60,11 +72,10 @@ export function renderGalleryStep(
     const areaOk = activeArea === "all" ? true : t.area === activeArea;
     return kindOk && areaOk;
   });
-  const selected =
-    filtered.find((t) => t.id === state.selectedId) ??
-    filtered[0] ??
-    state.templates[0];
-  const selectedFilteredIdx = selected ? filtered.findIndex((t) => t.id === selected.id) : -1;
+  const { selected, filteredIndex: selectedFilteredIdx } = resolveGallerySelection(
+    filtered,
+    state.selectedId,
+  );
 
   const topCard = document.createElement("div");
   topCard.className = "card";
@@ -157,8 +168,18 @@ export function renderGalleryStep(
     const empty = document.createElement("div");
     empty.className = "muted";
     empty.style.padding = "10px 4px";
+    empty.setAttribute("role", "status");
     empty.textContent = translate("No layouts match this kind + area filter.");
     listEl.appendChild(empty);
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "btn sm";
+    clear.textContent = translate("Clear filters");
+    clear.addEventListener("click", () => {
+        focusActiveCardNextMount = true;
+        cb.onClearFilters();
+    });
+    listEl.appendChild(clear);
   }
   for (const t of filtered) {
     const b = document.createElement("button");
@@ -202,12 +223,12 @@ export function renderGalleryStep(
       </div>
       <code>sandbox="allow-scripts" · watermarked preview</code>
     </div>
-    <div class="iframe-host" id="aj-iframe-host">
-      <div style="padding:24px;font-family:var(--font-mono);font-size:13px;color:#333">Loading watermarked preview…</div>
-    </div>
+    <div class="iframe-host" id="aj-iframe-host"></div>
   `;
   const prevTitle = stage.querySelector("#aj-prev-title")!;
   const prevCount = stage.querySelector("#aj-prev-count") as HTMLElement;
+  stage.querySelector<HTMLButtonElement>("#aj-prev-tpl")!.disabled = filtered.length === 0;
+  stage.querySelector<HTMLButtonElement>("#aj-next-tpl")!.disabled = filtered.length === 0;
   if (selected) {
     const strong = document.createElement("strong");
     strong.textContent = selected.name;
@@ -223,6 +244,14 @@ export function renderGalleryStep(
     prevCount.textContent = "";
   }
   iframeHost = stage.querySelector("#aj-iframe-host");
+  if (!selected && iframeHost) {
+    const emptyPreview = document.createElement("div");
+    emptyPreview.className = "muted";
+    emptyPreview.setAttribute("role", "status");
+    emptyPreview.style.padding = "24px";
+    emptyPreview.textContent = translate("No preview is available because no layouts match these filters.");
+    iframeHost.appendChild(emptyPreview);
+  }
   rightCol.appendChild(stage);
 
   // Fit & Rewrite card (AI disabled in v1)
@@ -241,8 +270,11 @@ export function renderGalleryStep(
       AI rewrite is intentionally disabled in v1 (zero third-party LLM calls). Trim overflowing slots directly in Step 2 (Review &amp; edit) if needed.
     </p>
   `;
+  fitCard.querySelector<HTMLButtonElement>("#aj-go-download-2")!.disabled = !selected;
   const fitStatus = fitCard.querySelector("#aj-fit-status")!;
-  if (overflows.length === 0) {
+  if (!selected) {
+    fitStatus.textContent = translate("Select a layout to check whether the content fits.");
+  } else if (overflows.length === 0) {
     fitStatus.innerHTML = ui`<div class="banner ok" style="margin:0">All ${selected?.slots.length ?? 0} layout slots fit within character budgets.</div>`;
   } else {
     const ul = document.createElement("ul");
@@ -342,6 +374,7 @@ export function renderGalleryStep(
     crypto.getRandomValues(buf);
     cb.onSeed(buf[0]! >>> 0);
   });
+  topCard.querySelector<HTMLButtonElement>("#aj-go-download")!.disabled = !selected;
   topCard.querySelector("#aj-go-download")!.addEventListener("click", () => cb.onRequestDownload());
   fitCard.querySelector("#aj-go-download-2")!.addEventListener("click", () => cb.onRequestDownload());
 
