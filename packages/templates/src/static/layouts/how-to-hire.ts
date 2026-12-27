@@ -473,11 +473,11 @@ export const howToHireTemplate: Template = {
 
     const displayName = view.name.trim() || 'the Candidate';
     const first = firstName(displayName);
-    const roleText = view.role.trim() || 'Engineering Specialist';
+    const roleText = view.role.trim();
     const spanText = groundedSpan(view);
     const summaryText =
       view.summary.trim() ||
-      `Follow these verified steps to evaluate ${displayName} for ${roleText} engagements.`;
+      `Follow these verified steps to evaluate ${displayName} for ${roleText ? roleText + ' ' : ''}engagements.`;
 
     const h = view.highlight;
     const proofs = view.proof || [];
@@ -669,7 +669,7 @@ export const howToHireTemplate: Template = {
     <h1>How to Work With ${esc(displayName)} (with Pictures)</h1>
     <div class="byline">
       <span class="chk-s">✔</span>
-      <span class="by-txt">Co-authored by Staff Reviewers · Active Span: <b>${esc(spanText)}</b> · Role: <b>${esc(roleText)}</b></span>
+      <span class="by-txt">Co-authored by Staff Reviewers · Active Span: <b>${esc(spanText)}</b>${roleText ? ' · Role: <b>' + esc(roleText) + '</b>' : ''}</span>
     </div>
     <div class="intro-grid">
       <div class="intro-box">

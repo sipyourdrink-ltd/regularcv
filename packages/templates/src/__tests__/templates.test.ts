@@ -546,3 +546,12 @@ describe("Plain CV + sanitized set2 (opera-game, bayeux-embroidery)", () => {
     }
   });
 });
+
+test("exports do not assign a profession to a CV with no role", () => {
+  const blank = { ...EMPTY_EDGE_CV, name: "Sam Example", jobs: [{ title: "", when: "2021–2024", org: null }] };
+  for (const layout of PUBLIC_TEMPLATES) {
+    const html = renderDocumentHtml(layout, blank, { mode: "export", seed: 4 });
+    const visible = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ");
+    expect.soft(visible.match(/\b(Engineer|Maintainer|Engineering Specialist)\b/i)?.[0], layout.id).toBeUndefined();
+  }
+});

@@ -23,19 +23,41 @@ function detectSection(line: string): string | null {
   return null;
 }
 
-function parseJobLine(line: string): CVJob | null {
-  const dm = DATE_RANGE_RE.exec(line);
-  if (!dm) return null;
-  const when = dm[1]!.replace(/\s+/g, " ").trim();
-  const rest = (line.slice(0, dm.index) + " " + line.slice(dm.index + dm[0].length))
-    .replace(/^[\s·|—–\-:,•]+|[\s·|—–\-:,•]+$/g, "")
-    .trim();
+const MONTH = String.raw`(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?`;
+const DATE = String.raw`(?:${MONTH}\s+)?(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?`;
+const PERIOD = new RegExp(
+  String.raw`\b(?:${DATE}\s*(?:[-–—]|to)\s*(?:${DATE}|present|current|now)|${MONTH}\s*[-–—]\s*${MONTH}\s+(?:19|20)\d{2}|${DATE}\s*(?:→|->|\+))(?=$|[\s|·—–),;:])`,
+  "i",
+);
+const SINGLE_DATE = new RegExp(String.raw`^\(?(${DATE})\)?$`, "i");
 
-  // Split remaining text by strong separators (" — ", " | ", " · ", " at ", " @ ")
-  const parts = rest
-    .split(/\s+(?:—|–|\||@|at)\s+|\s*·\s*/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+// Split around a complete date, then remove only its own column. Keeping the
+// other empty fields prevents a company or project description becoming a role.
+function datedFields(line: string, project = false): { when: string; parts: string[] } {
+  const split = (s: string) => s.split(project ? /[|·—–]/ : /[|·—–]|\s+(?:@|at)\s+/).map(p => p.trim());
+  const date = PERIOD.exec(line);
+  if (!date) {
+    const parts = split(line);
+    const index = parts.findIndex(p => SINGLE_DATE.test(p));
+    const when = index < 0 ? "" : SINGLE_DATE.exec(parts.splice(index, 1)[0]!)![1]!;
+    return { when, parts };
+  }
+  let before = line.slice(0, date.index).trimEnd();
+  let after = line.slice(date.index + date[0].length).trimStart();
+  if (before.endsWith("(") && after.startsWith(")")) {
+    before = before.slice(0, -1).trimEnd();
+    after = after.slice(1).trimStart();
+  }
+  const left = split(before.replace(/[-:,•]$/, ""));
+  const right = split(after.replace(/^[-:,•]/, ""));
+  if (!left.at(-1)) left.pop();
+  if (!right[0]) right.shift();
+  return { when: date[0].replace(/\s+/g, " "), parts: [...left, ...right] };
+}
+
+function parseJobLine(line: string): CVJob | null {
+  const { when, parts } = datedFields(line);
+  if (!when) return null;
 
   let title = "";
   let org: string | null = null;
@@ -67,16 +89,11 @@ function parseJobLine(line: string): CVJob | null {
     place = parts.slice(2).join(", ");
   }
 
-  if (!title && org) {
-    title = org;
-    org = null;
-  }
-
   return {
     when,
     org: org && org.length > 0 ? org : null,
     ...(place ? { place } : {}),
-    title: title || "Engineer",
+    title,
   };
 }
 
@@ -196,12 +213,11 @@ export function parsePlainTextCV(raw: string): CVView {
   let highlight: CVView["highlight"];
   if (buckets.highlight!.length > 0) {
     const h0 = buckets.highlight![0]!.replace(/^[-•*]\s+/, "");
-    const parts = h0.split(/\s*[—–|]\s*/);
-    const sinceM = DATE_RANGE_RE.exec(h0);
+    const { when: since, parts } = datedFields(h0, true);
     highlight = {
       name: (parts[0] ?? "Featured Project").trim(),
-      role: (parts[1] ?? "Maintainer").replace(DATE_RANGE_RE, "").trim() || "Maintainer",
-      since: sinceM ? sinceM[1]!.trim() : "",
+      role: (parts[1] ?? "").trim(),
+      since,
       what: (buckets.highlight![1] ?? parts.slice(2).join(" · ")).replace(/^[-•*]\s+/, "").trim(),
       features: buckets.highlight!
         .slice(2)

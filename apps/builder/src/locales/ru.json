@@ -207,5 +207,7 @@
   "1926 Valve": "Ламповый 1926",
   "Clear filters": "Сбросить фильтры",
   "No preview is available because no layouts match these filters.": "Предпросмотр недоступен: ни один макет не соответствует этим фильтрам.",
-  "Select a layout to check whether the content fits.": "Выберите макет, чтобы проверить, помещается ли в него содержимое."
+  "Select a layout to check whether the content fits.": "Выберите макет, чтобы проверить, помещается ли в него содержимое.",
+  "A job title is missing. Check the Title fields in Experience.": "Не указана должность. Проверьте поля должности в разделе опыта работы.",
+  "The project role is blank. Add it only if it appears in your CV.": "Роль в проекте не указана. Добавьте её, только если она есть в резюме."
 }

@@ -174,7 +174,7 @@ function collectMilestones(view: CVView, count: number): Milestone[] {
       shortName: trunc(sn, 18),
       when: j.when || span || String(endYear),
       year: extractYear(j.when, String(startYear)),
-      title: j.title || "Role",
+      title: j.title,
       org: orgPlace,
       notes: (j.notes ?? []).join(" · "),
       kind: "job",
@@ -238,7 +238,7 @@ function collectMilestones(view: CVView, count: number): Milestone[] {
       shortName: trunc(baseCityOf(view), 18),
       when: span || String(endYear),
       year: String(endYear),
-      title: view.role || "Engineer",
+      title: view.role,
       org: formatLocationLine(view),
       notes: view.summary || "",
       kind: "overview",
@@ -476,7 +476,7 @@ function adaptD2(rawHtml: string, view: CVView): string {
  <i class="scr" style="left:9px;top:9px"></i><i class="scr" style="right:9px;top:9px"></i><i class="scr" style="left:9px;bottom:9px"></i><i class="scr" style="right:9px;bottom:9px"></i>
  <div class="lg" style="left:30px;top:13px">CA-26 &nbsp;&middot;&nbsp; ACID LINE</div>
  <div class="nm">${escapeHtml((view.name || "Candidate").toUpperCase())}</div>
- <div class="rl">${escapeHtml(view.role || "Engineer")}</div>
+ <div class="rl">${escapeHtml(view.role)}</div>
  <div class="sm">${escapeHtml(trunc(view.summary || "", 190))}</div>
  <div class="dsp"></div>
  <div class="tag" style="top:86px">${tag1Html}</div>
@@ -513,7 +513,7 @@ function adaptD4(rawHtml: string, view: CVView): string {
   const { head: origHead, script: origScript, tail } = splitFragment(rawHtml);
   const { span, years } = getDerivedSpan(view);
   const nameUpper = (view.name || "Candidate").toUpperCase();
-  const roleUpper = (view.role || "Engineer").toUpperCase();
+  const roleUpper = view.role.toUpperCase();
   const milestones = collectMilestones(view, 7);
 
   const hlLine = view.highlight
@@ -576,7 +576,7 @@ function adaptD4(rawHtml: string, view: CVView): string {
 <h3>THE TOWER</h3>
 ${towerHtml}
 <h3>ABOUT THE AUTHOR</h3>
-<p><b>${escapeHtml(view.name || "Candidate")}</b> &middot; ${escapeHtml(view.role || "Engineer")}${span ? ` &middot; ${escapeHtml(span)}` : ""}${hlLine ? `. ${escapeHtml(hlLine)}.` : "."}</p>
+<p><b>${escapeHtml(view.name || "Candidate")}</b> &middot; ${escapeHtml(view.role)}${span ? ` &middot; ${escapeHtml(span)}` : ""}${hlLine ? `. ${escapeHtml(hlLine)}.` : "."}</p>
 <p>${escapeHtml(trunc(view.summary || "", 190))}</p>
 <p><b>Languages:</b> ${escapeHtml(formatLanguages(view))}. <b>Base:</b> ${escapeHtml(formatLocationLine(view))}.</p>
 <p><b>Contact:</b> ${escapeHtml(formatContactLine(view))}</p>
@@ -716,7 +716,7 @@ function adaptD5(rawHtml: string, view: CVView): string {
  const P=SYN.CR_PATTERNS,B=(l)=>l+' · '+P[l].bpm,d='-'.repeat(36),c=CV.contact;
  const padLR=(a,b,w)=>{a=String(a||'').slice(0,w-2);b=String(b||'').slice(0,12);const sp=Math.max(1,w-a.length-b.length);return a.slice(0,Math.max(1,w-b.length-1))+' '.repeat(sp)+b;};
  const L=['        CR-717 · LIVE PRINT','     STORE #2026 · '+String(CV.base||'REMOTE').toUpperCase().slice(0,18),'  CASHIER: '+String(CV.name||'CANDIDATE').toUpperCase().slice(0,22),'  28.11.2026  RUN #'+hex,d]
-  .concat(wrap(String(CV.role||'ENGINEER').toUpperCase(),36),wrap(String(CV.summary||''),36),[d,'QTY ITEM                       YEARS']);
+  .concat(wrap(String(CV.role||'').toUpperCase(),36),wrap(String(CV.summary||''),36),[d,'QTY ITEM                       YEARS']);
  ${safeScriptJson(receiptItems)}.forEach(it=>{
   L.push(padLR('1   '+it.label,it.when,36));
   const txt=it.sub.join(' · ');
@@ -726,7 +726,7 @@ function adaptD5(rawHtml: string, view: CVView): string {
  ${safeScriptJson(eightFeats)}.forEach((f,i)=>{const a=SEQ[i]+' '+f.slice(0,22),b=B(SEQ[i]);L.push(a+' '.repeat(Math.max(1,36-a.length-b.length))+b)});
  L.push(d,'STACK');
  ${safeScriptJson(stackLines)}.forEach(s=>wrap(s,36).slice(0,2).forEach(w=>L.push(w)));
- L.push(d,padLR('SUBTOTAL',(CV.years||CV.jobs.length)+' YEARS',36),padLR('LANGUAGES',${safeScriptJson(trunc(formatLanguages(view), 24))},36),padLR('TAX','0.00',36),padLR('TOTAL','1 ENGINEER',36),padLR('PAYMENT','1 INTERVIEW',36),d,
+ L.push(d,padLR('SUBTOTAL',(CV.years||CV.jobs.length)+' YEARS',36),padLR('LANGUAGES',${safeScriptJson(trunc(formatLanguages(view), 24))},36),padLR('TAX','0.00',36),padLR('TOTAL','1 CANDIDATE',36),padLR('PAYMENT','1 INTERVIEW',36),d,
   ${safeScriptJson(trunc(formatLocationLine(view).toUpperCase(), 36))},
   c.email||'',
   ${safeScriptJson(trunc([view.contact.web, ...view.contact.links.map((l) => l.label)].filter(Boolean).join(" · "), 36))},
@@ -750,7 +750,7 @@ function adaptD5(rawHtml: string, view: CVView): string {
   root.querySelector('.tbl').innerHTML='<h4><span>PATTERN BANK · A–H</span><span>BPM · SWING → FEATURE</span></h4>'+SEQ.map((l,i)=>'<div class="row" data-l="'+l+'"><b>'+l+'</b><i>'+esc(P[l].name.replace(/‑/g,'-'))+'</i><u>'+P[l].bpm+' · '+P[l].swing.toFixed(2)+'</u><s>▸ '+esc(FEATS[i])+'</s></div>').join('');
   R.rows=[...root.querySelectorAll('.row')];
   const TROWS=${safeScriptJson(totRows)};
-  root.querySelector('.tot').innerHTML='<div class="t1"><h2>TOTAL</h2><span>1 ENGINEER<br>TAX 0.00</span></div><div class="nm">'+esc(CV.name.toUpperCase())+'</div><div class="ro">'+esc(CV.role)+'</div><div class="su">'+esc(CV.summary)+'</div><div class="fx">'+TROWS.map(r=>'<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div>';
+  root.querySelector('.tot').innerHTML='<div class="t1"><h2>TOTAL</h2><span>1 CANDIDATE<br>TAX 0.00</span></div><div class="nm">'+esc(CV.name.toUpperCase())+'</div><div class="ro">'+esc(CV.role)+'</div><div class="su">'+esc(CV.summary)+'</div><div class="fx">'+TROWS.map(r=>'<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div>';
   `,
   );
   script = replaceExact(script, "g.fillText('__D5_LOGO__',14,28)", "g.fillText('SYNTH',14,28)");
@@ -799,7 +799,7 @@ function adaptD6(rawHtml: string, view: CVView): string {
     )
     .replace(
       /<div class="id">[\s\S]*?<\/div>/,
-      `<div class="id"><b>${escapeHtml(view.name || "Candidate")}</b><br>${escapeHtml(trunc(view.role || "Engineer", 48))}<br>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}${hlLine ? `<br>${escapeHtml(trunc(hlLine, 44))}` : ""}${spanYears ? `<br>${escapeHtml(spanYears)}` : ""}</div>`,
+      `<div class="id"><b>${escapeHtml(view.name || "Candidate")}</b><br>${escapeHtml(trunc(view.role, 48))}<br>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}${hlLine ? `<br>${escapeHtml(trunc(hlLine, 44))}` : ""}${spanYears ? `<br>${escapeHtml(spanYears)}` : ""}</div>`,
     );
 
   const stackMatrixHtml = [
@@ -811,7 +811,7 @@ function adaptD6(rawHtml: string, view: CVView): string {
 
   const currentDd = view.highlight
     ? `${escapeHtml(view.highlight.role)} of ${escapeHtml(view.highlight.name)}${view.highlight.since ? " since " + escapeHtml(view.highlight.since) : ""}${view.highlight.url ? " · " + escapeHtml(view.highlight.url) : ""}${view.highlight.install ? " · " + escapeHtml(view.highlight.install) : ""}`
-    : `${escapeHtml(view.jobs[0]?.title || view.role || "Engineer")}${view.jobs[0]?.org ? " at " + escapeHtml(view.jobs[0].org) : ""}`;
+    : `${escapeHtml(view.jobs[0]?.title || view.role)}${view.jobs[0]?.org ? " at " + escapeHtml(view.jobs[0].org) : ""}`;
 
   const incHtml = milestones
     .map(
@@ -827,7 +827,7 @@ function adaptD6(rawHtml: string, view: CVView): string {
 <dt>Identification</dt><dd>Natural amber (succinite) &middot; Specimen: ${escapeHtml(h1Label)}</dd>
 <dt>Weight</dt><dd>${escapeHtml(spanYears || `${view.jobs.length} roles`)} &middot; Origin: ${escapeHtml(baseCityOf(view))}</dd>
 <dt>Treatment</dt><dd>None detected. Not heated, not pressed, not edited.</dd>
-<dt>Submitted by</dt><dd><b>${escapeHtml(view.name || "Candidate")}</b>, ${escapeHtml(trunc(view.role || "Engineer", 48))} &middot; ${escapeHtml(formatLocationLine(view))}</dd>
+<dt>Submitted by</dt><dd><b>${escapeHtml(view.name || "Candidate")}</b>, ${escapeHtml(trunc(view.role, 48))} &middot; ${escapeHtml(formatLocationLine(view))}</dd>
 <dt>Contact</dt><dd>${escapeHtml(trunc([view.contact.email, view.contact.web, ...view.contact.links.map((l) => l.label)].filter(Boolean).join(" · "), 74))}</dd>
 <dt>Languages</dt><dd>${escapeHtml(formatLanguages(view))}</dd>
 <dt>Current</dt><dd>${currentDd}</dd>
@@ -1162,7 +1162,7 @@ function adaptD8(rawHtml: string, view: CVView): string {
   const slipHl = view.highlight
     ? `<em>${escapeHtml(view.highlight.name)} ${escapeHtml(view.highlight.role.toLowerCase())}${view.highlight.since ? " since " + escapeHtml(view.highlight.since) : ""}</em> &middot; `
     : "";
-  const slipHtml = `<div class="A slip"><h2>${escapeHtml(trunc(nameUpper, 26))}</h2><b>${escapeHtml(trunc(view.role || "Engineer", 54))}</b><br>${escapeHtml(trunc(view.summary || "", 150))}<br>${slipHl}${escapeHtml([span, years ? `${years} years` : ""].filter(Boolean).join(", "))}<br>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}<br>${escapeHtml(formatLocationLine(view))}</div>\n`;
+  const slipHtml = `<div class="A slip"><h2>${escapeHtml(trunc(nameUpper, 26))}</h2><b>${escapeHtml(trunc(view.role, 54))}</b><br>${escapeHtml(trunc(view.summary || "", 150))}<br>${slipHl}${escapeHtml([span, years ? `${years} years` : ""].filter(Boolean).join(", "))}<br>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}<br>${escapeHtml(formatLocationLine(view))}</div>\n`;
 
   let head = origHead.replace(
     "#d8 .gv{left:22px;top:48px;font:400 150px/150px Anton,sans-serif;letter-spacing:.005em;white-space:nowrap;transform:rotate(-4deg);transform-origin:0 60%}",
@@ -1236,7 +1236,7 @@ function adaptD9(rawHtml: string, view: CVView): string {
     )
     .replace(
       /<div class="idl">[\s\S]*?<\/div>/,
-      `<div class="idl"><b>${escapeHtml(view.name || "Candidate")}</b> &middot; ${escapeHtml(trunc(view.role || "Engineer", 48))} &middot; ${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}</div>`,
+      `<div class="idl"><b>${escapeHtml(view.name || "Candidate")}</b> &middot; ${escapeHtml(trunc(view.role, 48))} &middot; ${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}</div>`,
     )
     .replace(
       /<text class="yr" x="397" y="652" opacity="0">[\s\S]*?<\/text>/,
@@ -1281,7 +1281,7 @@ ${logRowsHtml}
 ${slipRowsHtml}
       </div>
       <h4>t = 0</h4>
-      <p>${escapeHtml(view.name || "Candidate")}, ${escapeHtml(trunc(view.role || "Engineer", 48))}.${span ? ` ${escapeHtml(span)}.` : ""}${escapeHtml(hlSentence)} ${escapeHtml(trunc(view.summary || "", 125))}</p>
+      <p>${escapeHtml(view.name || "Candidate")}, ${escapeHtml(trunc(view.role, 48))}.${span ? ` ${escapeHtml(span)}.` : ""}${escapeHtml(hlSentence)} ${escapeHtml(trunc(view.summary || "", 125))}</p>
       <p>${view.contact.email ? `<i>${escapeHtml(view.contact.email)}</i>` : ""}${view.contact.web ? ` &middot; <i>${escapeHtml(view.contact.web)}</i>` : ""} &middot; ${escapeHtml(formatLocationLine(view))} &middot; ${escapeHtml(formatLanguages(view))}</p>
       <div class="ref">Tero A. et al., Science 327 (2010). Jones J., Artificial Life 16 (2010).</div>
       <div class="sil">The organism is silent.</div>
@@ -1352,7 +1352,7 @@ function adaptD12(rawHtml: string, view: CVView): string {
       "#d12 .hd i{display:block;font:700 10px/12.5px 'Courier Prime';font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     );
 
-  const hdHtml = `<div class="hd"><b>${escapeHtml(nameUpper)}</b><i>${escapeHtml(view.role || "Engineer")}</i><u>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}</u></div>\n`;
+  const hdHtml = `<div class="hd"><b>${escapeHtml(nameUpper)}</b><i>${escapeHtml(view.role)}</i><u>${escapeHtml([view.contact.email, view.contact.web].filter(Boolean).join(" · "))}</u></div>\n`;
 
   const tableRows: string[] = [];
   let frameNo = 1;
@@ -1375,7 +1375,7 @@ ${tableRows.join("\n")}
 
   const hlLine = view.highlight
     ? `<b>${escapeHtml(view.highlight.name.toUpperCase())} ${escapeHtml(view.highlight.role.toUpperCase())}${view.highlight.since ? " SINCE " + escapeHtml(view.highlight.since.toUpperCase()) : ""}</b>${view.highlight.url ? " &middot; " + escapeHtml(view.highlight.url) : ""}${view.highlight.install ? " &middot; " + escapeHtml(view.highlight.install) : ""}`
-    : `<b>${escapeHtml((view.role || "ENGINEER").toUpperCase())}</b> &middot; ${escapeHtml(view.contact.email || "")}`;
+    : `<b>${escapeHtml(view.role.toUpperCase())}</b> &middot; ${escapeHtml(view.contact.email || "")}`;
 
   const fcHtml = `<div class="fc"><p><b>${escapeHtml(trunc(view.summary || view.role || "", 155))}</b></p><p>${hlLine}</p><p>${escapeHtml([span, years ? `${years} years` : "", view.base || "Remote", formatLanguages(view)].filter(Boolean).join(" · "))}</p></div>\n`;
 
@@ -1403,7 +1403,7 @@ ${tableRows.join("\n")}
     trunc(`${formatLocationLine(view)} · ${formatLanguages(view)}`, 34).toUpperCase(),
   ];
   while (frame12Source.length < 12) {
-    frame12Source.push(trunc(`${nameUpper} · ${view.role || "ENGINEER"}`, 34));
+    frame12Source.push(trunc(`${nameUpper} · ${view.role}`, 34));
   }
   const captions12 = frame12Source.slice(0, 12);
 
@@ -1427,7 +1427,7 @@ function adaptD14(rawHtml: string, view: CVView): string {
   const { head: origHead, script: origScript, tail } = splitFragment(rawHtml);
   const { span, years, startYear } = getDerivedSpan(view);
   const nameUpper = (view.name || "Candidate").toUpperCase();
-  const roleUpper = (view.role || "Engineer").toUpperCase();
+  const roleUpper = view.role.toUpperCase();
   const baseCity = baseCityOf(view);
   const milestones = collectMilestones(view, 8);
 
@@ -1456,7 +1456,7 @@ function adaptD14(rawHtml: string, view: CVView): string {
 
   const slHtml = `<div class="sl">
  <div class="nm">${escapeHtml(trunc(nameUpper, 28))}</div>
- <div class="rl">${escapeHtml(trunc(view.role || "Engineer", 60))}</div>
+ <div class="rl">${escapeHtml(trunc(view.role, 60))}</div>
  <div class="mt">${escapeHtml(mtParts.join(" · "))}</div>
  <div class="spine">${escapeHtml(spineTxt)}</div>
  <svg class="tri" viewBox="0 0 96 84"><g fill="none" stroke="#fff" stroke-width="1.5"><path d="M48 3 93 81H3Z"/><path d="M48 24 76 72H20Z" stroke="#aaa"/><path d="M48 44 60 64H36Z" stroke="#777"/></g><path d="M48 52 54 62H42Z" fill="#fff"/></svg>
@@ -1658,7 +1658,7 @@ function adaptD10(rawHtml: string, view: CVView): string {
 <div class="hd">CASE FILE · ${escapeHtml(trunc(baseCity.toUpperCase(), 22))} MANOR · NIGHT SHIFT</div>
 <div class="stamp">SOLVED — REPLAYED</div>
 <div><h5>SUBJECT</h5>
-<p><b>NAME</b> ${escapeHtml(view.name || "Candidate")} · <b>ROLE</b> ${escapeHtml(view.role || "Engineer")}</p>
+<p><b>NAME</b> ${escapeHtml(view.name || "Candidate")} · <b>ROLE</b> ${escapeHtml(view.role)}</p>
 <p>${hlLine ? `<b>NOW</b> ${escapeHtml(trunc(hlLine, 54))} · ` : ""}<b>SPAN</b> ${escapeHtml([span, years ? `${years} years` : ""].filter(Boolean).join(", ") || "Active")}</p>
 ${view.summary ? `<p><b>SUMMARY</b> ${escapeHtml(trunc(view.summary, 220))}</p>` : ""}
 <p><b>BASE</b> ${escapeHtml(formatLocationLine(view))}</p>
@@ -1762,12 +1762,12 @@ function adaptD11(rawHtml: string, view: CVView): string {
     ? `${view.highlight.name} ${view.highlight.role.toLowerCase()}${view.highlight.since ? " since " + view.highlight.since : ""}`
     : view.jobs[0]
       ? `${view.jobs[0].title}${view.jobs[0].org ? " · " + view.jobs[0].org : ""}`
-      : view.role || "Engineer";
+      : view.role;
   const spanPill = [span, years ? `${years} years` : ""].filter(Boolean).join(" · ") || "Active";
   const ctLine1 = [view.contact.email, view.contact.web].filter(Boolean).join(" · ");
   const ctLine2 = [...view.contact.links.map((l) => l.label), view.highlight?.url].filter(Boolean).join(" · ");
 
-  const cardHtml = `<div class="card"><h1>${escapeHtml(trunc(view.name || "Candidate", 32))}</h1><div class="rl">${escapeHtml(trunc(view.role || "Engineer", 68))}</div>
+  const cardHtml = `<div class="card"><h1>${escapeHtml(trunc(view.name || "Candidate", 32))}</h1><div class="rl">${escapeHtml(trunc(view.role, 68))}</div>
 <p class="sm">${escapeHtml(trunc(view.summary || "", 190))}</p>
 <div class="ct">${escapeHtml(ctLine1)}${ctLine1 && ctLine2 ? "<br>" : ""}${escapeHtml(ctLine2)}</div>
 <div class="pl"><i>${escapeHtml(trunc(hlPill, 42))}</i><i>${escapeHtml(trunc(spanPill, 28))}</i></div>
@@ -1895,7 +1895,7 @@ function adaptD13(rawHtml: string, view: CVView): string {
     ? `${view.highlight.name} ${view.highlight.role.toLowerCase()}${view.highlight.since ? " since " + view.highlight.since : ""}`
     : "";
 
-  const subText = [view.name || "Candidate", view.role || "Engineer", view.contact.email, view.contact.web]
+  const subText = [view.name || "Candidate", view.role, view.contact.email, view.contact.web]
     .filter(Boolean)
     .join(" · ");
 

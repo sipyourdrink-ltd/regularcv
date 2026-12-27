@@ -54,6 +54,11 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
     }
     if (!Array.isArray(view.jobs) || view.jobs.length === 0) {
       missing.push(translate("No experience / roles detected yet — add at least one role below."));
+    } else if (view.jobs.some((job) => !job.title.trim())) {
+      missing.push(translate("A job title is missing. Check the Title fields in Experience."));
+    }
+    if (view.highlight?.name.trim() && !view.highlight.role?.trim()) {
+      missing.push(translate("The project role is blank. Add it only if it appears in your CV."));
     }
     if (cur.length === 0 && missing.length === 0) {
       host.innerHTML = ui`<div class="banner ok" style="margin:8px 0 0">Fact check: 0 issues detected.</div>`;
@@ -159,7 +164,7 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
   hlCard.innerHTML = ui`<h3>Featured Project / Highlight (optional)</h3>`;
   const ensureHl = () => {
     if (!view.highlight) {
-      view.highlight = { name: "", role: "Maintainer", since: "", what: "", features: [], duties: [] };
+      view.highlight = { name: "", role: "", since: "", what: "", features: [], duties: [] };
     }
     return view.highlight;
   };
@@ -172,7 +177,7 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
     mkInput(translate("Role & since (e.g. Maintainer · Feb 2025)"), view.highlight ? `${view.highlight.role}${view.highlight.since ? " · " + view.highlight.since : ""}` : "", (v) => {
       const [r, s] = v.split("·").map((x) => x.trim());
       const h = ensureHl();
-      h.role = r || "Maintainer";
+      h.role = r ?? "";
       h.since = s || "";
     }),
     mkInput(translate("One-line description"), view.highlight?.what ?? "", (v) => { ensureHl().what = v; }),
@@ -222,7 +227,7 @@ export function renderEditStep(container: HTMLElement, view: CVView, cb: EditCal
   renderJobs();
 
   jobsCard.querySelector("#aj-add-job")!.addEventListener("click", () => {
-    view.jobs.unshift({ when: "2026", org: null, title: "Engineer", notes: [] });
+    view.jobs.unshift({ when: "", org: null, title: "", notes: [] });
     notify();
     renderJobs();
   });

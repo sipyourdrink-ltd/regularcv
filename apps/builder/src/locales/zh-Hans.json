@@ -207,5 +207,7 @@
   "1926 Valve": "1926 电子管",
   "Clear filters": "清除筛选条件",
   "No preview is available because no layouts match these filters.": "没有版式符合这些筛选条件，无法显示预览。",
-  "Select a layout to check whether the content fits.": "选择一个版式以检查内容是否适合。"
+  "Select a layout to check whether the content fits.": "选择一个版式以检查内容是否适合。",
+  "A job title is missing. Check the Title fields in Experience.": "缺少职位名称。请检查工作经历中的职位字段。",
+  "The project role is blank. Add it only if it appears in your CV.": "项目角色为空。仅当简历中注明了角色时才填写。"
 }
