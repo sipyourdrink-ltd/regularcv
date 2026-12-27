@@ -55,3 +55,14 @@ test("an empty job column keeps the employer in its own field and survives draft
   expect(cv.jobs[0]).toMatchObject({ title: "", org: "Gallery" });
   expect(parseJsonResume(JSON.stringify(cv))).toEqual(cv);
 });
+
+test.each(["—", "–", "|", "·"])("preserves positional fields around a date separated by %s", (sep) => {
+  const row = (...fields: string[]) => fields.join(" " + sep + " ");
+  for (const date of ["2022–2024", "2023-01 – 2024-03", "(2024)", "2024 →", "Jan 2023 – Dec 2024"]) {
+    const cv = parsePlainTextCV(["Sam Example", "Experience", row("2021–2024", "", "Gallery"), "Projects", row("Star Map", date, "Maintainer")].join("\n"));
+    expect(cv.jobs[0]).toMatchObject({ title: "", org: "Gallery" });
+    expect(cv.highlight).toMatchObject({ name: "Star Map", role: "Maintainer", since: date.replace(/[()]/g, "") });
+    const noRole = parsePlainTextCV("Sam Example\nProjects\n" + row("Star Map", date));
+    expect(noRole.highlight?.role).toBe("");
+  }
+});

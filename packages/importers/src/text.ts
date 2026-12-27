@@ -23,37 +23,36 @@ function detectSection(line: string): string | null {
   return null;
 }
 
-// Preserve empty columns: "2021–2024 | | Gallery" names an employer, not a title.
-const DATE_FIELD_RE = /^(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?(?:\s*(?:[-–—]|to)\s*(?:(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?|present|current|now))?$/i;
+const MONTH = String.raw`(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?`;
+const DATE = String.raw`(?:${MONTH}\s+)?(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?`;
+const PERIOD = new RegExp(
+  String.raw`\b(?:${DATE}\s*(?:[-–—]|to)\s*(?:${DATE}|present|current|now)|${MONTH}\s*[-–—]\s*${MONTH}\s+(?:19|20)\d{2}|${DATE}\s*(?:→|->|\+))(?=$|[\s|·—–),;:])`,
+  "i",
+);
+const SINGLE_DATE = new RegExp(String.raw`^\(?(${DATE})\)?$`, "i");
 
+// Split around a complete date, then remove only its own column. Keeping the
+// other empty fields prevents a company or project description becoming a role.
 function datedFields(line: string, project = false): { when: string; parts: string[] } {
-  const parts: string[] = [];
-  let when = "";
-  // Isolate pipe-separated date columns before splitting punctuation inside a field.
-  for (const column of line.split(/[|·]/)) {
-    const text = column.trim();
-    const unwrapped = text.replace(/^\((.*)\)$/, "$1").trim();
-    if (!when && DATE_FIELD_RE.test(unwrapped)) {
-      when = unwrapped;
-      continue;
-    }
-    const date = !when && DATE_RANGE_RE.exec(text);
-    let remainder = text;
-    if (date) {
-      when = date[1]!.replace(/\s+/g, " ").trim();
-      remainder = (text.slice(0, date.index) + " " + text.slice(date.index + date[0].length))
-        .replace(/\(\s*\)/g, "")
-        .replace(/^[\s—–\-:,•]+|[\s—–\-:,•]+$/g, "");
-      if (!remainder) continue;
-    }
-    const separator = project ? /\s*[—–]\s*/ : /\s+(?:—|–|@|at)\s+/;
-    for (const raw of remainder.split(separator)) {
-      const part = raw.trim();
-      if (!when && DATE_FIELD_RE.test(part)) when = part;
-      else parts.push(part);
-    }
+  const split = (s: string) => s.split(project ? /[|·—–]/ : /[|·—–]|\s+(?:@|at)\s+/).map(p => p.trim());
+  const date = PERIOD.exec(line);
+  if (!date) {
+    const parts = split(line);
+    const index = parts.findIndex(p => SINGLE_DATE.test(p));
+    const when = index < 0 ? "" : SINGLE_DATE.exec(parts.splice(index, 1)[0]!)![1]!;
+    return { when, parts };
   }
-  return { when, parts };
+  let before = line.slice(0, date.index).trimEnd();
+  let after = line.slice(date.index + date[0].length).trimStart();
+  if (before.endsWith("(") && after.startsWith(")")) {
+    before = before.slice(0, -1).trimEnd();
+    after = after.slice(1).trimStart();
+  }
+  const left = split(before.replace(/[-:,•]$/, ""));
+  const right = split(after.replace(/^[-:,•]/, ""));
+  if (!left.at(-1)) left.pop();
+  if (!right[0]) right.shift();
+  return { when: date[0].replace(/\s+/g, " "), parts: [...left, ...right] };
 }
 
 function parseJobLine(line: string): CVJob | null {
