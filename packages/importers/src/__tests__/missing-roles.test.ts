@@ -35,3 +35,23 @@ test("JSON Resume and LinkedIn import only supplied positions", async () => {
   }));
   expect(cv.jobs.map(j => j.title)).toEqual(["", "Engineer"]);
 });
+
+test.each([
+  ["2022–2024 | Star Map | Maintainer", "Maintainer", "2022–2024"],
+  ["Star Map | 2022–2024 | Maintainer", "Maintainer", "2022–2024"],
+  ["Star Map | (2022–2024)", "", "2022–2024"],
+  ["Star Map | 2024", "", "2024"],
+  ["Star Map | Feb 2025", "", "Feb 2025"],
+  ["Star Map | 2023-01 – 2024-03", "", "2023-01 – 2024-03"],
+  ["Star Map — Maintainer (2022–2024)", "Maintainer", "2022–2024"],
+  ["Star Map | | Built a map", "", ""],
+])("keeps project fields distinct in %s", (line, role, since) => {
+  const cv = parsePlainTextCV("Sam Example\nProjects\n" + line);
+  expect(cv.highlight).toMatchObject({ name: "Star Map", role, since });
+  expect(parseJsonResume(fromView(cv)).highlight).toMatchObject({ name: "Star Map", role, since });
+});
+test("an empty job column keeps the employer in its own field and survives draft import", () => {
+  const cv = parsePlainTextCV("Sam Example\nExperience\n2021–2024 | | Gallery\nProjects\nStar Map | Maintainer");
+  expect(cv.jobs[0]).toMatchObject({ title: "", org: "Gallery" });
+  expect(parseJsonResume(JSON.stringify(cv))).toEqual(cv);
+});

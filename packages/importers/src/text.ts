@@ -23,19 +23,42 @@ function detectSection(line: string): string | null {
   return null;
 }
 
-function parseJobLine(line: string): CVJob | null {
-  const dm = DATE_RANGE_RE.exec(line);
-  if (!dm) return null;
-  const when = dm[1]!.replace(/\s+/g, " ").trim();
-  const rest = (line.slice(0, dm.index) + " " + line.slice(dm.index + dm[0].length))
-    .replace(/^[\s·|—–\-:,•]+|[\s·|—–\-:,•]+$/g, "")
-    .trim();
+// Preserve empty columns: "2021–2024 | | Gallery" names an employer, not a title.
+const DATE_FIELD_RE = /^(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?(?:\s*(?:[-–—]|to)\s*(?:(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?|present|current|now))?$/i;
 
-  // Split remaining text by strong separators (" — ", " | ", " · ", " at ", " @ ")
-  const parts = rest
-    .split(/\s+(?:—|–|\||@|at)\s+|\s*·\s*/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+function datedFields(line: string, project = false): { when: string; parts: string[] } {
+  const parts: string[] = [];
+  let when = "";
+  // Isolate pipe-separated date columns before splitting punctuation inside a field.
+  for (const column of line.split(/[|·]/)) {
+    const text = column.trim();
+    const unwrapped = text.replace(/^\((.*)\)$/, "$1").trim();
+    if (!when && DATE_FIELD_RE.test(unwrapped)) {
+      when = unwrapped;
+      continue;
+    }
+    const date = !when && DATE_RANGE_RE.exec(text);
+    let remainder = text;
+    if (date) {
+      when = date[1]!.replace(/\s+/g, " ").trim();
+      remainder = (text.slice(0, date.index) + " " + text.slice(date.index + date[0].length))
+        .replace(/\(\s*\)/g, "")
+        .replace(/^[\s—–\-:,•]+|[\s—–\-:,•]+$/g, "");
+      if (!remainder) continue;
+    }
+    const separator = project ? /\s*[—–]\s*/ : /\s+(?:—|–|@|at)\s+/;
+    for (const raw of remainder.split(separator)) {
+      const part = raw.trim();
+      if (!when && DATE_FIELD_RE.test(part)) when = part;
+      else parts.push(part);
+    }
+  }
+  return { when, parts };
+}
+
+function parseJobLine(line: string): CVJob | null {
+  const { when, parts } = datedFields(line);
+  if (!when) return null;
 
   let title = "";
   let org: string | null = null;
@@ -65,11 +88,6 @@ function parseJobLine(line: string): CVJob | null {
     title = parts[0]!;
     org = parts[1]!;
     place = parts.slice(2).join(", ");
-  }
-
-  if (!title && org) {
-    title = org;
-    org = null;
   }
 
   return {
@@ -196,13 +214,11 @@ export function parsePlainTextCV(raw: string): CVView {
   let highlight: CVView["highlight"];
   if (buckets.highlight!.length > 0) {
     const h0 = buckets.highlight![0]!.replace(/^[-•*]\s+/, "");
-    const sinceM = DATE_RANGE_RE.exec(h0);
-    // Strip the whole range before splitting so its en dash cannot create a role.
-    const parts = h0.replace(DATE_RANGE_RE, "").trim().split(/\s*[—–|]\s*/);
+    const { when: since, parts } = datedFields(h0, true);
     highlight = {
       name: (parts[0] ?? "Featured Project").trim(),
       role: (parts[1] ?? "").trim(),
-      since: sinceM ? sinceM[1]!.trim() : "",
+      since,
       what: (buckets.highlight![1] ?? parts.slice(2).join(" · ")).replace(/^[-•*]\s+/, "").trim(),
       features: buckets.highlight!
         .slice(2)
