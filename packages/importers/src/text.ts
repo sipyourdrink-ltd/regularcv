@@ -76,7 +76,7 @@ function parseJobLine(line: string): CVJob | null {
     when,
     org: org && org.length > 0 ? org : null,
     ...(place ? { place } : {}),
-    title: title || "Engineer",
+    title,
   };
 }
 
@@ -196,11 +196,12 @@ export function parsePlainTextCV(raw: string): CVView {
   let highlight: CVView["highlight"];
   if (buckets.highlight!.length > 0) {
     const h0 = buckets.highlight![0]!.replace(/^[-•*]\s+/, "");
-    const parts = h0.split(/\s*[—–|]\s*/);
     const sinceM = DATE_RANGE_RE.exec(h0);
+    // Strip the whole range before splitting so its en dash cannot create a role.
+    const parts = h0.replace(DATE_RANGE_RE, "").trim().split(/\s*[—–|]\s*/);
     highlight = {
       name: (parts[0] ?? "Featured Project").trim(),
-      role: (parts[1] ?? "Maintainer").replace(DATE_RANGE_RE, "").trim() || "Maintainer",
+      role: (parts[1] ?? "").trim(),
       since: sinceM ? sinceM[1]!.trim() : "",
       what: (buckets.highlight![1] ?? parts.slice(2).join(" · ")).replace(/^[-•*]\s+/, "").trim(),
       features: buckets.highlight!

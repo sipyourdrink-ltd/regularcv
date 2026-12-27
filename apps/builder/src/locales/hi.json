@@ -207,5 +207,7 @@
   "1926 Valve": "1926 वाल्व",
   "Clear filters": "फ़िल्टर साफ़ करें",
   "No preview is available because no layouts match these filters.": "इन फ़िल्टर से कोई लेआउट मेल नहीं खाता, इसलिए पूर्वावलोकन उपलब्ध नहीं है।",
-  "Select a layout to check whether the content fits.": "यह जाँचने के लिए कोई लेआउट चुनें कि सामग्री उसमें ठीक से आती है या नहीं।"
+  "Select a layout to check whether the content fits.": "यह जाँचने के लिए कोई लेआउट चुनें कि सामग्री उसमें ठीक से आती है या नहीं।",
+  "A job title is missing. Check the Title fields in Experience.": "पद का नाम खाली है। अनुभव अनुभाग में पद के नाम की जाँच करें।",
+  "The project role is blank. Add it only if it appears in your CV.": "प्रोजेक्ट में भूमिका खाली है। इसे तभी भरें जब आपके सीवी में इसका उल्लेख हो।"
 }

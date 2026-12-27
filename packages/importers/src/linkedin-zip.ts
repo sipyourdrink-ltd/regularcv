@@ -211,7 +211,7 @@ export async function parseLinkedInZip(bytes: Uint8Array): Promise<CVView> {
             when,
             org,
             ...(place ? { place } : {}),
-            title: r["Title"] || "Role",
+            title: r["Title"] ?? "",
             ...(desc.length > 0 ? { notes: desc } : {}),
           };
         })

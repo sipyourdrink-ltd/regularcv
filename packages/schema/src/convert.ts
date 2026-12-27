@@ -145,7 +145,7 @@ export function toView(resume: JsonResume): CVView {
     if (p0.name) {
       highlight = {
         name: p0.name.trim(),
-        role: (p0.roles?.[0] ?? "Creator").trim(),
+        role: (p0.roles?.[0] ?? "").trim(),
         since: (p0.startDate ?? "").trim(),
         what: (p0.description ?? "").trim(),
         features: (p0.keywords ?? []).map((k) => k.trim()).filter(Boolean),
@@ -265,7 +265,7 @@ export function fromView(view: CVView): JsonResume {
         {
           name: view.highlight.name,
           description: view.highlight.what,
-          roles: [view.highlight.role],
+          ...(view.highlight.role ? { roles: [view.highlight.role] } : {}),
           startDate: view.highlight.since,
           keywords: [...view.highlight.features],
           highlights: [...view.highlight.duties],
@@ -336,7 +336,7 @@ export function normalizeCVView(raw: Partial<CVView>): CVView {
   const highlight = raw.highlight?.name
     ? {
         name: String(raw.highlight.name).trim(),
-        role: String(raw.highlight.role ?? "Maintainer").trim(),
+        role: String(raw.highlight.role ?? "").trim(),
         since: String(raw.highlight.since ?? "").trim(),
         what: String(raw.highlight.what ?? "").trim(),
         ...(raw.highlight.license ? { license: String(raw.highlight.license).trim() } : {}),
@@ -447,7 +447,7 @@ export function cvViewToVol3CV(view: CVView): Vol3CV {
     years: view.years ?? derived.years ?? 0,
     highlight: {
       name: hl?.name || fallbackJob?.org || view.name || "Featured Project",
-      role: hl?.role || fallbackJob?.title || "",
+      role: hl ? hl.role : fallbackJob?.title || "",
       since: hl?.since || fallbackJob?.when || "",
       what: hl?.what || (fallbackJob?.notes?.join("; ") ?? ""),
       license: hl?.license || "",

@@ -93,12 +93,12 @@ export const packageInsertTemplate: Template = {
     </table>
     ${trialsHtml}
     <h2>3. How to use ${esc(brand)}</h2>
-    <p><b>Recommended dose:</b> 1 engineer per team, daily.${hyb ? ` Hybrid administration: ${esc(hyb)}.` : ''}${base ? ` Stored in ${esc(base)}.` : ''}</p>
+    <p><b>Recommended dose:</b> 1 candidate per team, daily.${hyb ? ` Hybrid administration: ${esc(hyb)}.` : ''}${base ? ` Stored in ${esc(base)}.` : ''}</p>
     <p>Can be taken in ${esc(languagesLine(view, ', ', 'paren'))}.</p>
     <p><b>If you take more ${esc(brand)} than you should:</b> expect more verification and documentation than you planned for. This is harmless.</p>
     <p><b>If you forget to hire ${esc(brand)}:</b> do not take a double dose of unverified workarounds to make up for it.</p>
     <h2>4. Possible side effects</h2>
-    <p>Like all engineers, ${esc(brand)} can cause side effects, although not everybody gets them.</p>
+    <p>Like all candidates, ${esc(brand)} can cause side effects, although not everybody gets them.</p>
     <p><b>Observed effects</b> (satirical leaflet copy):</p>
     <ul><li>runs become reproducible and verifiable</li><li>integration paths grow quieter and better logged</li><li>persistent questions about “can we replay this?”</li></ul>
     ${view.contact.email ? `<p>Reporting of side effects: ${esc(view.contact.email)}</p>` : ''}
@@ -107,7 +107,7 @@ export const packageInsertTemplate: Template = {
     <p><b>Excipients:</b> ${esc(excipients.join(', '))}.</p>
     <p>Contains no hype and no unverifiable claims.</p>
     <h2>6. Contents of the pack</h2>
-    <p>1 engineer, ${yrs} years' track record${h?.install ? ` (${esc(h.install)})` : ''}.</p>
+    <p>1 candidate, ${yrs} years' track record${h?.install ? ` (${esc(h.install)})` : ''}.</p>
     <div class="box"><b>Marketing authorisation holder</b><br>${esc(view.name)}${view.base ? ` · ${esc(view.base)}` : ''}<br>${esc(contactLine(view))}</div>
     <p style="color:#666;font-size:8px">Revised ${maxYear}. Satirical format; all career facts are real.</p>
     <svg width="100%" height="66" viewBox="0 0 220 66" aria-hidden="true"><text x="0" y="10" font-size="7" font-family="Inter" font-weight="700">Fig. 1 — System reliability after onboarding</text><path d="M10 58 H215 M10 58 V14" stroke="#1a1a1a" stroke-width=".8"/><path d="M10 56 C 40 54, 55 28, 80 22 S 140 16, 215 15" stroke="#0a4fa3" stroke-width="1.6" fill="none"/><text x="180" y="65" font-size="6" font-family="Inter">weeks</text></svg>
